@@ -277,7 +277,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="navg" id="navAdmin" hidden><small>My Team</small><a href="#team" data-p="team">Team Overview</a><a href="#capacity" data-p="capacity">Team capacity</a></div>
     <div class="navg"><small>Setup</small><a href="#lists" data-p="lists" id="navLists">Lists</a><a href="#settings" data-p="settings">Settings</a><a href="#feedback" data-p="feedback" id="navFb">Feedback</a><a href="#help" data-p="help">How to Use</a></div>
     <div class="navg" id="navOut"><a href="#" data-p="signout" data-act="signout">Sign out</a></div>
-    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="small muted ver" style="padding:0 8px">Build 75</div>
+    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="small muted ver" style="padding:0 8px">Build 76</div>
   </nav>
   <main id="page" aria-live="polite"></main>
 </div>
@@ -1122,7 +1122,7 @@ function pgSettings(){
     <p class="muted small" style="margin:0">Signed in with your email and PIN.</p></div></section>`;
   }
   h+=themeSettings()+remSettings();
-  h+=sec("Account and backup",`<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button data-act="bkexp">Export backup</button><button data-act="bkimp">Import backup</button><button class="ghost" data-act="signout">Sign out</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>`,"a backup file holds your entries, lists and settings; importing adds to what is already here");
+  h+=sec("Account and backup",`<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button data-act="bkexp">Export backup</button><button data-act="bkimp">Import backup</button>${ME.admin?`<button data-act="bkall">Export all team data</button>`:""}<button class="ghost" data-act="signout">Sign out</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>`,"a backup file holds your entries, lists and settings; importing adds to what is already here. Export all team data (owner only) also saves every person's entries, profile, role, capacity and feedback");
   if(ME.admin){
     const ids=[...new Set([...Object.keys(USERS),...Object.keys(LOGS)])].filter(u=>USERS[u]||(LOGS[u]||[]).length);
     const roleSel=u=>(u===ME.uid&&ME.owner)?`<span class="tag">Administrator (owner)</span>`:`<select data-role data-u="${esc(u)}" aria-label="Role for ${esc(uname(u))}">${[["","Not set (default)"],["editor","Editing"],["viewer","Viewing"]].map(([v,l])=>`<option value="${v}"${(ROLES[u]?.role||"")===v?" selected":""}>${l}</option>`).join("")}</select>`;
@@ -1268,6 +1268,16 @@ function bkExp(){
   claude.use("downloads").then(d=>{if(!d){toast("Downloads are not available here");return}return d.save({filename:"LAWG_backup_"+dstr(TODAY)+".json",data:JSON.stringify(b)}).then(()=>toast("Backup saved"))}).catch(e=>{if(e&&e.code!=="declined")toast("Backup failed")});
 }
 
+function bkAll(){
+  if(!ME.admin){toast("Only the administrator can export all team data");return}
+  const by=u=>({profile:USERS[u]||null,role:ROLES[u]||null,capacity:CAPS[u]||null,feedback:FB[u]||null,entries:(LOGS[u]||[]).map(t=>({...t}))});
+  const ids=[...new Set([...Object.keys(USERS),...Object.keys(LOGS),...Object.keys(ROLES),...Object.keys(CAPS),...Object.keys(FB).filter(u=>FB[u])])];
+  const people={};ids.forEach(u=>{people[u]=by(u)});
+  const b={app:"LAWG",v:2,scope:"team",exported:new Date().toISOString(),by:ME.uid,lists:{tasks:DATA.lists.tasks,stakeholders:DATA.lists.stakeholders,autoHigh:DATA.lists.autoHigh},standards:STDDOC||null,people,oldTasks:LEGACY||[]};
+  const n=ids.length,e=ids.reduce((a,u)=>a+(LOGS[u]||[]).length,0);
+  claude.use("downloads").then(d=>{if(!d){toast("Downloads are not available here");return}return d.save({filename:"LAWG_team_backup_"+dstr(TODAY)+".json",data:JSON.stringify(b)}).then(()=>toast("Team backup saved: "+n+" people, "+e+" entries"))}).catch(e=>{if(e&&e.code!=="declined")toast("Backup failed")});
+}
+
 let FB={};
 const fbAll=()=>Object.entries(FB).filter(([u,d])=>d&&Array.isArray(d.items)).flatMap(([u,d])=>d.items.map(i=>({...i,u,name:d.name||""})));
 const fbOpenCount=()=>fbAll().filter(i=>!i.done).length;
@@ -1389,7 +1399,7 @@ document.addEventListener("click",async e=>{try{await onClick(e)}catch(err){show
 async function onClick(e){
   const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id;
   if(a==="new")openForm();else if(a==="edit")openForm(id);else if(a==="close")closeForm();
-  else if(a==="quick")quick();else if(a==="start")stamp(id,"start");else if(a==="done")stamp(id,"done");else if(a==="csv")csv();else if(a==="signout"){e.preventDefault();window.__lawgOut()}else if(a==="bkimp")$("#bkFile").click();else if(a==="memset"){b.disabled=true;try{await window.__lawgMem.set(b.dataset.u,b.dataset.s);toast(b.dataset.s==="approved"?"Approved":b.dataset.s==="rejected"?"Access removed":"Updated")}catch(err){toast("Could not update: "+(err.message||err.code))}render()}else if(a==="bdsort"){const id=b.dataset.id,k=b.dataset.c,c=UI[id+"S"]||{k:"total",d:-1};UI[id+"S"]=c.k!==k?{k,d:k==="k"?1:-1}:{k,d:-c.d};render()}else if(a==="fbsend")fbSend();else if(a==="fbdone")fbSet(b.dataset.u,b.dataset.i,"done");else if(a==="fbopen")fbSet(b.dataset.u,b.dataset.i,"open");else if(a==="fbdel"){if(b.dataset.sure){fbSet(b.dataset.u,b.dataset.i,"del")}else{b.dataset.sure=1;b.textContent="Delete?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},3000)}}else if(a==="bkexp")bkExp();
+  else if(a==="quick")quick();else if(a==="start")stamp(id,"start");else if(a==="done")stamp(id,"done");else if(a==="csv")csv();else if(a==="signout"){e.preventDefault();window.__lawgOut()}else if(a==="bkimp")$("#bkFile").click();else if(a==="memset"){b.disabled=true;try{await window.__lawgMem.set(b.dataset.u,b.dataset.s);toast(b.dataset.s==="approved"?"Approved":b.dataset.s==="rejected"?"Access removed":"Updated")}catch(err){toast("Could not update: "+(err.message||err.code))}render()}else if(a==="bkall")bkAll();else if(a==="bdsort"){const id=b.dataset.id,k=b.dataset.c,c=UI[id+"S"]||{k:"total",d:-1};UI[id+"S"]=c.k!==k?{k,d:k==="k"?1:-1}:{k,d:-c.d};render()}else if(a==="fbsend")fbSend();else if(a==="fbdone")fbSet(b.dataset.u,b.dataset.i,"done");else if(a==="fbopen")fbSet(b.dataset.u,b.dataset.i,"open");else if(a==="fbdel"){if(b.dataset.sure){fbSet(b.dataset.u,b.dataset.i,"del")}else{b.dataset.sure=1;b.textContent="Delete?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},3000)}}else if(a==="bkexp")bkExp();
   else if(a==="del"){if(b.dataset.sure){delTask(id)}else{b.dataset.sure=1;b.textContent="Delete?";b.classList.remove("ghost");setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="×";b.classList.add("ghost")}},3000)}}
   else if(a==="now"){const k=b.dataset.t;$("#f-"+k).value=dstr(TODAY);$("#f-"+k+"m").value=nowHM()}
   else if(a==="suggest"){const n=$("#f-task").value.trim(),rec=dn($("#f-rec").value),sd=STD[nameKey(n)];
