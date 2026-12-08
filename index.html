@@ -103,6 +103,46 @@ label.f input,label.f select,label.f textarea{font-size:13.5px}
 .lawgy .arm{fill:none;stroke:var(--lg-bark2);stroke-width:4;stroke-linecap:round}.lawgy .sp{fill:var(--lg-leaf);opacity:.9}.lawgy text{fill:var(--lg-bark2);font:700 11px var(--font-head)}
 .hello{display:flex;gap:10px;align-items:center}
 .logcta{margin:4px 0 18px}
+.gaugec{align-items:center;justify-content:center}
+.gg{width:100%;max-width:360px;height:auto;overflow:visible;display:block}
+.gg .needle{transform-origin:160px 172px;animation:ggswing 1.5s cubic-bezier(.3,1.4,.5,1) both}
+.gg .nw{transform-origin:160px 172px;animation:ggidle 2.4s ease-in-out 1.6s infinite}
+.gg.bad .nw{animation:ggjit .22s linear 1.6s infinite}
+.gg .dr{animation:ggdrop 1.3s ease-in infinite}
+.gg .pop{transform-box:fill-box;transform-origin:50% 100%;animation:ggpop .5s ease-out both}
+
+.gg .burst{transform-origin:160px -22px;animation:ggburst .7s cubic-bezier(.3,1.6,.5,1) .15s both,ggwig 2.2s ease-in-out 1s infinite}
+.gg.bad .burst{animation:ggburst .7s cubic-bezier(.3,1.6,.5,1) .15s both,ggwigb .25s linear 1s infinite}
+@keyframes ggburst{0%{transform:scale(.2) rotate(-12deg);opacity:0}100%{transform:scale(1) rotate(-2deg);opacity:1}}
+@keyframes ggwig{0%,100%{transform:rotate(-2deg) scale(1)}50%{transform:rotate(1.5deg) scale(1.03)}}
+@keyframes ggwigb{0%,100%{transform:rotate(-3deg) translateX(-1px)}50%{transform:rotate(1deg) translateX(1px)}}
+@keyframes ggswing{0%{transform:rotate(-96deg)}55%{transform:rotate(calc(var(--a) + 9deg))}78%{transform:rotate(calc(var(--a) - 4deg))}100%{transform:rotate(var(--a))}}
+@keyframes ggidle{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.6deg)}}
+@keyframes ggjit{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes ggdrop{0%{transform:translateY(-3px);opacity:0}30%{opacity:1}100%{transform:translateY(14px);opacity:0}}
+@keyframes ggpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){.gg .needle,.gg .nw,.gg .dr,.gg .pop,.gg .burst{animation:none}.gg .needle{transform:rotate(var(--a))}}
+
+.navg a[hidden]{display:none!important}
+.dcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:6px;align-items:start}
+.dcol{display:flex;flex-direction:column;gap:8px;min-width:0}
+.dcol .kpi small{min-height:0}
+.dlist{display:flex;flex-direction:column;gap:6px;max-height:560px;overflow:auto;padding-right:2px}
+.dit{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.dit[data-act]{cursor:pointer}.dit[data-act]:hover{border-color:var(--accent)}
+.dit .dn{font-weight:600;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dit .di{font-size:12px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dit .ds{font-size:12px;color:var(--ink2);margin-top:2px}
+.dit .da{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.dit .da .sm{padding:2px 8px;min-height:24px;font-size:12px;margin:0}
+.dit.od{border-left:3px solid var(--bad)}.dit.dd{border-left:3px solid var(--warn)}
+.dempty{font-size:13px;color:var(--ink3);padding:8px 4px}
+.fbitem{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.fbitem .fbh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.fbitem .fbt{white-space:pre-wrap;overflow-wrap:anywhere}
+.fbitem.done{opacity:.65}
+.fbbox{width:100%;box-sizing:border-box;min-height:110px;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:var(--surface);color:var(--ink);resize:vertical}
+
 button.big{min-width:340px;justify-content:space-between!important;text-align:left;min-height:56px;padding:6px 14px 6px 24px;font-size:17px;font-weight:600;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:12px}
 button.big .lawgy{flex:0 0 auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 @media(max-width:700px){button.big{width:100%}}
@@ -150,6 +190,9 @@ input[type=color][data-thc]{width:42px;height:32px;min-height:32px;padding:2px;b
 @media (prefers-reduced-motion:no-preference){
 .lgfig.bob{animation:lgbob 1.4s ease-in-out infinite}
 .lgfig.sway{animation:lgsway 2.6s ease-in-out infinite}
+.lgfig.work{animation:lgwork 2.2s ease-in-out infinite}
+@keyframes lgwork{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media (prefers-reduced-motion:reduce){.lgfig.work{animation:none}}
 .lgfig.shake{animation:lgshake .35s linear infinite}
 .lawgy .dr{animation:lgdrop 1.4s ease-in infinite}
 @keyframes lgbob{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-14px) scale(.98,1.03)}60%{transform:translateY(0) scale(1.04,.96)}}
@@ -231,9 +274,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <div class="navg" id="navView" hidden><small>Overview</small><a href="#capacity" data-p="capacity">Team capacity</a><a href="#settings" data-p="settings" id="navViewSet">Settings</a></div>
     <div class="navg"><small>Daily</small><a href="#dashboard" data-p="dashboard">Dashboard</a><a href="#daily" data-p="daily">My Day</a><a href="#log" data-p="log">Task Log</a></div>
     <div class="navg"><small>Reports</small><a href="#summary" data-p="summary">Summary</a><a href="#period" data-p="period">Period Summary</a><a href="#insights" data-p="insights">Process Insights</a><a href="#performance" data-p="performance">Performance Review</a><a href="#pivot" data-p="pivot">Pivot View</a></div>
-    <div class="navg" id="navAdmin" hidden><small>Admin</small><a href="#team" data-p="team">Team Overview</a><a href="#capacity" data-p="capacity">Team capacity</a></div>
-    <div class="navg"><small>Setup</small><a href="#lists" data-p="lists">Lists</a><a href="#settings" data-p="settings">Settings</a><a href="#help" data-p="help">How to Use</a></div>
-    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="small muted ver" style="padding:0 8px">Build 70</div>
+    <div class="navg" id="navAdmin" hidden><small>My Team</small><a href="#team" data-p="team">Team Overview</a><a href="#capacity" data-p="capacity">Team capacity</a></div>
+    <div class="navg"><small>Setup</small><a href="#lists" data-p="lists" id="navLists">Lists</a><a href="#settings" data-p="settings">Settings</a><a href="#feedback" data-p="feedback" id="navFb">Feedback</a><a href="#help" data-p="help">How to Use</a></div>
+    <div class="navg" id="navOut"><a href="#" data-p="signout" data-act="signout">Sign out</a></div>
+    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="small muted ver" style="padding:0 8px">Build 75</div>
   </nav>
   <main id="page" aria-live="polite"></main>
 </div>
@@ -259,16 +303,24 @@ async function tok(){
 }
 window.__lawgOut=async()=>{try{if(S)await fetch(SB_URL+"/auth/v1/logout",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+S.at}})}catch(e){}S=null;saveS();location.reload()};
 /* ---- screens ---- */
+const PAT=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="480" height="480" viewBox="0 0 480 480"><g fill="none" stroke="#0b7a5f" stroke-opacity=".3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><defs><g id="clip"><path d="M10 -20 V12 a10 10 0 0 1 -20 0 V-16 a6 6 0 0 1 12 0 V10"/></g><g id="mug"><path d="M-14 -10 H10 V10 a8 8 0 0 1 -8 8 H-6 a8 8 0 0 1 -8 -8 Z"/><path d="M10 -4 h5 a6 6 0 0 1 0 14 h-5"/><path d="M-6 -17 q-4 -4 0 -8 M2 -17 q-4 -4 0 -8"/></g><g id="note"><path d="M-18 -18 H18 V8 L8 18 H-18 Z"/><path d="M8 18 V8 H18"/><path d="M-10 -8 H8 M-10 0 H2"/></g><g id="calc"><rect x="-14" y="-20" width="28" height="40" rx="4"/><rect x="-9" y="-15" width="18" height="8"/><path d="M-7 0 h.1 M0 0 h.1 M7 0 h.1 M-7 7 h.1 M0 7 h.1 M7 7 h.1 M-7 14 h.1 M0 14 h.1 M7 14 h.1" stroke-width="4"/></g><g id="mail"><rect x="-20" y="-13" width="40" height="26" rx="3"/><path d="M-20 -13 L0 3 L20 -13"/></g><g id="board"><rect x="-16" y="-16" width="32" height="38" rx="3"/><rect x="-7" y="-22" width="14" height="8" rx="2"/><path d="M-8 4 l6 6 l11 -13"/></g><g id="cut"><circle cx="-8" cy="14" r="6"/><circle cx="8" cy="14" r="6"/><path d="M-5 9 L12 -20 M5 9 L-12 -20"/></g><g id="lap"><rect x="-18" y="-16" width="36" height="25" rx="2"/><path d="M-26 17 H26 L20 9 H-20 Z"/><path d="M-6 -4 h12"/></g><g id="cal"><rect x="-18" y="-14" width="36" height="34" rx="4"/><path d="M-18 -4 H18 M-8 -20 V-10 M8 -20 V-10"/><path d="M-9 6 h.1 M0 6 h.1 M9 6 h.1 M-9 13 h.1 M0 13 h.1" stroke-width="4"/></g><g id="bulb"><path d="M0 -22 a14 14 0 0 1 8 25 v5 h-16 v-5 a14 14 0 0 1 8 -25"/><path d="M-6 13 h12 M-4 18 h8"/><path d="M-22 -8 h-5 M22 -8 h5 M-16 -20 l-4 -4 M16 -20 l4 -4"/></g><g id="lens"><circle cx="-4" cy="-4" r="13"/><path d="M6 6 L19 19"/><path d="M-10 -8 a7 7 0 0 1 5 -4"/></g><g id="fold"><path d="M-20 -12 H-6 L0 -6 H20 V14 H-20 Z"/></g><g id="pin"><path d="M-6 -18 H6 L4 -4 L12 4 H-12 L-4 -4 Z"/><path d="M0 4 V19"/></g><g id="clock"><circle r="17"/><path d="M0 -9 V0 L7 4"/><path d="M-12 -21 l-5 4 M12 -21 l5 4"/></g><g id="stap"><path d="M-22 8 H22 V14 H-22 Z"/><path d="M-22 8 Q-22 -4 -6 -6 L22 -2 V8"/></g><g id="pen"><g transform="rotate(-40)"><rect x="-24" y="-6" width="36" height="12"/><path d="M12 -6 L26 0 L12 6"/><path d="M-14 -6 V6"/></g></g><g id="chart"><path d="M-18 18 H18"/><path d="M-14 18 V6 H-6 V18 M-3 18 V-6 H5 V18 M8 18 V-14 H16 V18"/></g><g id="spark"><path d="M0 -8 V8 M-8 0 H8"/></g><g id="dots"><path d="M-8 0 h.1 M0 0 h.1 M8 0 h.1" stroke-width="4"/></g><g id="wavy"><path d="M-14 0 q3.5 -6 7 0 t7 0 t7 0 t7 0"/></g></defs><use href="#clip" transform="translate(60 60) rotate(-15)"/><use href="#mug" transform="translate(180 60) rotate(6)"/><use href="#note" transform="translate(300 60) rotate(8)"/><use href="#calc" transform="translate(420 60) rotate(-8)"/><use href="#pen" transform="translate(0 175) rotate(0)"/><use href="#pen" transform="translate(480 175) rotate(0)"/><use href="#mail" transform="translate(120 175) rotate(10)"/><use href="#board" transform="translate(240 175) rotate(-4)"/><use href="#cut" transform="translate(360 175) rotate(-20)"/><use href="#lap" transform="translate(60 295) rotate(0)"/><use href="#cal" transform="translate(180 295) rotate(-6)"/><use href="#bulb" transform="translate(300 295) rotate(8)"/><use href="#lens" transform="translate(420 295) rotate(-10)"/><use href="#stap" transform="translate(0 410) rotate(0)"/><use href="#stap" transform="translate(480 410) rotate(0)"/><use href="#fold" transform="translate(120 410) rotate(-6)"/><use href="#pin" transform="translate(240 410) rotate(20)"/><use href="#clock" transform="translate(360 410) rotate(8)"/><use href="#spark" transform="translate(120 118) rotate(0)" opacity=".8"/><use href="#dots" transform="translate(240 118) rotate(0)" opacity=".8"/><use href="#wavy" transform="translate(360 118) rotate(0)" opacity=".8"/><use href="#spark" transform="translate(300 235) rotate(0)" opacity=".8"/><use href="#wavy" transform="translate(60 235) rotate(0)" opacity=".8"/><use href="#dots" transform="translate(180 235) rotate(0)" opacity=".8"/><use href="#spark" transform="translate(420 235) rotate(0)" opacity=".8"/><use href="#wavy" transform="translate(180 352) rotate(0)" opacity=".8"/><use href="#spark" transform="translate(60 352) rotate(0)" opacity=".8"/><use href="#dots" transform="translate(300 352) rotate(0)" opacity=".8"/><use href="#spark" transform="translate(420 352) rotate(0)" opacity=".8"/><use href="#dots" transform="translate(120 470) rotate(0)" opacity=".8"/><use href="#wavy" transform="translate(240 470) rotate(0)" opacity=".8"/><use href="#spark" transform="translate(360 470) rotate(0)" opacity=".8"/><use href="#dots" transform="translate(60 5) rotate(0)" opacity=".8"/><use href="#spark" transform="translate(300 5) rotate(0)" opacity=".8"/><use href="#wavy" transform="translate(420 5) rotate(0)" opacity=".8"/><use href="#chart" transform="translate(420 410)"/></g></svg>`;
 function overlay(html){
   let o=document.getElementById("lgGate");
-  if(!o){o=document.createElement("div");o.id="lgGate";o.style.cssText="position:fixed;inset:0;z-index:9999;background:var(--bg,#f2f7f5);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit;color:var(--ink,#1c2b27);overflow:auto";document.body.appendChild(o)}
-  o.innerHTML=html;return o;
+  if(!o){
+    if(!document.getElementById("lgGateCss")){const lk=document.createElement("link");lk.rel="stylesheet";lk.href="https://fonts.googleapis.com/css2?family=Bungee&display=swap";document.head.appendChild(lk);const st=document.createElement("style");st.id="lgGateCss";st.textContent="@keyframes lgroll{to{background-position:480px 480px}}@keyframes lgpop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}@keyframes lgfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}.lgPat{position:fixed;inset:0;background-size:480px 480px;animation:lgroll 80s linear infinite;pointer-events:none}.lgGlow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 330px 400px at 50% 50%,var(--bg,#f2f7f5) 52%,transparent 100%)}.lgCard{animation:lgpop .5s ease-out both}.lgMas{animation:lgfloat 3.2s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.lgPat,.lgCard,.lgMas{animation:none}}";document.head.appendChild(st)}
+    o=document.createElement("div");o.id="lgGate";o.style.cssText="position:fixed;inset:0;z-index:9999;background:var(--bg,#f2f7f5);font-family:inherit;color:var(--ink,#1c2b27);overflow:auto";
+    o.innerHTML='<div class="lgPat" style="background-image:url(\'data:image/svg+xml,'+encodeURIComponent(PAT)+'\')"></div><div class="lgGlow"></div><div id="lgIn" style="position:relative;min-height:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:center;padding:20px"></div>';
+    document.body.appendChild(o)}
+  o.querySelector("#lgIn").innerHTML=html;return o;
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const mascot=(m)=>{try{return typeof lawgy==="function"?lawgy(m||"happy",120):""}catch(e){return""}};
-const card=(inner,m)=>`<div style="background:var(--surface,#fff);border:1px solid var(--line,#d5e1dc);border-radius:16px;padding:28px 28px 24px;width:min(380px,100%);box-shadow:0 8px 30px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:14px;text-align:center"><div style="display:flex;justify-content:center">${mascot(m)}</div><div style="font:700 26px var(--font-head,inherit);color:var(--accent,#0b7a5f);letter-spacing:.02em">LAWG</div>${inner}</div>`;
+const QUOTES=["Small steps every day add up to big wins.", "Log it as you go. Future you says thanks!", "Done is better than perfect.", "One task at a time. You've got this!", "Progress, not perfection.", "Tiny wins count. Log them!", "Start where you are. Use what you have.", "A busy day is just a pile of finished tasks waiting to happen.", "Tick it off and feel the joy!", "Today's effort is tomorrow's easy.", "Steady wins the day.", "Every logged task is a little victory.", "Take a breath, pick one thing, begin.", "You don't have to do it all. Just do the next thing.", "Keep calm and log on!", "Good work leaves a good trail. Keep logging!", "Slow and steady still gets it done.", "Ask for help early. Teams get more done together.", "Rest is part of the work too.", "Make today count. One log at a time!"];const QUOTE=QUOTES[Math.floor(Math.random()*QUOTES.length)];
+const bubble=()=>'<div style="position:relative;align-self:center;max-width:310px;background:#e3f4ee;border:1.5px solid #b3d8ca;border-radius:16px;padding:10px 16px;color:#1c2b27;font-size:14px;line-height:1.35;animation:lgpop .6s .2s ease-out both">'+esc(QUOTE)+'<div style="position:absolute;left:50%;bottom:-8px;width:13px;height:13px;background:#e3f4ee;border-right:1.5px solid #b3d8ca;border-bottom:1.5px solid #b3d8ca;transform:translateX(-50%) rotate(45deg)"></div></div>';
+const TAG='<div style="position:absolute;left:45%;top:53%;transform:translateX(-50%) rotate(-7deg);width:45px;background:#fff;border:1.5px solid #2A1E2E;border-radius:3px;overflow:hidden;box-shadow:0 2px 0 rgba(42,30,46,.25);text-align:center;line-height:1"><div style="background:#E5484D;color:#fff;font:700 4px system-ui,sans-serif;letter-spacing:.14em;padding:1.5px 0 1px">HELLO</div><div style="font-family:Bungee,Impact,system-ui,sans-serif;font-size:7.6px;color:#2A1E2E;padding:3px 0 3px;letter-spacing:.04em">Ringo</div></div>';
+const mascot=(m)=>{try{if(typeof lawgy!=="function")return"";const h=m||"happy";return'<div style="position:relative;display:inline-block">'+lawgy(h,202)+(h==="happy"?TAG:"")+'</div>'}catch(e){return""}};
+const card=(inner,m)=>`<div class="lgCard" style="padding:26px 28px 24px;width:min(380px,100%);display:flex;flex-direction:column;gap:12px;text-align:center">${bubble()}<div class="lgMas" style="display:flex;justify-content:center;margin-top:-4px">${mascot(m)}</div><div class="lgLogo" style="position:relative;display:inline-block;align-self:center;margin:2px 0 0"><div style="font-family:Bungee,Impact,system-ui,sans-serif;font-weight:400;font-size:clamp(58px,19vw,112px);color:var(--accent,#0b7a5f);letter-spacing:.06em;margin-right:-.06em;white-space:nowrap;line-height:1;text-shadow:0 6px 0 #064a3a">LAWG</div><div role="img" aria-label="Log As We Go" style="display:flex;align-items:center;width:100%;margin-top:6px"><svg viewBox="0 0 20 32" width="20" height="32" style="flex:none;position:relative;z-index:1;overflow:visible"><g stroke="#2A1E2E" stroke-width="3"><ellipse cx="10" cy="16" rx="8" ry="14.5" fill="#E8C9A0"/><ellipse cx="10" cy="16" rx="4.4" ry="8.6" fill="none" stroke="#C98F4F" stroke-width="2"/><ellipse cx="10" cy="16" rx="1.4" ry="3" fill="none" stroke="#C98F4F" stroke-width="2"/></g></svg><div style="flex:1;height:32px;margin:0 -10px;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font-family:Bungee,Impact,system-ui,sans-serif;font-size:clamp(9px,3vw,13.5px);letter-spacing:.14em;white-space:nowrap;color:#3b2415;text-shadow:0 1px 0 rgba(255,226,180,.45),0 -1px 0 rgba(0,0,0,.25);background:linear-gradient(#5E3E28,#5E3E28) 5% 30%/5% 2px no-repeat,linear-gradient(#5E3E28,#5E3E28) 93% 70%/5% 2px no-repeat,#8E6444;border-top:3px solid #2A1E2E;border-bottom:3px solid #2A1E2E">LOG AS WE GO</div><svg viewBox="0 0 20 32" width="20" height="32" style="flex:none;position:relative;z-index:1;overflow:visible"><ellipse cx="10" cy="16" rx="8" ry="14.5" fill="#7C5538" stroke="#2A1E2E" stroke-width="3"/></svg></div></div>${inner}</div>`;
 const INP='style="width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line,#ccd);border-radius:8px;font:inherit;margin-top:4px"';
-const BTN='style="padding:11px;border:0;border-radius:8px;background:var(--accent,#0b7a5f);color:#fff;font:700 15px var(--font-head,inherit);cursor:pointer"';
+const BTN='style="padding:11px;border:0;border-radius:8px;background:var(--accent,#0b7a5f);color:#fff;font:700 15px var(--font-head,system-ui,sans-serif);cursor:pointer"';
 const LNK='style="padding:6px;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px"';
 function login(msg,mode){
   return new Promise(res=>{
@@ -540,7 +592,9 @@ const cheer=shadow()+tailSide+feetSit+bodySit+
  `<path d="M-52 62 Q-62 40 -48 22 M-52 62 Q-44 36 -26 28 M-52 62 Q-70 52 -76 30" fill="none" stroke="#E27A8A" stroke-width="3" stroke-dasharray="1 7"/>`+
  conf(-60,30,20,"#E5524A")+conf(-44,16,-30,"#4C9BE8")+conf(-72,44,40,"#F2B84B")+conf(-30,24,10,"#6CC24A")+conf(-52,6,-10,"#E27A8A")+conf(-82,24,30,"#4C9BE8")+conf(-38,-2,50,"#F2B84B")+spark(-62,-8,.9)+spark(84,24,1)+spark(80,100,.8);
 const face=head(0,72,{eyes:"open",mouth:"open",tilt:6});
-return{happy,write,think,sleep,cheer,swamp,face}})();
+const wh=head(0,74,{eyes:"open",mouth:"smile",tilt:0});
+const focus=write.replace(wh,head(0,74,{eyes:"open",mouth:"flat",brow:"focus",tilt:0})+`<path d="M-50 40 l-9 -7 M-54 54 l-11 -2 M-50 68 l-9 5" fill="none" stroke="#2A1E2E" stroke-width="2.6"/><path d="M52 40 l9 -7 M56 54 l11 -2 M52 68 l9 5" fill="none" stroke="#2A1E2E" stroke-width="2.6"/>`);
+return{happy,write,think,sleep,cheer,swamp,face,focus}})();
 function lawgy(mood="happy",size=64){const vb={face:[-46,32,92,84],think:[-98,-28,204,204],cheer:[-98,-28,204,204],swamp:[-98,-28,204,204]}[mood]||[-72,28,174,148];return`<svg class="lawgy" viewBox="${vb.join(" ")}" width="${size}" height="${Math.round(size*vb[3]/vb[2])}" role="img" aria-label="Ringo, the LAWG mascot"><g stroke="#2A1E2E" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${LG[mood]||LG.happy}</g></svg>`}
 function lawgySquirrel(mood="happy",size=64){
   const O="#2A1E2E",B="#C0834A",S="#9A6234",G="#5DBE4A";
@@ -719,6 +773,18 @@ const sec=(title,body,note)=>`<section class="sec"><header><h2>${title}</h2>${no
 function avgTurn(a){const v=a.filter(t=>t.turn!=null).map(t=>t.turn);return v.length?avg(v):null}
 
 /* ---------- breakdown tables ---------- */
+function breakdownX(list,keyf,labelHead,withPct,id){
+  const g=groupBy(list.filter(t=>keyf(t)),keyf);
+  let rows=[...g].map(([k,a])=>({k,total:a.length,open:a.filter(t=>t.status==="Open"||t.status==="Due Today").length,over:a.filter(t=>t.status==="Overdue").length,done:a.filter(t=>t.cp!=null).length,avg:avgTurn(a)}));
+  const all=rows.length,N=list.length,q=String(UI[id+"Q"]||"").trim().toLowerCase();
+  rows=rows.filter(r=>(!q||r.k.toLowerCase().includes(q))&&(!UI[id+"Open"]||r.open>0)&&(!UI[id+"Over"]||r.over>0));
+  const S=UI[id+"S"]||{k:"total",d:-1},val={k:r=>r.k.toLowerCase(),total:r=>r.total,open:r=>r.open,over:r=>r.over,done:r=>r.done,avg:r=>r.avg};
+  rows.sort((a,b)=>{const x=val[S.k](a),y=val[S.k](b);if(x==null&&y==null)return a.k.localeCompare(b.k);if(x==null)return 1;if(y==null)return -1;return(x<y?-1:x>y?1:a.k.localeCompare(b.k))*S.d});
+  const cols=[["k",labelHead],["total","Total"],...(withPct?[["pct","% of tasks"]]:[]),["open","Open"],["over","Overdue"],["done","Completed"],["avg","Avg turnaround (h:mm)"]];
+  const hd=cols.map(([k,l])=>k==="pct"?`<button class="sh" data-act="bdsort" data-id="${id}" data-c="total" aria-label="Sort by % of tasks">${l}<span class="ar${S.k==="total"?" on":""}">${S.k==="total"?(S.d>0?"▲":"▼"):"↕"}</span></button>`:`<button class="sh" data-act="bdsort" data-id="${id}" data-c="${k}" aria-label="Sort by ${esc(l)}">${l}<span class="ar${S.k===k?" on":""}">${S.k===k?(S.d>0?"▲":"▼"):"↕"}</span></button>`);
+  const f=`<div class="filters"><label class="f">Filter<input id="${id}Q" type="search" data-k="${id}Q" value="${esc(UI[id+"Q"]||"")}" placeholder="Type to filter"></label><label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="${id}Open"${UI[id+"Open"]?" checked":""} style="min-height:0"> With open tasks</label><label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="${id}Over"${UI[id+"Over"]?" checked":""} style="min-height:0"> With overdue tasks</label><span class="muted small" style="margin-left:auto">${rows.length} of ${all}</span></div>`;
+  return f+table(hd,rows.map(r=>[esc(r.k),r.total,...(withPct?[pct(r.total,N,1)]:[]),r.open,r.over,r.done,hm(r.avg)]),{left:[0],maxh:520,empty:"Nothing matches this filter."});
+}
 function breakdown(list,keyf,labelHead,withPct){
   const g=groupBy(list.filter(t=>keyf(t)),keyf);
   const rows=[...g].map(([k,a])=>({k,total:a.length,open:a.filter(t=>t.status==="Open"||t.status==="Due Today").length,over:a.filter(t=>t.status==="Overdue").length,done:a.filter(t=>t.cp!=null).length,avg:avgTurn(a)}));
@@ -825,7 +891,7 @@ function pgSummary(){
   +sec(`This month · ${MONL[m]} ${y}`,`<div class="kpis">${kpi("Received",rcv.length)}${kpi("Completed",cmp.length)}${kpi("On-time %",pct(cmpOT.filter(t=>t.ontime==="Yes").length,cmpOT.length))}${kpi("Avg turnaround (h:mm)",hm(avgTurn(cmp)))}${kpi("Open now (incl. due today)",open.length)}${kpi("Overdue now",over.length,over.length?"bad":"")}${kpi("Entries needing attention",fixes,fixes?"warn":"good")}</div>`)
   +`<div class="grid g2">${sec("Share of tasks by task type",`<div class="panel">${pieBlock(byTask,v=>v,"Tasks by task type")}</div>`,"top 8, the rest grouped as Other")}${sec("Share of tasks by stakeholder",`<div class="panel">${pieBlock(byStake,v=>v,"Tasks by stakeholder")}</div>`)}</div>`
   +sec("Top 5 time sinks",table(["Task","Completed","Total time (h:mm)"],sinks.map(s=>[esc(s.k),s.n,hm(s.tot)]),{left:[0],empty:"Complete some tasks to see where the time goes."}),"all-time, see Process Insights to filter by date")
-  +sec("By task",breakdown(T,t=>t.task,"Task"),"largest first")+sec("By stakeholder",breakdown(T,t=>t.stakeholder,"Stakeholder",true),"largest share first");
+  +sec("By task",breakdownX(T,t=>t.task,"Task",false,"bdT"),"click a heading to sort, or use the filter")+sec("By stakeholder",breakdown(T,t=>t.stakeholder,"Stakeholder",true),"largest share first");
 }
 function periodAgg(list,from,to){
   const rc=list.filter(t=>inRange(t.rec,from,to)),cm=list.filter(t=>inRange(t.cp,from,to));return{rc,cm};
@@ -954,34 +1020,74 @@ function remDueList(a){
   return table(["Status","Task","Stakeholder","Due","Reminder",""],a.map(t=>[schip(t),taskCell(t),esc(t.stakeholder),fds(t.du),rel(t.rem),
     rbtn("snooze",t.id,"Snooze "+SNOOZE()+" days","pri")+rbtn("tomorrow",t.id,"Tomorrow")+rbtn("done",t.id,"Done")+rbtn("edit",t.id,"Edit")+rbtn("clearrem",t.id,"Clear","ghost")]),{left:[0,1,2],wrap:[1],maxh:380});
 }
+function capBurst(k){
+  const O="#2A1E2E",cfg=k==="good"?{c:"#7ADB91",l:["AVAILABLE!"],f:30}:k==="warn"?{c:"#FFD36B",l:["GETTING BUSY!"],f:29}:{c:"#FF7B6E",l:["SWAMPED!!"],f:34};
+  const cx=160,cy=-22,rx=148,ry=cfg.l.length>1?46:38,N=22;let d="";
+  for(let i=0;i<N*2;i++){const a=i*Math.PI/N,o=i%2===0,r=o?1+.05*Math.sin(i*2.3):.8+.04*Math.cos(i*1.7);d+=(i?"L":"M")+(cx+rx*r*Math.cos(a)).toFixed(1)+" "+(cy+ry*r*Math.sin(a)).toFixed(1)}
+  d+="Z";
+  const lh=cfg.f*1.05,y0=cy+(cfg.f*.34)-(cfg.l.length-1)*lh/2;
+  const tx=cfg.l.map((t,i)=>`<text x="${cx}" y="${(y0+i*lh).toFixed(1)}" text-anchor="middle" style="fill:${O};stroke:#fff;stroke-width:3px;paint-order:stroke;font:italic 900 ${cfg.f}px var(--font-head,Impact,Helvetica,Arial,sans-serif);letter-spacing:.02em">${t}</text>`).join("");
+  return`<g class="burst"><path d="${d}" fill="${cfg.c}" stroke="${O}" stroke-width="3.4" stroke-linejoin="round" transform="translate(3,4)" opacity=".25" stroke-opacity="0"/><path d="${d}" fill="${cfg.c}" stroke="${O}" stroke-width="3.4" stroke-linejoin="round"/>${tx}</g>`}
+function capGauge(open,k){
+  const O="#2A1E2E",CX=160,CY=172,R=108,G="#4CBF6B",A="#F2B84B",Rd="#E5524A";
+  const P=(deg,r)=>[(CX+r*Math.cos(deg*Math.PI/180)).toFixed(1),(CY-r*Math.sin(deg*Math.PI/180)).toFixed(1)];
+  const arc=(d1,d2,r)=>{const[a,b]=P(d1,r),[c,d]=P(d2,r);return`M${a} ${b} A${r} ${r} 0 0 1 ${c} ${d}`};
+  const seg=(d1,d2,col)=>`<path d="${arc(d1,d2,R)}" fill="none" stroke="${col}" stroke-width="40"/>`;
+  const sep=d=>{const[a,b]=P(d,R-24),[c,e]=P(d,R+24);return`<path d="M${a} ${b} L${c} ${e}" stroke="${O}" stroke-width="5" stroke-linecap="round"/>`};
+  const face=(d,kind)=>{const[x,y]=P(d,R);
+    const eyes=kind==="bad"?`<circle cx="${x-5}" cy="${y-3}" r="2.6" fill="${O}" stroke="none"/><circle cx="${x+5}" cy="${y-3}" r="2.6" fill="${O}" stroke="none"/>`:`<circle cx="${x-5}" cy="${y-3}" r="2.2" fill="${O}" stroke="none"/><circle cx="${x+5}" cy="${y-3}" r="2.2" fill="${O}" stroke="none"/>`;
+    const mouth=kind==="good"?`<path d="M${x-6} ${y+3} q6 7 12 0" fill="none" stroke="${O}" stroke-width="2.2"/>`:kind==="warn"?`<path d="M${x-5} ${y+6} h10" fill="none" stroke="${O}" stroke-width="2.2"/>`:`<path d="M${x-7} ${y+8} q3.5 -6 7 0 t7 0" fill="none" stroke="${O}" stroke-width="2.2"/>`;
+    return`<g class="pop"><circle cx="${x}" cy="${y}" r="15" fill="#fff" stroke="${O}" stroke-width="2.6"/>${eyes}${mouth}</g>`};
+  const ang=-90+Math.min(1,(open+.5)/18)*180;
+  return`<svg class="gg ${k}" viewBox="0 -70 320 326" aria-hidden="true">
+  <ellipse cx="160" cy="246" rx="120" ry="8" fill="#000" opacity=".12"/>
+  <path d="${arc(180,0,R)}" fill="none" stroke="${O}" stroke-width="52" stroke-linecap="round"/>
+  ${seg(180,120,G)}${seg(120,60,A)}${seg(60,0,Rd)}
+  <path d="${arc(176,4,R+13)}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+  ${sep(120)}${sep(60)}
+  ${face(150,"good")}${face(90,"warn")}${face(30,"bad")}
+  <g class="needle" style="--a:${ang.toFixed(1)}deg"><g class="nw"><path d="M-14 0 L0 -94 L14 0 Z" transform="translate(${CX},${CY})" fill="${O}" stroke="${O}" stroke-width="3.2" stroke-linejoin="round"/></g></g>
+  <circle cx="${CX}" cy="${CY}" r="19" fill="${O}"/><circle cx="${CX}" cy="${CY}" r="9" fill="#F6DCA8" stroke="${O}" stroke-width="2"/>
+  <rect x="112" y="${CY+14}" width="96" height="56" rx="14" fill="#fff" stroke="${O}" stroke-width="3.2"/>
+  <text x="${CX}" y="${CY+43}" text-anchor="middle" style="fill:${O};stroke:none;font:800 27px var(--font-head,Helvetica,Arial,sans-serif)">${open}</text>
+  <text x="${CX}" y="${CY+61}" text-anchor="middle" style="fill:${O};stroke:none;font:700 12px var(--font-head,Helvetica,Arial,sans-serif);letter-spacing:.08em;text-transform:uppercase">${open===1?"Task":"Tasks"}</text>
+  ${k==="bad"?`<path class="dr" d="M${CX+130} 14 q7 11 0 16 q-7 -5 0 -16Z" fill="#6FBDF2" stroke="${O}" stroke-width="2.2"/><path class="dr" style="animation-delay:.6s" d="M${CX-132} 30 q6 10 0 14 q-6 -4 0 -14Z" fill="#6FBDF2" stroke="${O}" stroke-width="2.2"/>`:""}
+  ${capBurst(k)}
+  </svg>`}
 function pgCapacity(){
   const eds=Object.entries(CAPS).filter(([u,c])=>c&&c.role!=="viewer").sort((x,y)=>String(x[1].name||"").localeCompare(String(y[1].name||"")));
   if(!eds.length)return head("Team capacity","How much room each editing user has for new tasks.")+`<div class="tw"><div class="empty">${lawgy("sleep",84)}No editing users to show yet.</div></div>`;
   const sel=eds.find(([u])=>u===UI.capUid)?UI.capUid:eds[0][0],c=CAPS[sel],nm=c.name||"Editing user",open=+c.open||0,snz=+c.snoozed||0;
   const lv=open<=5?{k:"good",s:"Available",m:"cheer",a:"bob",say:open===0?`${nm} has nothing open and can take more!`:`${nm} has plenty of room. Send more over!`}
-    :open<=11?{k:"warn",s:"Moderately Available",m:"think",a:"sway",say:`${nm} has a fair bit on. Hmm, let me think.`}
-    :{k:"bad",s:"Swamped",m:"swamp",a:"shake",say:`${nm} is swamped! Maybe give a hand.`};
+    :open<=11?{k:"warn",s:"Getting Busy",m:"focus",a:"work",say:`${nm} is getting busy. Heads down and focused!`}
+    :{k:"bad",s:"Swamped",m:"swamp",a:"shake",say:`${nm} is swamped right now. A little extra time, please!`};
   return `<div class="scope"><label class="f" style="flex-direction:row;align-items:center;gap:8px;color:inherit">Editing user<select data-capuser aria-label="Editing user">${eds.map(([u,x])=>`<option value="${esc(u)}"${u===sel?" selected":""}>${esc(x.name||"Editing user")}</option>`).join("")}</select></label></div>`
-  +head(esc(nm),`${fd(TODAY)}. Capacity for new tasks right now.`)+`<div class="cap">
-  <div class="capc ${lv.k}"><small>Open tasks</small><div class="n" aria-label="${open} open tasks">${open}</div><span class="st">${lv.s}</span>
-  <div class="key">Available: 5 or fewer open tasks<br>Moderately Available: 6 to 11<br>Swamped: 12 or more${snz?`<br><br>${snz} snoozed task${snz===1?" is":"s are"} not counted.`:""}</div></div>
-  <div class="capc capm"><div class="bubble">${esc(lv.say)}</div><div class="lgfig ${lv.a}">${lawgy(lv.m,200)}</div></div></div>`;
+  +head(esc(nm),`<b>${open} ${open===1?"Task":"Tasks"}</b> open · ${fd(TODAY)}`)+`<div class="cap">
+  <div class="capc gaugec ${lv.k}" role="img" aria-label="${open} open tasks. ${lv.s}." title="${open} open tasks, ${lv.s}${snz?`. ${snz} snoozed task${snz===1?" is":"s are"} not counted.`:""}">${capGauge(open,lv.k)}</div>
+  <div class="capc capm"><div class="bubble">${esc(lv.say)}</div><div class="lgfig ${lv.a}">${lawgy(lv.m,lv.m==="focus"?215:200)}</div></div></div>`;
 }
+function dItem(t,cls,meta,acts,st){
+  const edit=RO()?"":` data-act="edit" data-id="${t.id}" title="Open to edit"`;
+  return`<div class="dit ${cls||""}"${edit}><div class="dn">${st?schip(t)+" ":""}${esc(t.task)}</div>${t.info?`<div class="di">${esc(t.info)}</div>`:""}<div class="ds">${esc(t.stakeholder||"No stakeholder")}${meta?" · "+meta:""}</div></div>`}
+function dCol(label,n,tone,items,emptyMsg){
+  return`<div class="dcol">${kpi(label,n,tone)}<div class="dlist">${items.length?items.join(""):`<div class="dempty">${emptyMsg}</div>`}</div></div>`}
 function pgDashboard(){
   const n=SNOOZE(),notDone=T.filter(t=>t.cp==null),dueT=notDone.filter(t=>t.du===TODAY),under=notDone.filter(t=>t.remDue).sort((a,b)=>a.rem-b.rem),snz=notDone.filter(t=>t.snoozed).sort((a,b)=>a.rem-b.rem);
   const rank={"Overdue":0,"Due Today":1,"Open":2},open=notDone.filter(t=>!t.snoozed).sort((a,b)=>(rank[a.status]-rank[b.status])||((a.du??1e9)-(b.du??1e9))||((a.rec||0)-(b.rec||0)));
-  const empty=m=>`<div class="tw"><div class="empty">${lawgy("sleep",54)}${m}</div></div>`;
   const mood=!notDone.length?"cheer":(dueT.length||under.length)?"think":"happy";
   const hi=!notDone.length?"Everything is done. Log as we go!":dueT.length?`${dueT.length} due today. Let's roll!`:under.length?`${under.length} reminder${under.length===1?"":"s"} to follow up.`:"All calm. Log as we go!";
-  return head("Dashboard",`${fd(TODAY)} · ${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][dow(TODAY)]}. What to log, what is due, and what needs a follow-up.`,`<div class="hello"><div class="bubble">${esc(hi)}</div>${lawgy(mood,92)}</div>`)
-  +sec("Create a log",RO()?empty(SCOPE!=="me"?"This is a read-only view. Switch the “Viewing” menu to My log to create entries.":"You have viewing rights, so you cannot create entries."):quickBar())
-  +`<div class="kpis" style="margin-top:22px">${kpi("Due today",dueT.length,dueT.length?"warn":"")}${kpi("Under reminder",under.length,under.length?"warn":"")}${kpi("On snooze",snz.length)}${kpi("Open tasks",open.length)}</div>`
-  +sec(`Tasks due today (${dueT.length})`,dueT.length?table(["Status","Task","Stakeholder","Received","Days open",""],dueT.map(t=>[schip(t),taskCell(t),esc(t.stakeholder),fds(t.rec),t.days,(t.st==null?rbtn("start",t.id,"Start"):"")+rbtn("done",t.id,"Done","pri")+rbtn("edit",t.id,"Edit")]),{left:[0,1,2],wrap:[1],maxh:380}):empty("Nothing is due today."))
-  +sec(`Under reminder (${under.length})`,under.length?remDueList(under):empty("No reminders have come due."),`snooze brings a task back after ${n} day${n===1?"":"s"}; change this under Settings`)
-  +sec(`Tasks on snooze (${snz.length})`,snz.length?table(["Status","Task","Stakeholder","Due","Reappears",""],snz.map(t=>[schip(t),taskCell(t),esc(t.stakeholder),fds(t.du),fds(t.rem)+` <span class="tag">${rel(t.rem)}</span>`,
-    rbtn("remnow",t.id,"Remind now")+rbtn("edit",t.id,"Edit")+rbtn("clearrem",t.id,"Clear","ghost")]),{left:[0,1,2],wrap:[1],maxh:380}):empty("No tasks are snoozed."),"hidden from Open tasks until the reminder date")
-  +sec(`Open tasks (${open.length})`,open.length?table(["Status","Task","Stakeholder","Received","Due","Days open","Reminder",""],open.map(t=>[schip(t),taskCell(t),esc(t.stakeholder),fds(t.rec),fds(t.du),t.days,remCell(t),
-    (t.st==null?rbtn("start",t.id,"Start"):"")+rbtn("done",t.id,"Done","pri")+rbtn("edit",t.id,"Edit")+(t.rem==null?rbtn("remind",t.id,"Remind"):"")]),{left:[0,1,2],wrap:[1],maxh:560}):empty("No open tasks. Nice."),"overdue first, then by due date; snoozed tasks are listed above");
+  const cDue=dueT.map(t=>dItem(t,"dd",`${t.days} day${t.days===1?"":"s"} open`,(t.st==null?rbtn("start",t.id,"Start"):"")+rbtn("done",t.id,"Done","pri")));
+  const cRem=under.map(t=>dItem(t,"",`due ${fds(t.du)||"-"} · ${rel(t.rem)}`,rbtn("snooze",t.id,"Snooze "+n+"d","pri")+rbtn("tomorrow",t.id,"Tomorrow")+rbtn("done",t.id,"Done")+rbtn("clearrem",t.id,"Clear","ghost")));
+  const cSnz=snz.map(t=>dItem(t,"",`due ${fds(t.du)||"-"} · back ${fds(t.rem)} (${rel(t.rem)})`,rbtn("remnow",t.id,"Remind now")+rbtn("clearrem",t.id,"Clear","ghost")));
+  const cOpen=open.map(t=>dItem(t,t.status==="Overdue"?"od":t.status==="Due Today"?"dd":"",`${fds(t.rec)||"-"}${t.du!=null?" → due "+fds(t.du):""} · ${t.days}d`,(t.st==null?rbtn("start",t.id,"Start"):"")+rbtn("done",t.id,"Done","pri")+(t.rem==null?rbtn("remind",t.id,"Remind"):""),t.status==="Overdue"||t.status==="Due Today"));
+  return head("Dashboard",`${fd(TODAY)} · ${["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][dow(TODAY)]}`,`<div class="hello"><div class="bubble">${esc(hi)}</div>${lawgy(mood,92)}</div>`)
+  +(RO()?"":`<div class="logcta" style="margin:0 0 14px"><button class="pri" data-act="new">+ Log a task</button></div>`)
+  +`<div class="dcols">`
+  +dCol("Due today",dueT.length,dueT.length?"warn":"",cDue,"Nothing is due today.")
+  +dCol("Under reminder",under.length,under.length?"warn":"",cRem,"No reminders have come due.")
+  +dCol("On snooze",snz.length,"",cSnz,"No tasks are snoozed.")
+  +dCol("Open tasks",open.length,"",cOpen,"No open tasks. Nice.")
+  +`</div>`;
 }
 async function setRemind(id,val,msg){
   const t=DATA.tasks.find(x=>x.id===id);if(!t)return;const o={...t};if(val)o.remind=val;else delete o.remind;
@@ -1037,12 +1143,12 @@ function pgTeam(){
   const stat=a=>{const d=a.filter(t=>t.cp!=null),o=d.filter(t=>t.ontime),wt=d.filter(t=>t.target!=null&&t.turn!=null),act=sum(wt,t=>t.turn);
     return{n:a.length,open:a.filter(t=>t.status==="Open"||t.status==="Due Today").length,over:a.filter(t=>t.status==="Overdue").length,done:d.length,ot:o.length?o.filter(t=>t.ontime==="Yes").length/o.length:null,avg:avgTurn(a),speed:act?sum(wt,t=>t.target)/act:null,fix:a.filter(t=>t.check&&t.check!=="OK").length,last:Math.max(-1,...a.flatMap(t=>[t.rec,t.cp].filter(x=>x!=null)))}};
   const rows=per.map(x=>({...x,s:stat(x.a)})).sort((p,q)=>q.s.n-p.s.n);
-  const trows=rows.map(r=>[esc(uname(r.u))+(USERS[r.u]?"":` <span class="tag">not registered</span>`),r.s.n,r.s.open,r.s.over,r.s.done,pct(r.s.done,r.s.n),r.s.ot==null?"-":Math.round(r.s.ot*100)+"%",hm(r.s.avg),r.s.speed==null?"-":Math.round(r.s.speed*100)+"%",r.s.fix,r.s.last>=0?fd(r.s.last):"-",`<button class="sm" data-act="viewuser" data-u="${esc(r.u)}">View log</button>`]);
+  const trows=rows.map(r=>[esc(uname(r.u))+(USERS[r.u]?"":` <span class="tag">not registered</span>`),r.s.n,r.s.open,r.s.over,r.s.done,pct(r.s.done,r.s.n),r.s.ot==null?"-":Math.round(r.s.ot*100)+"%",hm(r.s.avg),r.s.speed==null?"-":Math.round(r.s.speed*100)+"%",r.s.fix,r.s.last>=0?fd(r.s.last):"-",ME.admin?`<button class="sm" data-act="viewuser" data-u="${esc(r.u)}">View log</button>`:""]);
   const T_=stat(all);trows.push({tot:true,c:["Everyone",T_.n,T_.open,T_.over,T_.done,pct(T_.done,T_.n),T_.ot==null?"-":Math.round(T_.ot*100)+"%",hm(T_.avg),T_.speed==null?"-":Math.round(T_.speed*100)+"%",T_.fix,"",""]});
   const Y=Number(UI.teamYear),yrs=[...new Set([new Date().getFullYear(),...all.flatMap(t=>[t.rec,t.cp].filter(x=>x!=null).map(x=>dd(x).getUTCFullYear()))])].sort();
   const months=MON.map((_,m)=>{const rc=all.filter(t=>inRange(t.rec,monthStart(Y,m),monthEnd(Y,m))),cm=all.filter(t=>inRange(t.cp,monthStart(Y,m),monthEnd(Y,m)));return{l:MON[m],full:MONL[m]+" "+Y,v:rc.length,v2:cm.length,tip:(rc.length?tipRow("Completed vs received",Math.round(100*cm.length/rc.length)+"%"):"")+(cm.length?tipRow("Avg turnaround",hm(avgTurn(cm))):"")+tipTop(cm,t=>typeof uname==="function"&&t._u?uname(t._u):"","Most completed by",4)+tipTop(rc,t=>t.task,"Most received",4)}});
   const byTask=[...groupBy(all,t=>t.task)].map(([k,a])=>({name:k,v:a.length}));
-  return head("Team Overview","Everyone's logs together. Only administrators see this page.",Object.keys(USERS).some(isTest)?`<label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="incTest"${UI.incTest?" checked":""} style="min-height:0"> Include test accounts</label>`:"")
+  return head("Team Overview","Everyone's logs together.",Object.keys(USERS).some(isTest)?`<label class="f" style="flex-direction:row;align-items:center;gap:6px"><input type="checkbox" data-k="incTest"${UI.incTest?" checked":""} style="min-height:0"> Include test accounts</label>`:"")
   +sec("All users",`<div class="kpis">${kpi("People with entries",rows.filter(r=>r.s.n).length)}${kpi("Registered users",Object.keys(USERS).filter(u=>UI.incTest||!isTest(u)).length)}${kpi("Total tasks",T_.n)}${kpi("Open",T_.open)}${kpi("Overdue",T_.over,T_.over?"bad":"")}${kpi("Completed",T_.done)}${kpi("On-time %",T_.ot==null?"-":Math.round(T_.ot*100)+"%")}${kpi("Avg turnaround (h:mm)",hm(T_.avg))}${kpi("Entries needing attention",fix,fix?"warn":"good")}${kpi("Reminders due now",all.filter(t=>t.remDue).length)}</div>`)
   +sec("By person",table(["Person","Tasks","Open","Overdue","Completed","Completion rate","On-time %","Avg turnaround (h:mm)","Speed vs standard","Needs fixing","Last activity",""],trows,{left:[0],empty:"No entries yet. People appear here once they log tasks."}),"speed vs standard needs target times on the Lists page; above 100% is faster than target")
   +`<div class="grid g2">${sec("Share of tasks by person",`<div class="panel">${pieBlock(rows.map(r=>({name:uname(r.u),v:r.s.n})),v=>v,"Tasks by person")}</div>`)}${sec("Share of tasks by task type",`<div class="panel">${pieBlock(byTask,v=>v,"Tasks by task type")}</div>`,"all users combined")}</div>`
@@ -1050,11 +1156,12 @@ function pgTeam(){
   +sec("By task, all users",breakdown(all,t=>t.task,"Task"),"largest first")
   +sec("By stakeholder, all users",breakdown(all,t=>t.stakeholder,"Stakeholder",true),"largest share first");
 }
-const PAGES={capacity:pgCapacity,dashboard:pgDashboard,team:pgTeam,settings:pgSettings,daily:pgDaily,log:pgLog,summary:pgSummary,period:pgPeriod,insights:pgInsights,performance:pgPerformance,pivot:pgPivot,lists:pgLists,help:pgHelp};
+const PAGES={feedback:()=>pgFeedback(),capacity:pgCapacity,dashboard:pgDashboard,team:pgTeam,settings:pgSettings,daily:pgDaily,log:pgLog,summary:pgSummary,period:pgPeriod,insights:pgInsights,performance:pgPerformance,pivot:pgPivot,lists:pgLists,help:pgHelp};
 let CUR="dashboard";
 const isView=()=>READY&&!LOCAL&&ME.role==="viewer"&&!ME.admin;
 const isPrev=()=>READY&&!LOCAL&&ME.admin&&!UI.prevOff&&SCOPE!=="me"&&SCOPE!=="all"&&ROLES[SCOPE]?.role==="viewer";
-function pageKey(){let p=CUR;if(READY&&!LOCAL&&!ME.admin&&!PROFILE?.username)p="settings";if(p==="team"&&!ME.admin)p="dashboard";if(isPrev())p="capacity";else if(isView())p=!PROFILE?.username||p==="settings"?"settings":"capacity";else if(p==="capacity"&&!ME.admin)p="dashboard";return p}
+const TEAMOK=()=>ME.admin||ME.role!=="viewer";
+function pageKey(){let p=CUR;if(p==="lists"&&!ME.admin&&!LOCAL)p="dashboard";if(READY&&!LOCAL&&!ME.admin&&!PROFILE?.username)p="settings";if(p==="team"&&!TEAMOK())p="dashboard";if(isPrev())p="capacity";else if(isView())p=!PROFILE?.username||p==="settings"?"settings":"capacity";else if(p==="capacity"&&!TEAMOK())p="dashboard";return p}
 function scopeBar(p){
   if(!ME.admin||LOCAL||(p==="capacity"&&!isPrev())||!["capacity","dashboard","daily","log","summary","period","insights","performance","pivot"].includes(p))return"";
   const opts=[["me","My log"],["all","Everyone (all users)"],...Object.keys(USERS).filter(u=>u!==ME.uid).map(u=>[u,uname(u)])];
@@ -1066,7 +1173,8 @@ function render(){
   $("#page").innerHTML=(window.pendBanner?window.pendBanner():"")+(LOCAL?`<div class="banner">Not signed in to the shared store, so changes are kept in this browser only.</div>`:"")+(READY&&!LOCAL&&ME.role==="admin"&&!ME.admin?`<div class="banner">Your role is Administrator, but the owner also needs to share this page with you as an Editor before you can see everyone's data.</div>`:"")+(READY?scopeBar(p)+PAGES[p]():`<div class="empty">${lawgy("think",84)}Loading your log…</div>`);
   $$(".navg a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===p?"page":"false"));
   if(!$("#brandMark").firstChild)$("#brandMark").innerHTML=lawgy("face",38);
-  {const V=isView()||isPrev();{const ns=$("#navViewSet");if(ns)ns.hidden=!isView()}$$(".navg").forEach(g=>{g.hidden=g.id==="navView"?!V:V||(g.id==="navAdmin"&&!(ME.admin&&!LOCAL))})}
+  {const V=isView()||isPrev();{const ns=$("#navViewSet");if(ns)ns.hidden=!isView()}$$(".navg").forEach(g=>{g.hidden=g.id==="navView"?!V:V||(g.id==="navAdmin"&&!(!LOCAL&&TEAMOK()))})}
+  {const nl=$("#navLists");if(nl)nl.hidden=!(ME.admin||LOCAL);const nf=$("#navFb");if(nf){nf.hidden=LOCAL||!(ME.admin||ME.role!=="viewer");const n=ME.admin?fbOpenCount():0,lb=nf.querySelector(".lb"),t="Feedback"+(n?" ("+n+")":"");if(lb)lb.textContent=t;else nf.textContent=t;nf.title=t}}
   {const rc=T.filter(t=>t.cp==null&&(t.remDue||t.du===TODAY)).length,a=$('a[data-p="dashboard"]');if(a){const lb=a.querySelector(".lb"),t="Dashboard"+(rc?" ("+rc+")":"");if(lb)lb.textContent=t;else a.textContent=t;a.title=t;a.dataset.badge=rc?"1":""}}
   $("#dl")?.remove();
   const dl=document.createElement("div");dl.id="dl";dl.hidden=true;dl.innerHTML=`<datalist id="dl-task">${taskNames().map(n=>`<option value="${esc(n)}">`).join("")}</datalist><datalist id="dl-stake">${stakeNames().map(n=>`<option value="${esc(n)}">`).join("")}</datalist>`;document.body.appendChild(dl);
@@ -1155,6 +1263,42 @@ function csv(){
   claude.use("downloads").then(d=>{if(!d){toast("Downloads are not available here");return}return d.save({filename:"LAWG_task_log_"+dstr(TODAY)+".csv",data:out}).then(()=>toast("Exported"))}).catch(e=>{if(e&&e.code!=="declined")toast("Export failed")});
 }
 
+function bkExp(){
+  const b={app:"LAWG",v:1,exported:new Date().toISOString(),profile:PROFILE||null,lists:{tasks:DATA.lists.tasks,stakeholders:DATA.lists.stakeholders,autoHigh:DATA.lists.autoHigh},entries:(LOGS[ME.uid]||[]).map(t=>({...t}))};
+  claude.use("downloads").then(d=>{if(!d){toast("Downloads are not available here");return}return d.save({filename:"LAWG_backup_"+dstr(TODAY)+".json",data:JSON.stringify(b)}).then(()=>toast("Backup saved"))}).catch(e=>{if(e&&e.code!=="declined")toast("Backup failed")});
+}
+
+let FB={};
+const fbAll=()=>Object.entries(FB).filter(([u,d])=>d&&Array.isArray(d.items)).flatMap(([u,d])=>d.items.map(i=>({...i,u,name:d.name||""})));
+const fbOpenCount=()=>fbAll().filter(i=>!i.done).length;
+async function fbSend(){
+  const el=$("#fbText"),kd=$("#fbKind"),text=(el&&el.value||"").trim();
+  if(!text){toast("Write a message first");return}
+  if(!STORE||LOCAL){toast("Feedback needs a signed-in account");return}
+  const cur=FB[ME.uid]||{},items=[{id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),kind:kd?kd.value:"Suggestion",text:text.slice(0,2000),at:new Date().toISOString()},...(cur.items||[])].slice(0,200);
+  try{await STORE.doc("feedback/"+ME.uid).set({name:PROFILE?.username||"",items});UI.fbDraft="";toast("Sent. Thank you!");render()}catch(e){toast("Could not send: "+(e.code||e.message))}
+}
+async function fbSet(u,id,what){
+  const d=FB[u];if(!d||!STORE)return;
+  const items=what==="del"?d.items.filter(i=>i.id!==id):d.items.map(i=>i.id===id?{...i,done:what==="done"}:i);
+  try{await STORE.doc("feedback/"+u).set({...d,items})}catch(e){toast("Could not update: "+(e.code||e.message))}
+}
+function pgFeedback(){
+  const dt=x=>{try{const d=new Date(x);return pad(d.getDate())+" "+MON[d.getMonth()]+" "+d.getFullYear()+" "+pad(d.getHours())+":"+pad(d.getMinutes())}catch(e){return""}};
+  if(LOCAL)return head("Feedback","Suggestions and feedback.")+`<div class="panel how"><p>Feedback is available when you are signed in.</p></div>`;
+  if(ME.admin){
+    const all=fbAll().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+    const row=i=>`<div class="fbitem${i.done?" done":""}"><div class="fbh"><b>${esc(i.name||uname(i.u))}</b><span class="tag">${esc(i.kind||"Suggestion")}</span><span>${dt(i.at)}</span>${i.done?'<span class="chip ok">Done</span>':'<span class="chip warn">New</span>'}</div><div class="fbt">${esc(i.text)}</div><div style="display:flex;gap:6px;margin-top:8px">${i.done?`<button class="sm" data-act="fbopen" data-u="${esc(i.u)}" data-i="${esc(i.id)}">Reopen</button>`:`<button class="sm pri" data-act="fbdone" data-u="${esc(i.u)}" data-i="${esc(i.id)}">Mark done</button>`}<button class="sm ghost danger" data-act="fbdel" data-u="${esc(i.u)}" data-i="${esc(i.id)}">Delete</button></div></div>`;
+    const nw=all.filter(i=>!i.done),dn=all.filter(i=>i.done);
+    return head("Feedback","Suggestions and problems sent in by your team.")
+      +sec(`New (${nw.length})`,nw.length?nw.map(row).join(""):`<div class="dempty">Nothing new.</div>`)
+      +(dn.length?sec(`Done (${dn.length})`,dn.map(row).join("")):"");
+  }
+  const mine=((FB[ME.uid]||{}).items||[]).slice().sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  return head("Suggestions and feedback","Tell the administrator what would make LAWG better, or what is not working.")
+    +sec("Send a message",`<div class="panel" style="max-width:640px;display:flex;flex-direction:column;gap:10px"><label class="f">Type<select id="fbKind"><option>Suggestion</option><option>Something is not working</option><option>Question</option><option>Other</option></select></label><label class="f">Your message<textarea id="fbText" class="fbbox" data-q="fbDraft" maxlength="2000" placeholder="What would you like to see changed or added?">${esc(UI.fbDraft||"")}</textarea></label><div><button class="pri" data-act="fbsend">Send</button></div></div>`)
+    +sec("Your messages",mine.length?mine.map(i=>`<div class="fbitem${i.done?" done":""}"><div class="fbh"><span class="tag">${esc(i.kind||"Suggestion")}</span><span>${dt(i.at)}</span>${i.done?'<span class="chip ok">Done</span>':""}</div><div class="fbt">${esc(i.text)}</div></div>`).join(""):`<div class="dempty">You have not sent anything yet.</div>`);
+}
 
 function memSec(){
   const M=(window.__lawgMem&&window.__lawgMem.rows)||[];
@@ -1163,10 +1307,6 @@ function memSec(){
   const r=M.filter(m=>m.uid!==ME.uid).sort((a,b)=>(a.status==="pending"?0:1)-(b.status==="pending"?0:1)||String(b.created_at).localeCompare(String(a.created_at))).map(m=>[esc(m.email||"(no email)"),esc(USERS[m.uid]?.username||"-"),m.created_at?fd(dn(String(m.created_at).slice(0,10))):"-",stl[m.status]||esc(m.status),
     m.status==="pending"?`<span style="display:flex;gap:4px">${btn(m.uid,"approved","Approve","pri")}${btn(m.uid,"rejected","Reject","ghost danger")}</span>`:m.status==="approved"?btn(m.uid,"rejected","Remove access","ghost danger"):btn(m.uid,"approved","Approve")]);
   return sec("Registration requests",`<div class="panel how" style="max-width:none"><p>People create their own account on the sign-in page. They cannot see anything until you approve them here.</p></div>`+table(["Email","Name","Requested","Status",""],r,{left:[0,1],empty:"Nobody has asked for an account yet."}),"approving gives them their own private log; you can remove access at any time");
-}
-function bkExp(){
-  const b={app:"LAWG",v:1,exported:new Date().toISOString(),profile:PROFILE||null,lists:{tasks:DATA.lists.tasks,stakeholders:DATA.lists.stakeholders,autoHigh:DATA.lists.autoHigh},entries:(LOGS[ME.uid]||[]).map(t=>({...t}))};
-  claude.use("downloads").then(d=>d.save({filename:"LAWG_backup_"+dstr(TODAY)+".json",data:JSON.stringify(b)})).then(()=>toast("Backup saved")).catch(()=>toast("Backup failed"));
 }
 async function bkImp(file){
   let b;try{b=JSON.parse(await file.text())}catch(e){toast("That file is not a LAWG backup");return}
@@ -1249,7 +1389,7 @@ document.addEventListener("click",async e=>{try{await onClick(e)}catch(err){show
 async function onClick(e){
   const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id;
   if(a==="new")openForm();else if(a==="edit")openForm(id);else if(a==="close")closeForm();
-  else if(a==="quick")quick();else if(a==="start")stamp(id,"start");else if(a==="done")stamp(id,"done");else if(a==="csv")csv();else if(a==="signout")window.__lawgOut();else if(a==="bkexp")bkExp();else if(a==="bkimp")$("#bkFile").click();else if(a==="memset"){b.disabled=true;try{await window.__lawgMem.set(b.dataset.u,b.dataset.s);toast(b.dataset.s==="approved"?"Approved":b.dataset.s==="rejected"?"Access removed":"Updated")}catch(err){toast("Could not update: "+(err.message||err.code))}render()}
+  else if(a==="quick")quick();else if(a==="start")stamp(id,"start");else if(a==="done")stamp(id,"done");else if(a==="csv")csv();else if(a==="signout"){e.preventDefault();window.__lawgOut()}else if(a==="bkimp")$("#bkFile").click();else if(a==="memset"){b.disabled=true;try{await window.__lawgMem.set(b.dataset.u,b.dataset.s);toast(b.dataset.s==="approved"?"Approved":b.dataset.s==="rejected"?"Access removed":"Updated")}catch(err){toast("Could not update: "+(err.message||err.code))}render()}else if(a==="bdsort"){const id=b.dataset.id,k=b.dataset.c,c=UI[id+"S"]||{k:"total",d:-1};UI[id+"S"]=c.k!==k?{k,d:k==="k"?1:-1}:{k,d:-c.d};render()}else if(a==="fbsend")fbSend();else if(a==="fbdone")fbSet(b.dataset.u,b.dataset.i,"done");else if(a==="fbopen")fbSet(b.dataset.u,b.dataset.i,"open");else if(a==="fbdel"){if(b.dataset.sure){fbSet(b.dataset.u,b.dataset.i,"del")}else{b.dataset.sure=1;b.textContent="Delete?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},3000)}}else if(a==="bkexp")bkExp();
   else if(a==="del"){if(b.dataset.sure){delTask(id)}else{b.dataset.sure=1;b.textContent="Delete?";b.classList.remove("ghost");setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="×";b.classList.add("ghost")}},3000)}}
   else if(a==="now"){const k=b.dataset.t;$("#f-"+k).value=dstr(TODAY);$("#f-"+k+"m").value=nowHM()}
   else if(a==="suggest"){const n=$("#f-task").value.trim(),rec=dn($("#f-rec").value),sd=STD[nameKey(n)];
@@ -1443,7 +1583,7 @@ document.addEventListener("change",e=>{if(e.target.dataset?.thc!==undefined){THE
    settings:'<path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/>',
    help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>',
    team:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 2 4 5"/>',
-   capacity:'<path d="M5 20V10M12 20V4M19 20v-7"/>'};
+   capacity:'<path d="M5 20V10M12 20V4M19 20v-7"/>',feedback:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',signout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>'};
   document.querySelectorAll(".navg a").forEach(a=>{const t=a.textContent.trim();a.title=t;
     a.innerHTML=`<i class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[a.dataset.p]||""}</svg></i><span class="lb">${t}</span>`});
   const rail=document.querySelector(".rail"),brand=rail.querySelector(".brand"),root=document.documentElement;
@@ -1481,10 +1621,12 @@ document.addEventListener("change",e=>{if(e.target.dataset?.thc!==undefined){THE
   const setupAdmin=()=>{
     db.collection("users").onSnapshot(s=>{USERS={};s.docs.forEach(d=>{USERS[d.id]=d.data()});Object.keys(USERS).forEach(subEntries);ready()},()=>{});
     db.collection("roles").onSnapshot(s=>{ROLES={};s.docs.forEach(d=>{ROLES[d.id]=d.data()});ready()},()=>{});
-    db.collection("tasks").limit(1000).onSnapshot(s=>{LEGACY=s.docs.map(d=>({id:d.id,...d.data()}));ready()},()=>{});
+    if(ME.admin)db.collection("tasks").limit(1000).onSnapshot(s=>{LEGACY=s.docs.map(d=>({id:d.id,...d.data()}));ready()},()=>{});
+    if(ME.admin)db.collection("feedback").onSnapshot(s=>{s.docs.forEach(d=>{FB[d.id]=d.data()});ready()},()=>{});
   };
-  const applyRole=()=>{const r=roleDoc?.role;ME.role=owner?"admin":(["admin","editor","viewer"].includes(r)?r:(pAdmin?"admin":"editor"));ME.admin=pAdmin&&ME.role==="admin";if(ME.admin&&!adminSetup){adminSetup=true;setupAdmin()}};
+  const applyRole=()=>{const r=roleDoc?.role;ME.role=owner?"admin":(["admin","editor","viewer"].includes(r)?r:(pAdmin?"admin":"editor"));ME.admin=pAdmin&&ME.role==="admin";if((ME.admin||ME.role==="editor")&&!adminSetup){adminSetup=true;setupAdmin()}};
   applyRole();
+  db.doc("feedback/"+uid).onSnapshot(s=>{FB[uid]=s.exists?s.data():null;ready()},()=>{});
   db.doc("roles/"+uid).onSnapshot(s=>{roleDoc=s.exists?s.data():null;applyRole();got.r=true;ready()},fail("r"));
   db.doc("users/"+uid).onSnapshot(s=>{PROFILE=s.exists?s.data():null;if(okOrd(PROFILE?.cols2)){COLORD=PROFILE.cols2;try{localStorage.setItem("lawg-cols2",JSON.stringify(COLORD))}catch(e){}}if(okW(PROFILE?.colw)&&!document.body.classList.contains("colresizing")){COLW={...PROFILE.colw};try{localStorage.setItem("lawg-colw",JSON.stringify(COLW))}catch(e){}}if(PROFILE?.theme){THEME={...THEME_DEF,...PROFILE.theme};applyTheme();try{localStorage.setItem("lawg-theme",JSON.stringify(THEME))}catch(e){}}got.p=true;ready()},fail("p"));
   db.doc("config/lists").onSnapshot(s=>{if(s.exists){const d=s.data();DATA.lists={tasks:(d.tasks||[]).map(x=>({...x})),stakeholders:[...(d.stakeholders||[])],autoHigh:d.autoHigh??1}}got.l=true;ready()},fail("l"));
