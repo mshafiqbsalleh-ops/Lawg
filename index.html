@@ -676,7 +676,7 @@ html:not([data-rm]) .panel,html:not([data-rm]) .kpi{transition:border-color .15s
     <div class="navg" id="navFeat"><small>Features</small><a href="#twine" data-p="twine">Twine</a></div>
     <div class="navg"><small>Setup</small><a href="#settings" data-p="settings">Settings</a><a href="#lists" data-p="lists" id="navLists">Lists</a><a href="#feedback" data-p="feedback" id="navFb">Feedback</a><a href="#changelog" data-p="changelog">Change Log</a><a href="#help" data-p="help">How to Use</a></div>
     <div class="navg" id="navOut"><a href="#" data-p="signout" data-act="signout">Sign out</a></div>
-    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 189b · &copy; 2026 Shafiq<br>All rights reserved</div>
+    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 190 · &copy; 2026 Shafiq<br>All rights reserved</div>
   </nav>
   <main id="page" aria-live="polite"></main>
 </div>
@@ -840,21 +840,27 @@ async function pull(){
   const v0=wv;let all=[],from=0;
   for(;;){const r=await api("docs?select=path,parent,id,data&order=path.asc",{headers:{"Range-Unit":"items",Range:from+"-"+(from+999)}});const a=await r.json();all=all.concat(a);if(a.length<1000)break;from+=1000}
   if(v0!==wv||pend>0)return;
-  rows.clear();all.forEach(x=>rows.set(x.path,x));loaded=true;notify();
+  let cr=[];try{const r=await api("lawg_crumbs?select=uid,data");const a=await r.json();if(Array.isArray(a))cr=a}catch(e){}   /* table not created yet: Crumbs stay in the profile */
+  if(v0!==wv||pend>0)return;
+  rows.clear();all.forEach(x=>rows.set(x.path,x));cr.forEach(c=>rows.set("crumbs/"+c.uid,{path:"crumbs/"+c.uid,parent:"crumbs",id:c.uid,data:c.data}));loaded=true;notify();
 }
 const clone=x=>JSON.parse(JSON.stringify(x));
+const isCr=p=>/^crumbs\/[^/]+$/.test(p);
 const split=p=>{const i=p.lastIndexOf("/");return{parent:p.slice(0,i),id:p.slice(i+1)}};
 function notify(){if(!loaded)return;subs.forEach(s=>{let snap,sig;try{[snap,sig]=s.build()}catch(e){return}if(sig!==s.sig){s.sig=sig;try{s.cb(snap)}catch(e){console.error(e)}}})}
 function sub(build,cb,ecb){const s={build,cb,ecb,sig:null};subs.add(s);if(loaded)setTimeout(notify,0);return()=>subs.delete(s)}
 async function put(items){
   items.forEach(x=>{const{parent,id}=split(x.path);rows.set(x.path,{path:x.path,parent,id,data:x.data})});wv++;pend++;notify();
-  try{for(let i=0;i<items.length;i+=200){const chunk=items.slice(i,i+200).map(x=>{const{parent,id}=split(x.path);return{path:x.path,parent,id,data:x.data,updated_at:new Date().toISOString()}});
+  try{
+    for(const x of items.filter(x=>isCr(x.path))){await api("lawg_crumbs?on_conflict=uid",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({uid:split(x.path).id,data:x.data,updated_at:new Date().toISOString()})})}
+    items=items.filter(x=>!isCr(x.path));
+    for(let i=0;i<items.length;i+=200){const chunk=items.slice(i,i+200).map(x=>{const{parent,id}=split(x.path);return{path:x.path,parent,id,data:x.data,updated_at:new Date().toISOString()}});
     await api("docs?on_conflict=path",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify(chunk)})}}
   catch(e){pend--;wv++;pull().catch(()=>{});throw e}
   pend--;
 }
 async function del(path){rows.delete(path);wv++;pend++;notify();
-  try{await api("docs?path=eq."+encodeURIComponent(path),{method:"DELETE",headers:{Prefer:"return=minimal"}})}catch(e){pend--;wv++;pull().catch(()=>{});throw e}pend--}
+  try{if(isCr(path))await api("lawg_crumbs?uid=eq."+encodeURIComponent(split(path).id),{method:"DELETE",headers:{Prefer:"return=minimal"}});else await api("docs?path=eq."+encodeURIComponent(path),{method:"DELETE",headers:{Prefer:"return=minimal"}})}catch(e){pend--;wv++;pull().catch(()=>{});throw e}pend--}
 const docRef=path=>({id:split(path).id,path,
   set:o=>put([{path,data:clone(o)}]),delete:()=>del(path),
   get:async()=>{const r=rows.get(path);return{exists:!!r,id:split(path).id,data:()=>r?clone(r.data):undefined}},
@@ -958,6 +964,7 @@ function groupBy(a,f){const m=new Map();for(const x of a){const k=f(x);if(!m.has
 let TODAY=localToday();
 const DATA={tasks:[],lists:{tasks:[],stakeholders:[],autoHigh:1}};
 let T=[],TB=[],ALL=[],READY=false,STORE=null,LOCAL=false;
+let CRMY=null,CRALL={},CRMODE=null;
 let ME={uid:null,admin:false,role:"editor"},PROFILE=null,CAPS={},STD={},STDDOC=null,USERS={},LOGS={},LEGACY=[],ROLES={},SCOPE="me";
 const EDU=()=>ME.admin&&SCOPE!=="me"&&SCOPE!=="all"&&isTest(SCOPE)?SCOPE:null;
 const RO=()=>!LOCAL&&((SCOPE!=="me"&&!EDU())||isVw());
@@ -1593,7 +1600,7 @@ function pgHelp(){
   return head("How to Use","LAWG stands for Log As We Go. Log tasks while you work and the reports build themselves.",`<div class="hello"><div class="bubble">Hi, I'm Ringo! Log a task and I'll keep count.</div>${lawgy("happy",84)}</div>`)
   +`<div class="how"><h2>The daily routine</h2><ol><li><b>Start a task.</b> On My Day or Task Log, type the task and who asked, then press <b>Start now</b>. LAWG stamps today's date and the current time as the start.</li><li><b>Finish it.</b> When you are done, press <b>Done</b> on the row. The completed date and time are stamped, and turnaround is worked out for you.</li><li><b>Log work you cannot start yet.</b> Use <b>Log a task</b> to enter it with a due date. It stays Open until you start and finish it.</li><li><b>Check the Dashboard</b> each morning for what is due today and what needs a follow-up.</li></ol>
   <h2>What fills itself in</h2><ul><li><b>Status</b>: Completed, Overdue (past due), Due Today, or Open.</li><li><b>Final priority</b>: High when you mark it High, or when it is due within the number of days set on Lists.</li><li><b>Turnaround</b>: completed minus start. <b>Days open</b>, <b>Wait (days)</b> (days from received to today, or to completion once done; red above 7 while open), <b>Target</b> and <b>vs Target</b>, <b>On time?</b>, and the <b>Suggested due date</b>.</li><li><b>Data check</b> flags entries that look incomplete or inconsistent. Tick “Needs fixing” on the Task Log to see them.</li></ul>
-  <h2>The pages</h2><ul><li><b>Dashboard</b>: create a log, then see today's date, time and weather, your Crumbs, and the tasks that are open, due today and on snooze.</li><li><b>Crumbs</b>: leave yourself a trace with a reminder time. Due Crumbs show on the Dashboard.</li><li><b>My Day</b>: what was finished today and yesterday, by stakeholder, and 30-day charts.</li><li><b>Task Log</b>: every entry, with search and filters. Export to CSV from here.</li><li><b>Summary</b>: overall figures, this month, pie charts, and tables sorted largest first.</li><li><b>Period Summary</b>: month by month, a week view, and a month breakdown with pies.</li><li><b>Process Insights</b>: where the time goes, busiest days, and monthly trends.</li><li><b>Performance Review</b>: results compared with each task's target time.</li><li><b>Pivot View</b>: filter and group the log any way you like.</li><li><b>Lists</b>: tasks (with their expected time of completion), stakeholders and settings.</li></ul>
+  <h2>The pages</h2><ul><li><b>Dashboard</b>: create a log, then see today's date, time and weather, your Crumbs, and the tasks that are open, due today and on snooze.</li><li><b>Crumbs</b>: leave yourself a trace with a reminder time. Due Crumbs show on the Dashboard. Crumbs are private: only you and the administrator can see them.</li><li><b>My Day</b>: what was finished today and yesterday, by stakeholder, and 30-day charts.</li><li><b>Task Log</b>: every entry, with search and filters. Export to CSV from here.</li><li><b>Summary</b>: overall figures, this month, pie charts, and tables sorted largest first.</li><li><b>Period Summary</b>: month by month, a week view, and a month breakdown with pies.</li><li><b>Process Insights</b>: where the time goes, busiest days, and monthly trends.</li><li><b>Performance Review</b>: results compared with each task's target time.</li><li><b>Pivot View</b>: filter and group the log any way you like.</li><li><b>Lists</b>: tasks (with their expected time of completion), stakeholders and settings.</li></ul>
   <h2>Reminders and snoozing</h2><ul><li>Press <b>Remind</b> on any open task, or set “Remind me on” in the task form. A task with a future reminder shows as <b>Not completed - snoozed</b> and leaves the Open tasks list. You can filter on it in the Task Log and Pivot View.</li><li>When the reminder date arrives (or is within the number of days you choose on Settings), the task goes back to <b>Not completed</b> and appears under <b>Under reminder</b> on the Dashboard.</li><li><b>Snooze</b> pushes it out by your interval (7 days unless you change it on Settings). <b>Tomorrow</b> pushes it out one day. <b>Clear</b> removes the reminder. Marking a task Done clears it too.</li></ul><h2>Accounts and the administrator</h2><ul><li>Everyone signs in with their own username and password. The first time, they choose a password of their own. On <b>Settings</b> they register the name that labels their entries. You are signed out automatically after 60 minutes without activity.</li><li>Each person has their own log. Members see and edit only their own entries and reports.</li><li>The <b>administrator</b> (the owner) can rename anyone's username on Settings, and also gets <b>Team Overview</b>, a “Viewing” switch to see everyone or one person (read-only), and the only right to change the Lists.</li><li>The administrator sets each person's role on Settings: <b>Editing</b>, <b>Viewing</b> or <b>Viewing (Secondary)</b>. Viewing people can see Team capacity one person at a time but not create or change entries. Viewing (Secondary) people can also open the Dashboard, Reports and Team Overview and pick whose data to look at. New people start as Viewing.</li><li>To add people, the administrator creates their account in Supabase and gives them a username and a first password. The account appears under <b>Registration requests</b> on Settings, and they get in once you approve it. Anyone who forgets their password asks the administrator, who sets a new one under Settings, Registration requests, Reset password.</li></ul><h2>Tips</h2><ul><li>Set a target time for each task on Lists. Without targets, the Performance Review has nothing to compare against.</li><li>Everything is saved to a shared store, so anyone with edit access sees the same log.</li><li>Times are in hours and minutes (h:mm). A turnaround of 1:30 is one and a half hours.</li><li>Tasks are counted by their Completed Date in the daily and performance views, and by Received Date when looking at what came in.</li></ul>
   <h2>Starting a new year</h2><ol><li>On Task Log, press <b>Export CSV</b> and keep the file as your archive.</li><li>Delete the old rows, or leave them: the Period Summary has a year selector, so history stays available.</li></ol></div>`;
 }
@@ -1901,7 +1908,7 @@ function pgDashboard(){
   const dnm=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][dow(TODAY)],dd0=dd(TODAY);
   return`<h1 class="dtitle">${dashTitle()}</h1>`+dHero()
   +`<div class="logrow">${RO()?"<span></span>":`<div class="logcta"><button class="pri big" data-act="new"><span>+ Log a task</span>${lawgy("write",52)}</button></div>`}<div class="hello"><div class="bubble" id="dBub">${esc(cur.t)}</div><button type="button" class="rgb" id="dRg" data-rg="next" data-pose="${cur.p}" aria-label="Show another line from Ringo" title="Click Ringo for another line">${rgArt(cur.p)}</button></div></div>`
-  +crDash(crs)
+  +(SCOPE!=="me"&&!ME.admin?"":crDash(crs))
   +`<div class="dcols">`
   +dCol("Open tasks",open.length,"",cOpen,"No open tasks. Nice.")
   +dCol("Due today",dueT.length,dueT.length?"warn":"",cDue,"Nothing is due today.")
@@ -2388,12 +2395,32 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
 
 /* ---- Crumbs: personal traces and reminders ---- */
 const CRKEY="lawg-crumbs",CRMAX=150;
-const crList=()=>{if(LOCAL||!STORE){try{const a=JSON.parse(localStorage.getItem(CRKEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}return Array.isArray(PROFILE?.crumbs)?PROFILE.crumbs:[]};
+const crList=()=>{if(LOCAL||!STORE){try{const a=JSON.parse(localStorage.getItem(CRKEY)||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}if(CRMODE==="doc")return Array.isArray(CRMY)?CRMY:[];return Array.isArray(PROFILE?.crumbs)?PROFILE.crumbs:[]};
+const crMerged=add=>{const base=crList(),have=new Set(base.map(c=>c&&c.id));return[...base,...(Array.isArray(add)?add:[]).filter(c=>c&&c.id&&!have.has(c.id))]};
 async function crSave(list){
   if(LOCAL||!STORE||!ME.uid){try{localStorage.setItem(CRKEY,JSON.stringify(list))}catch(e){}return true}
+  if(CRMODE!=="profile"){
+    const pm=CRMODE,prev=CRMY;CRMY=list;CRMODE="doc";
+    try{
+      await STORE.doc("crumbs/"+ME.uid).set({list});
+      if(Array.isArray(PROFILE?.crumbs)){const np={...PROFILE};delete np.crumbs;try{await STORE.doc("users/"+ME.uid).set(np);PROFILE=np}catch(e){}}
+      return true}
+    catch(e){CRMY=prev;CRMODE=pm;if(pm==="doc"){toast(e.code==="invalid_argument"?noAccess:"Could not save: "+(e.code||e.message));return false}CRMODE="profile"}
+  }
   const prev=PROFILE;PROFILE={...(PROFILE||{}),crumbs:list};
   try{await STORE.doc("users/"+ME.uid).set(PROFILE);return true}
   catch(e){PROFILE=prev;toast(e.code==="invalid_argument"?noAccess:"Could not save: "+(e.code||e.message));return false}}
+/* Crumbs live in their own private record (crumbs/<uid>); older Crumbs inside the profile are moved there once */
+let CRMIG=false;
+async function crMigrate(){
+  if(CRMIG||LOCAL||!STORE||!ME.uid||!PROFILE||!Array.isArray(PROFILE.crumbs)||CRMODE==="profile"||CRMY===null)return;
+  CRMIG=true;let stored=false;
+  try{
+    const have=new Set(CRMY.map(c=>c&&c.id)),merged=[...CRMY,...PROFILE.crumbs.filter(c=>c&&c.id&&!have.has(c.id))];
+    if(merged.length!==CRMY.length){await STORE.doc("crumbs/"+ME.uid).set({list:merged});CRMY=merged}
+    stored=true;CRMODE="doc";
+    const np={...PROFILE};delete np.crumbs;await STORE.doc("users/"+ME.uid).set(np);PROFILE=np;
+  }catch(e){CRMODE=stored?"doc":"profile";CRMIG=false}}
 const crId=()=>"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const crBlank=()=>({id:"",text:"",rd:"",rt:"",re:"",rk:"",pin:false});
 const crKey=c=>c.rd?c.rd+" "+(c.rt||"00:00"):"";
@@ -2401,9 +2428,10 @@ const crNowKey=()=>{const n=new Date();return n.getFullYear()+"-"+pad(n.getMonth
 const crDue=c=>!c.done&&!!c.rd&&crKey(c)<=crNowKey();
 const crDashSrc=()=>{
   if(LOCAL||SCOPE==="me")return crList();
-  const tag=(u,a)=>(Array.isArray(a)?a:[]).map(c=>({...c,_o:uname(u),_f:true}));
-  if(SCOPE==="all"){const out=[...tag(ME.uid,PROFILE?.crumbs)];Object.keys(USERS).filter(u=>u!==ME.uid&&(UI.incTest||!isTest(u))).forEach(u=>out.push(...tag(u,USERS[u]?.crumbs)));return out}
-  return tag(SCOPE,SCOPE===ME.uid?PROFILE?.crumbs:USERS[SCOPE]?.crumbs)};
+  const tag=(u,a)=>(Array.isArray(a)?a:[]).map(c=>({...c,_o:uname(u),_f:true})),of=u=>u===ME.uid?crList():(CRALL[u]&&Array.isArray(CRALL[u].list)?CRALL[u].list:USERS[u]?.crumbs);
+  if(!ME.admin)return[];
+  if(SCOPE==="all"){const out=[...tag(ME.uid,crList())];Object.keys(USERS).filter(u=>u!==ME.uid&&(UI.incTest||!isTest(u))).forEach(u=>out.push(...tag(u,of(u))));return out}
+  return tag(SCOPE,of(SCOPE))};
 const crSplit=(src)=>{
   const all=src||crList(),open=all.filter(c=>!c.done);
   const srt=(a,b)=>(b.pin?1:0)-(a.pin?1:0)||crKey(a).localeCompare(crKey(b))||String(b.made||"").localeCompare(String(a.made||""));
@@ -2603,7 +2631,8 @@ document.addEventListener("click",psClick);document.addEventListener("keydown",p
 /* ---- Change Log ---- */
 const CLTAG={new:["New","ok"],imp:["Improved","Open"],fix:["Fixed","warn"],chg:["Changed","snz"]};
 const CHANGELOG=[
-{d:"2026-12-16",b:"Builds 164 to 189",items:[
+{d:"2026-12-16",b:"Builds 164 to 190",items:[
+["chg","Crumbs are now private. They are kept in their own record that only you and the administrator can read, and existing Crumbs are moved there automatically. Other people no longer see them, and Viewing (Secondary) users no longer see Crumbs on Everyone's Dashboard."],
 ["chg","Viewing users: the sidebar is now Daily (Dashboard), Tools, Overview (Team capacity) and Setup (Settings). Their Dashboard shows only the heading, day, date, time and weather."],
 ["fix","Viewing users: Settings now sits under a Setup heading below Tools, like everyone else."],
 ["chg","Everyone's Dashboard: each task and Crumb shows its owner. Crumbs on the Dashboard now come from the person you are looking at (everyone, or the one you picked), not always your own."],
@@ -2702,7 +2731,9 @@ async function bkImp(file){
   try{
     const items=b.entries.filter(t=>t&&t.id).map(t=>({path:"logs/"+ME.uid+"/entries/"+t.id,data:clean(t)}));
     if(b.lists&&ME.admin)items.push({path:"config/lists",data:{tasks:(b.lists.tasks||[]).map(x=>clean(x)),stakeholders:(b.lists.stakeholders||[]).map(String),autoHigh:Number(b.lists.autoHigh??1)||0}});
-    if(b.profile)items.push({path:"users/"+ME.uid,data:{...(PROFILE||{}),...b.profile}});
+    if(b.profile){const{crumbs:ic,...pr}=b.profile,pd={...(PROFILE||{}),...pr};
+      if(Array.isArray(ic)&&ic.length){const m=crMerged(ic);if(CRMODE==="profile")pd.crumbs=m;else items.push({path:"crumbs/"+ME.uid,data:{list:m}})}
+      items.push({path:"users/"+ME.uid,data:pd})}
     await STORE.bulk(items);toast("Imported "+b.entries.length+" entries")
   }catch(e){toast("Import failed: "+(e.code||e.message))}
 }
@@ -2782,14 +2813,14 @@ function csv(){
 }
 
 function bkExp(){
-  const b={app:"LAWG",v:1,exported:new Date().toISOString(),profile:PROFILE||null,lists:{tasks:DATA.lists.tasks,stakeholders:DATA.lists.stakeholders,autoHigh:DATA.lists.autoHigh},entries:(LOGS[ME.uid]||[]).map(t=>({...t}))};
+  const b={app:"LAWG",v:1,exported:new Date().toISOString(),profile:PROFILE?{...PROFILE,crumbs:crList()}:null,lists:{tasks:DATA.lists.tasks,stakeholders:DATA.lists.stakeholders,autoHigh:DATA.lists.autoHigh},entries:(LOGS[ME.uid]||[]).map(t=>({...t}))};
   claude.use("downloads").then(d=>{if(!d){toast("Downloads are not available here");return}return d.save({filename:"LAWG_backup_"+dstr(TODAY)+".json",data:JSON.stringify(b)}).then(()=>toast("Backup saved"))}).catch(e=>{if(e&&e.code!=="declined")toast("Backup failed")});
 }
 
 function bkAll(){
   if(!ME.admin){toast("Only the administrator can export all team data");return}
-  const by=u=>({profile:USERS[u]||null,role:ROLES[u]||null,capacity:CAPS[u]||null,feedback:FB[u]||null,entries:(LOGS[u]||[]).map(t=>({...t}))});
-  const ids=[...new Set([...Object.keys(USERS),...Object.keys(LOGS),...Object.keys(ROLES),...Object.keys(CAPS),...Object.keys(FB).filter(u=>FB[u])])];
+  const by=u=>({crumbs:(u===ME.uid?crList():(CRALL[u]&&CRALL[u].list))||USERS[u]?.crumbs||[],profile:USERS[u]||null,role:ROLES[u]||null,capacity:CAPS[u]||null,feedback:FB[u]||null,entries:(LOGS[u]||[]).map(t=>({...t}))});
+  const ids=[...new Set([...Object.keys(USERS),...Object.keys(LOGS),...Object.keys(ROLES),...Object.keys(CAPS),...Object.keys(CRALL),...Object.keys(FB).filter(u=>FB[u])])];
   const people={};ids.forEach(u=>{people[u]=by(u)});
   const b={app:"LAWG",v:2,scope:"team",exported:new Date().toISOString(),by:ME.uid,lists:{tasks:DATA.lists.tasks,stakeholders:DATA.lists.stakeholders,autoHigh:DATA.lists.autoHigh},standards:STDDOC||null,people,oldTasks:LEGACY||[]};
   const n=ids.length,e=ids.reduce((a,u)=>a+(LOGS[u]||[]).length,0);
@@ -3145,12 +3176,14 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     db.collection("roles").onSnapshot(s=>{ROLES={};s.docs.forEach(d=>{ROLES[d.id]=d.data()});ready()},()=>{});
     if(ME.admin)db.collection("tasks").limit(1000).onSnapshot(s=>{LEGACY=s.docs.map(d=>({id:d.id,...d.data()}));ready()},()=>{});
     if(ME.admin)db.collection("feedback").onSnapshot(s=>{s.docs.forEach(d=>{FB[d.id]=d.data()});ready()},()=>{});
+    if(ME.admin)db.collection("crumbs").onSnapshot(s=>{CRALL={};s.docs.forEach(d=>{CRALL[d.id]=d.data()});ready()},()=>{});
   };
   const applyRole=()=>{const r=roleDoc?.role;ME.role=owner?"admin":(["admin","editor","viewer","viewer2"].includes(r)?r:(pAdmin?"admin":defRole(uid)));ME.admin=pAdmin&&ME.role==="admin";if((ME.admin||ME.role==="editor"||ME.role==="viewer2")&&!adminSetup){adminSetup=true;setupAdmin()}};
   applyRole();
+  db.doc("crumbs/"+uid).onSnapshot(s=>{CRMY=s.exists&&Array.isArray(s.data().list)?s.data().list:[];if(s.exists)CRMODE="doc";crMigrate();ready()},()=>{if(CRMODE!=="doc")CRMODE="profile";ready()});
   db.doc("feedback/"+uid).onSnapshot(s=>{FB[uid]=s.exists?s.data():null;ready()},()=>{});
   db.doc("roles/"+uid).onSnapshot(s=>{roleDoc=s.exists?s.data():null;applyRole();got.r=true;ready()},fail("r"));
-  db.doc("users/"+uid).onSnapshot(s=>{PROFILE=s.exists?s.data():null;applyRole();if(okOrd(PROFILE?.cols2)){COLORD=PROFILE.cols2;try{localStorage.setItem("lawg-cols2",JSON.stringify(COLORD))}catch(e){}}if(okW(PROFILE?.colw)&&!document.body.classList.contains("colresizing")){COLW={...PROFILE.colw};try{localStorage.setItem("lawg-colw",JSON.stringify(COLW))}catch(e){}}if(PROFILE?.theme){THEME={...THEME_DEF,...PROFILE.theme};applyTheme();try{localStorage.setItem("lawg-theme",JSON.stringify(THEME))}catch(e){}}got.p=true;ready()},fail("p"));
+  db.doc("users/"+uid).onSnapshot(s=>{PROFILE=s.exists?s.data():null;applyRole();crMigrate();if(okOrd(PROFILE?.cols2)){COLORD=PROFILE.cols2;try{localStorage.setItem("lawg-cols2",JSON.stringify(COLORD))}catch(e){}}if(okW(PROFILE?.colw)&&!document.body.classList.contains("colresizing")){COLW={...PROFILE.colw};try{localStorage.setItem("lawg-colw",JSON.stringify(COLW))}catch(e){}}if(PROFILE?.theme){THEME={...THEME_DEF,...PROFILE.theme};applyTheme();try{localStorage.setItem("lawg-theme",JSON.stringify(THEME))}catch(e){}}got.p=true;ready()},fail("p"));
   db.doc("config/lists").onSnapshot(s=>{if(s.exists){const d=s.data();DATA.lists={tasks:(d.tasks||[]).map(x=>({...x})),stakeholders:[...(d.stakeholders||[])],autoHigh:d.autoHigh??1}}got.l=true;ready()},fail("l"));
   db.doc("config/standards").onSnapshot(s=>{STDDOC=s.exists?(s.data().byTask||{}):null;ready()},()=>{});
   db.collection("capacity").onSnapshot(s=>{CAPS={};s.docs.forEach(d=>{CAPS[d.id]=d.data()});ready()},()=>{});
