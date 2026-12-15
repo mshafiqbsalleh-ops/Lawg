@@ -102,6 +102,13 @@ label.f input,label.f select,label.f textarea{font-size:13.5px}
 .lawgy .rg{fill:none;stroke:var(--lg-ring);stroke-width:2}.lawgy .ln{fill:none;stroke:var(--lg-bark2);stroke-width:2.5;stroke-linecap:round}.lawgy .ks{fill:none;stroke:var(--lg-ink);stroke-width:2.4;stroke-linecap:round}
 .lawgy .arm{fill:none;stroke:var(--lg-bark2);stroke-width:4;stroke-linecap:round}.lawgy .sp{fill:var(--lg-leaf);opacity:.9}.lawgy text{fill:var(--lg-bark2);font:700 11px var(--font-head)}
 .hello{display:flex;gap:10px;align-items:center}
+.setnav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:9px 0;margin:12px 0 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.setnav button{flex:0 0 auto;min-height:0;padding:5px 12px;margin:0;border-radius:999px;font-size:13px;font-weight:600;background:var(--chip);border:1px solid transparent;color:var(--ink2);cursor:pointer}
+.setnav button:hover{color:var(--accent)}.setnav button.on{background:var(--accent);color:var(--accent-ink)}
+.sec[id]{scroll-margin-top:60px}
+.setpad{height:calc(100vh - 260px)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:25;padding:9px 16px;border-radius:999px;background:var(--accent);color:var(--accent-ink);border:0;font-weight:600;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.22);cursor:pointer}.totop:hover{filter:brightness(1.08)}.totop[hidden]{display:none}
+.cll{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}.cll li{display:flex;gap:12px;align-items:baseline}.cll .chip{flex:0 0 76px;text-align:center}
 .twch{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 10px;background:var(--surface);display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .twrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .twin{display:inline-flex;gap:4px;align-items:center}.twin input,.twin select{width:215px}
@@ -187,6 +194,10 @@ html:not([data-rm]) .capont .live{animation:sclive 1.6s ease-out infinite}
 .rch{display:flex;align-items:center;gap:8px;color:#0F7B63}.rcp{display:inline-flex;gap:0}.rcp svg{margin-right:-3px}
 .rcl{font:800 11.5px var(--font-head,inherit);letter-spacing:.03em;text-transform:uppercase;color:var(--ink2);margin-left:auto;white-space:nowrap}
 .rcamt{display:flex;align-items:center;justify-content:space-between;gap:6px}.rcamt b{font-size:21px;font-weight:800;color:var(--ink)}
+.rcpg .sec{margin-top:10px}
+.tw tr.sel td{background:var(--accent-soft)}
+table[data-sort] th[data-c]{cursor:pointer;user-select:none;white-space:nowrap}table[data-sort] th[data-c]:hover{color:var(--accent)}
+table[data-sort] th[aria-sort=ascending]::after{content:" \25B2";font-size:9px}table[data-sort] th[aria-sort=descending]::after{content:" \25BC";font-size:9px}.rcpg .rcform>div:empty{display:none}.rcpg .rcform{gap:8px}.rcpg .top{margin-bottom:8px}.rcpg .rccmp{margin:0}
 .rccmp{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--ink2);cursor:pointer}.rccmp input{min-height:0;accent-color:var(--accent)}
 .rcgrid.cmp .rcb{display:none}
 .rcgrid.cmp .rct{padding-bottom:12px}
@@ -659,10 +670,10 @@ html:not([data-rm]) .panel,html:not([data-rm]) .kpi{transition:border-color .15s
     <div class="navg" id="navTools"><small>Tools</small><a href="#datecalc" data-p="datecalc">Date calculator</a><a href="#rates" data-p="rates">Delphi calculator</a><a href="#pms" data-p="pms">PMS calculator</a><a href="#proposal" data-p="proposal">GM&amp;E calculator</a></div>
     <div class="navg"><small>Reports</small><a href="#summary" data-p="summary">Summary</a><a href="#period" data-p="period">Period Summary</a><a href="#insights" data-p="insights">Process Insights</a><a href="#performance" data-p="performance">Performance Review</a><a href="#pivot" data-p="pivot">Pivot View</a></div>
     <div class="navg" id="navAdmin" hidden><small>My Team</small><a href="#capacity" data-p="capacity">Team capacity</a><a href="#team" data-p="team">Team Overview</a></div>
-    <div class="navg"><small>Features</small><a href="#twine" data-p="twine">Twine</a></div>
-    <div class="navg"><small>Setup</small><a href="#settings" data-p="settings">Settings</a><a href="#lists" data-p="lists" id="navLists">Lists</a><a href="#feedback" data-p="feedback" id="navFb">Feedback</a><a href="#help" data-p="help">How to Use</a></div>
+    <div class="navg" id="navFeat"><small>Features</small><a href="#twine" data-p="twine">Twine</a></div>
+    <div class="navg"><small>Setup</small><a href="#settings" data-p="settings">Settings</a><a href="#lists" data-p="lists" id="navLists">Lists</a><a href="#feedback" data-p="feedback" id="navFb">Feedback</a><a href="#changelog" data-p="changelog">Change Log</a><a href="#help" data-p="help">How to Use</a></div>
     <div class="navg" id="navOut"><a href="#" data-p="signout" data-act="signout">Sign out</a></div>
-    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 173 · &copy; 2026 Shafiq<br>All rights reserved</div>
+    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 185 · &copy; 2026 Shafiq<br>All rights reserved</div>
   </nav>
   <main id="page" aria-live="polite"></main>
 </div>
@@ -671,12 +682,19 @@ html:not([data-rm]) .panel,html:not([data-rm]) .kpi{transition:border-color .15s
 <script>
 /* LAWG on Supabase: replaces Claude's built-in storage and sign-in with your own Supabase project. */
 (function(){
-const SB_URL="https://aswjckskakkzenxqxuch.supabase.co",SB_KEY="sb_publishable_PpcM8SyZsQZBmL5VdIw1kg_q9j-uSBJ",SK="lawg-sb-session",EK="lawg-sb-email";
+const SB_URL="https://aswjckskakkzenxqxuch.supabase.co",SB_KEY="sb_publishable_PpcM8SyZsQZBmL5VdIw1kg_q9j-uSBJ",SK="lawg-sb-session",EK="lawg-sb-email",UD="users.logaswego.com",LK="lawg-last-active",MK="lawg-out-msg";
 let S=null,OWNER=false;try{S=JSON.parse(localStorage.getItem(SK)||"null")}catch(e){}
+const IDLE=Number(window.__lawgIdleMs)||3600000;
+try{const l=+localStorage.getItem(LK);if(S&&l&&Date.now()-l>=IDLE){S=null;localStorage.removeItem(SK);localStorage.setItem(MK,"You were signed out after 60 minutes of inactivity. Please sign in again.")}}catch(e){}
+const toEmail=v=>{v=String(v||"").trim().toLowerCase();return v.indexOf("@")>=0?v:v+"@"+UD};
+const uname=e=>String(e||"").replace("@"+UD,"");
+const cap=x=>x?x.charAt(0).toUpperCase()+x.slice(1):"";
+window.__lawgUname=uname;
+const setName=()=>{window.__lawgName=S&&S.email&&S.email.indexOf("@"+UD)>0?cap(uname(S.email)):""};setName();
 const saveS=()=>{try{if(S)localStorage.setItem(SK,JSON.stringify(S));else localStorage.removeItem(SK)}catch(e){}};
 const jf=async(u,o)=>{const r=await fetch(u,o);let b=null;try{b=await r.json()}catch(e){}return{r,b}};
 const authCall=(q,body)=>jf(SB_URL+"/auth/v1/"+q,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(body)});
-const setS=b=>{S={at:b.access_token,rt:b.refresh_token,exp:Date.now()+(b.expires_in||3600)*1000,uid:b.user&&b.user.id,email:b.user&&b.user.email};saveS()};
+const setS=b=>{S={at:b.access_token,rt:b.refresh_token,exp:Date.now()+(b.expires_in||3600)*1000,uid:b.user&&b.user.id,email:b.user&&b.user.email};saveS();setName()};
 async function tok(){
   if(!S)throw Object.assign(new Error("Signed out"),{code:"signed_out"});
   if(S.exp-Date.now()<90000){
@@ -707,30 +725,74 @@ const card=(inner,m)=>`<div class="lgCard" style="padding:26px 28px 24px;width:m
 const INP='style="width:100%;box-sizing:border-box;padding:10px;border:1px solid var(--line,#ccd);border-radius:8px;font:inherit;margin-top:4px"';
 const BTN='style="padding:11px;border:0;border-radius:8px;background:var(--accent,#0b7a5f);color:#fff;font:700 15px var(--font-head,system-ui,sans-serif);cursor:pointer"';
 const LNK='style="padding:6px;border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px"';
-function login(msg,mode){
+function login(msg){
   return new Promise(res=>{
-    let em="";try{em=localStorage.getItem(EK)||""}catch(e){}
-    const up=mode==="up";
-    const o=overlay(card(`<form id="lgF" style="display:flex;flex-direction:column;gap:10px;text-align:left"><div style="text-align:center;font-weight:700">${up?"Create an account":"Sign in"}</div><label style="font-size:13px">Email<input id="lgE" type="email" autocomplete="username" required value="${esc(em)}" ${INP}></label><label style="font-size:13px">${up?"Choose a PIN (6 or more characters)":"PIN"}<input id="lgP" type="password" autocomplete="${up?"new-password":"current-password"}" required ${up?'minlength="6"':""} ${INP}></label>${up?`<label style="font-size:13px">Repeat the PIN<input id="lgP2" type="password" autocomplete="new-password" required ${INP}></label>`:""}<div id="lgM" style="min-height:18px;font-size:13px;color:var(--bad,#c0392b)">${esc(msg||"")}</div><button id="lgB" type="submit" ${BTN}>${up?"Request access":"Sign in"}</button></form><button id="lgT" type="button" ${LNK}>${up?"I already have an account":"New here? Create an account"}</button>${up?`<div style="font-size:12px;color:var(--ink3,#6b7c77)">The owner must approve new accounts before you can use LAWG.</div>`:""}`));
-    o.querySelector("#lgT").onclick=()=>res(login("",up?"in":"up").then(x=>x));
-    (em?o.querySelector("#lgP"):o.querySelector("#lgE")).focus();
+    let un="";try{un=localStorage.getItem(EK)||"";if(!msg){msg=localStorage.getItem(MK)||"";localStorage.removeItem(MK)}}catch(e){}
+    const o=overlay(card(`<form id="lgF" style="display:flex;flex-direction:column;gap:10px;text-align:left"><div style="text-align:center;font-weight:700">Sign in</div><label style="font-size:13px">Username or email<input id="lgE" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required value="${esc(un)}" ${INP}></label><label style="font-size:13px">PIN<input id="lgP" type="password" autocomplete="current-password" required ${INP}></label><div id="lgM" style="min-height:18px;font-size:13px;color:var(--bad,#c0392b)">${esc(msg||"")}</div><button id="lgB" type="submit" ${BTN}>Sign in</button></form><div style="font-size:12px;color:var(--ink3,#6b7c77)">No account yet? Ask the administrator to create one for you.</div>`));
+    (un?o.querySelector("#lgP"):o.querySelector("#lgE")).focus();
     o.querySelector("#lgF").addEventListener("submit",async ev=>{ev.preventDefault();const b=o.querySelector("#lgB"),m=o.querySelector("#lgM"),lab=b.textContent;b.disabled=true;b.textContent="Please wait…";m.textContent="";
       const fail=t=>{m.style.color="var(--bad,#c0392b)";m.textContent=t;b.disabled=false;b.textContent=lab};
       try{const e=o.querySelector("#lgE").value.trim(),p=o.querySelector("#lgP").value;
-        if(up){
-          if(p!==o.querySelector("#lgP2").value)return fail("The two PINs do not match.");
-          if(p.length<6)return fail("Use at least 6 characters.");
-          const{r,b:j}=await authCall("signup",{email:e,password:p});
-          if(!r.ok)return fail((j&&(j.error_code==="user_already_exists"||/already/i.test(j.msg||""))?"That email already has an account. Use Sign in.":"Could not create the account: "+((j&&(j.msg||j.message||j.error_description))||r.status)));
-          try{localStorage.setItem(EK,e)}catch(_){}
-          if(j&&j.access_token){setS(j);res();return}
-          m.style.color="var(--ink,#1c2b27)";m.textContent="Account created. Check your email to confirm it, then sign in.";b.textContent=lab;b.disabled=false;return;
-        }
-        const{r,b:j}=await authCall("token?grant_type=password",{email:e,password:p});
-        if(!r.ok)return fail((j&&(j.error_code==="invalid_credentials"||j.msg==="Invalid login credentials"))?"That email or PIN is not right.":"Could not sign in: "+((j&&(j.msg||j.error_description||j.message))||r.status));
-        try{localStorage.setItem(EK,e)}catch(_){}
+        const{r,b:j}=await authCall("token?grant_type=password",{email:toEmail(e),password:p});
+        if(!r.ok)return fail((j&&(j.error_code==="invalid_credentials"||j.msg==="Invalid login credentials"))?"That username or PIN is not right.":r.status===429?"Too many tries. Wait a few minutes and try again.":"Could not sign in: "+((j&&(j.msg||j.error_description||j.message))||r.status));
+        try{localStorage.setItem(EK,e);localStorage.setItem(LK,String(Date.now()))}catch(_){}
         setS(j);res()}catch(err){fail("Could not reach the server. Check your connection.")}
     })});
+}
+/* ---- PIN rules, first-login change, change PIN ---- */
+const BADPIN=["123456","1234567","12345678","654321","000000","111111","222222","333333","444444","555555","666666","777777","888888","999999","121212","112233","123123","123321","password","qwerty","abc123","letmein","admin123","lawg123","logaswego"];
+function weakPin(p,user){
+  if(p.length<6)return"Use at least 6 characters.";
+  if(/^(.)\1+$/.test(p))return"That PIN is too easy to guess. Do not repeat one character.";
+  if(BADPIN.indexOf(p.toLowerCase())>=0)return"That PIN is too common. Choose something harder to guess.";
+  if(user&&p.toLowerCase()===String(user).toLowerCase())return"Your PIN cannot be the same as your username.";
+  return"";
+}
+async function putPin(pin){
+  const t=await tok();const r=await fetch(SB_URL+"/auth/v1/user",{method:"PUT",headers:{apikey:SB_KEY,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify({password:pin})});
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok){const c=j&&(j.error_code||"");throw Object.assign(new Error(c==="same_password"?"Choose a PIN that is different from the old one.":c==="weak_password"?"Supabase says that PIN is too weak. Try a longer one.":(j&&(j.msg||j.message))||("HTTP "+r.status)),{code:c})}
+}
+async function pinIsSet(){
+  try{const r=await(await api("lawg_pin_set?select=uid&uid=eq."+S.uid)).json();return r.length>0}
+  catch(e){return true}   /* table not created yet: do not block anyone */
+}
+function pinScreen(forced){
+  return new Promise(res=>{
+    const user=uname(S&&S.email);
+    const o=overlay(card(`<form id="lgF" style="display:flex;flex-direction:column;gap:10px;text-align:left"><div style="text-align:center;font-weight:700">${forced?"Choose your own PIN":"Change your PIN"}</div>${forced?`<div style="font-size:13px;line-height:1.45">Welcome! The PIN you were given is only for your first sign-in. Choose one that only you know (6 or more characters).</div>`:`<label style="font-size:13px">Current PIN<input id="lgC0" type="password" autocomplete="current-password" required ${INP}></label>`}<label style="font-size:13px">New PIN (6 or more characters)<input id="lgP" type="password" autocomplete="new-password" required minlength="6" ${INP}></label><label style="font-size:13px">Repeat the new PIN<input id="lgP2" type="password" autocomplete="new-password" required ${INP}></label><div id="lgM" style="min-height:18px;font-size:13px;color:var(--bad,#c0392b)"></div><button id="lgB" type="submit" ${BTN}>${forced?"Save my PIN":"Change PIN"}</button>${forced?"":`<button id="lgX" type="button" ${LNK}>Cancel</button>`}</form>${forced?`<button id="lgO" type="button" ${LNK}>Sign out</button>`:""}`));
+    (forced?o.querySelector("#lgP"):o.querySelector("#lgC0")).focus();
+    const done=()=>{if(!forced){const g=document.getElementById("lgGate");if(g)g.remove()}res()};
+    if(!forced)o.querySelector("#lgX").onclick=done;else o.querySelector("#lgO").onclick=()=>window.__lawgOut();
+    o.querySelector("#lgF").addEventListener("submit",async ev=>{ev.preventDefault();const b=o.querySelector("#lgB"),m=o.querySelector("#lgM"),lab=b.textContent;m.textContent="";
+      const fail=t=>{m.style.color="var(--bad,#c0392b)";m.textContent=t;b.disabled=false;b.textContent=lab};
+      const p=o.querySelector("#lgP").value;
+      if(p!==o.querySelector("#lgP2").value)return fail("The two PINs do not match.");
+      const w=weakPin(p,user);if(w)return fail(w);
+      b.disabled=true;b.textContent="Please wait…";
+      try{
+        if(!forced){const{r,b:j}=await authCall("token?grant_type=password",{email:S.email,password:o.querySelector("#lgC0").value});if(!r.ok)return fail("Your current PIN is not right.");setS({...j,user:j.user||{id:S.uid,email:S.email}})}
+        await putPin(p);
+        try{await api("lawg_pin_set",{method:"POST",headers:{Prefer:"resolution=ignore-duplicates,return=minimal"},body:JSON.stringify({uid:S.uid})})}catch(e){}
+        if(!forced&&typeof toast==="function")toast("PIN changed");
+        done()}catch(err){fail(err.message||"Could not change the PIN.")}
+    })});
+}
+window.__lawgPin=()=>pinScreen(false);
+/* ---- automatic sign-out after 60 minutes without activity ---- */
+function idleStart(){
+  const WARN=Math.min(60000,IDLE/3);let lastT=0,bar=null;
+  const touch=()=>{const n=Date.now();if(n-lastT<4000)return;lastT=n;try{localStorage.setItem(LK,String(n))}catch(e){}};
+  const last=()=>{try{return+localStorage.getItem(LK)||Date.now()}catch(e){return Date.now()}};
+  touch();["pointerdown","keydown","scroll","touchstart","mousemove","wheel"].forEach(n=>addEventListener(n,touch,{passive:true,capture:true}));
+  const hide=()=>{if(bar){bar.remove();bar=null}};
+  const tick=()=>{const idle=Date.now()-last();
+    if(idle>=IDLE){try{localStorage.setItem(MK,"You were signed out after 60 minutes of inactivity. Please sign in again.")}catch(e){}window.__lawgOut();return}
+    if(idle>=IDLE-WARN){const sec=Math.max(1,Math.ceil((IDLE-idle)/1000));
+      if(!bar){bar=document.createElement("div");bar.setAttribute("role","alertdialog");bar.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9998;background:#fff;color:#1c2b27;border:2px solid #2A1E2E;border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.25);padding:14px 18px;display:flex;gap:14px;align-items:center;font:14px system-ui,sans-serif";bar.innerHTML='<span id="lgIdleT"></span><button type="button" style="padding:8px 14px;border:0;border-radius:8px;background:#0b7a5f;color:#fff;font:700 14px system-ui,sans-serif;cursor:pointer">Stay signed in</button>';bar.querySelector("button").onclick=()=>{lastT=0;touch();hide()};document.body.appendChild(bar)}
+      const t=bar.querySelector("#lgIdleT");if(t)t.textContent="No activity for a while. Signing you out in "+sec+(sec===1?" second.":" seconds.");
+    }else hide()};
+  setInterval(tick,Math.min(5000,Math.max(500,IDLE/6)));
 }
 /* ---- data store (same calls the app already uses) ---- */
 const rows=new Map(),subs=new Set();let loaded=false,wv=0,pend=0;
@@ -795,7 +857,7 @@ function setupDb(){
   if(dbP)return dbP;
   dbP=(async()=>{
     for(;;){
-      if(!S)await login("","in");
+      if(!S)await login("");
       let m;
       try{m=await membership()}
       catch(e){
@@ -805,6 +867,7 @@ function setupDb(){
       }
       if(!(m.owner||m.status==="approved")){m=await waitScreen(m.status);if(!m)continue}
       OWNER=m.owner;
+      if(!OWNER&&!(await pinIsSet()))await pinScreen(true);
       try{await pull();break}
       catch(e){
         if(e.code==="signed_out"||e.status===401){S=null;saveS();continue}
@@ -812,6 +875,7 @@ function setupDb(){
       }
     }
     const g=document.getElementById("lgGate");if(g)g.remove();
+    idleStart();
     if(OWNER)mem.load().then(rerender).catch(()=>{});
     setInterval(()=>{if(document.visibilityState!=="visible")return;pull().catch(()=>{});if(OWNER){const n=pendN();mem.load().then(()=>{if(pendN()!==n)rerender()}).catch(()=>{})}},15000);
     document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")pull().catch(()=>{})});
@@ -867,9 +931,13 @@ const DATA={tasks:[],lists:{tasks:[],stakeholders:[],autoHigh:1}};
 let T=[],TB=[],ALL=[],READY=false,STORE=null,LOCAL=false;
 let ME={uid:null,admin:false,role:"editor"},PROFILE=null,CAPS={},STD={},STDDOC=null,USERS={},LOGS={},LEGACY=[],ROLES={},SCOPE="me";
 const EDU=()=>ME.admin&&SCOPE!=="me"&&SCOPE!=="all"&&isTest(SCOPE)?SCOPE:null;
-const RO=()=>!LOCAL&&((SCOPE!=="me"&&!EDU())||ME.role==="viewer");
+const RO=()=>!LOCAL&&((SCOPE!=="me"&&!EDU())||isVw());
 const isTest=u=>!!USERS[u]?.test;
-const ROLELAB={admin:"Administrator",editor:"Editing",viewer:"Viewing"};
+const ROLELAB={admin:"Administrator",editor:"Editing",viewer:"Viewing",viewer2:"Viewing (Secondary)"};
+const isVw=()=>ME.role==="viewer"||ME.role==="viewer2";
+const DEFFROM="2026-12-16";
+const defRole=u=>{const j=String((u===ME.uid?PROFILE:USERS[u])?.joined||"");return j&&j.slice(0,10)<DEFFROM?"editor":"viewer"};
+const effRole=u=>ROLES[u]?.role||defRole(u);
 const uname=u=>(u===ME.uid&&PROFILE?.username)||USERS[u]?.username||"User "+String(u||"").slice(-4);
 const UI={logQ:"",logStatus:["Not completed"],logStake:[],logTask:[],msOpen:"",logCheck:false,
   perYear:new Date().getFullYear(),perMonth:new Date().getMonth(),weekDate:dstr(TODAY),pieM:"Received",
@@ -1190,9 +1258,9 @@ function pieBlock(rows,fmt,label){ // rows [{name,v}]
 }
 function table(head,rows,o={}){
   if(!rows.length)return`<div class="tw"><div class="empty">${lawgy("sleep",54)}${o.empty||"No data for these filters."}</div></div>`;
-  const h=head.map((x,i)=>`<th class="${i&&!(o.left||[]).includes(i)?"n":""}"${o.th?o.th(i):""}>${x}</th>`).join("");
+  const h=head.map((x,i)=>`<th class="${i&&!(o.left||[]).includes(i)?"n":""}"${o.sort?` data-c="${i}" tabindex="0" role="button" title="Click to sort"`:""}${o.th?o.th(i):""}>${x}</th>`).join("");
   const b=rows.map(r=>`<tr class="${r.tot?"tot":""}${r.cls?" "+r.cls:""}"${r.cls==="wip"?' title="In progress"':""}>${(r.c||r).map((c,i)=>`<td class="${i&&!(o.left||[]).includes(i)?"n":""}${(o.wrap||[]).includes(i)?" wrap":""}">${c??""}</td>`).join("")}</tr>`).join("");
-  return`<div class="tw"${o.maxh?` style="max-height:${o.maxh}px;overflow:auto"`:""}><table${o.cls?` class="${o.cls}"`:""}><thead><tr>${h}</tr></thead><tbody>${b}</tbody></table></div>`;
+  return`<div class="tw"${o.maxh?` style="max-height:${o.maxh}px;overflow:auto"`:""}><table${o.cls?` class="${o.cls}"`:""}${o.sort?` data-sort="${o.sort}"`:""}><thead><tr>${h}</tr></thead><tbody>${b}</tbody></table></div>`;
 }
 const chip=(s,c)=>`<span class="chip ${c||String(s).replace(/\s/g,"")}">${esc(s)}</span>`;
 const kpi=(l,v,c)=>`<div class="kpi ${c||""}"><small>${l}</small><b>${v}</b></div>`;
@@ -1375,14 +1443,65 @@ function pgPeriod(){
    <div class="grid g2"><div class="panel"><h3>By task</h3>${pieBlock(pr(t=>t.task),fmtv,"By task")}</div><div class="panel"><h3>By stakeholder</h3>${pieBlock(pr(t=>t.stakeholder),fmtv,"By stakeholder")}</div></div>
    <h3>By task</h3>${bd(t=>t.task,"Task")}<h3>By stakeholder</h3>${bd(t=>t.stakeholder,"Stakeholder")}`);
 }
-function pgInsights(){
+const piOk=t=>t.cp!=null&&t.turn!=null&&!t.brk&&t.task&&!/meeting/i.test(t.task);
+const piVs=t=>t.target!=null&&t.target>0?Math.round(100*t.turn/t.target)+"%":"-";
+const piD=n=>dd(n).getUTCDate()+" "+MON[dd(n).getUTCMonth()];
+const isoY=d=>dd(d-dow(d)+3).getUTCFullYear();
+const isoM1=y=>{const j=dn(y+"-01-04");return j-dow(j)};
+const isoN=y=>(isoM1(y+1)-isoM1(y))/7;
+function insWeek(){
+  const cy=isoY(TODAY),cw=Math.floor((TODAY-dow(TODAY)-isoM1(cy))/7)+1;
+  const Y=Number(UI.lwY)||cy,NW=isoN(Y);let W=UI.lwW==null||UI.lwW===""?(Y===cy?cw:1):Number(UI.lwW);if(!(W>=1))W=1;if(W>NW)W=NW;
+  const m1=isoM1(Y),ws=i=>m1+7*(i-1),lab=i=>"Week "+i+" · "+piD(ws(i))+" to "+piD(ws(i)+6);
+  const ok=T.filter(piOk),by=i=>{const a=ok.filter(t=>inRange(t.cp,ws(i),ws(i)+6));return{n:a.length,g:[...groupBy(a,t=>t.task)].map(([k,g])=>({k,n:g.length,tot:sum(g,t=>t.turn),av:avg(g.map(t=>t.turn))})).sort((x,y)=>y.tot-x.tot||y.n-x.n)}};
+  const sel=by(W),t=sel.g[0];let card;
+  if(!t)card=`<div class="panel"><div class="muted small">${lab(W)}</div><p class="muted" style="margin:4px 0 0">No completed tasks in this week, apart from Meetings.</p></div>`;
+  else card=`<div class="panel" style="display:flex;gap:18px;align-items:center;flex-wrap:wrap"><div style="min-width:120px"><div class="muted small">${lab(W)}</div><div style="font-family:var(--font-head);font-size:34px;font-weight:700;line-height:1.1">${hm(t.tot)}</div><div class="muted small">h:mm in total</div></div><div style="flex:1;min-width:220px"><div style="font-size:17px;font-weight:600">${esc(t.k)}</div><div class="muted">${t.n} ${t.n===1?"task":"tasks"} completed · average ${hm(t.av)}</div><div class="muted small" style="margin-top:4px">${sel.n} ${sel.n===1?"task":"tasks"} completed that week in all</div></div>${sel.g.length>1?`<div class="small" style="flex:1;min-width:240px"><div class="muted small" style="margin-bottom:4px">Next longest</div>${sel.g.slice(1,3).map((x,k)=>`<div>${k+2}. <b>${esc(x.k)}</b> · ${hm(x.tot)} · ${x.n} ${x.n===1?"task":"tasks"}</div>`).join("")}</div>`:""}</div>`;
+  const last=Y===cy?cw:NW,wk=[];let best=null;
+  for(let i=1;i<=last;i++){const b=by(i),top=b.g[0];if(top&&(!best||top.tot>best.tot))best=top;wk.push({i,n:b.n,g:b.g.slice(0,3),top})}
+  const rows=[];wk.slice().reverse().forEach(x=>{const cls=x.i===W?"sel":"",d=piD(ws(x.i))+" to "+piD(ws(x.i)+6);
+    if(!x.g.length)rows.push({cls,c:["Week "+x.i,d,"-","-","-","-","-",""]});
+    else x.g.forEach((t,k)=>rows.push({cls,c:[k?"":"Week "+x.i,k?"":d,k+1,esc(t.k),t.n,hm(t.tot),hm(t.av),t===best?chip("Longest of "+Y,"warn"):""]}))});
+  const bars=wk.map(x=>({l:String(x.i),full:lab(x.i),v:x.top?x.top.tot/60:null,tip:x.top?tipRow("Task",x.top.k)+tipRow("Tasks completed",x.top.n)+tipRow("Total",hm(x.top.tot))+tipRow("Average",hm(x.top.av)):""}));
+  const yrs=[...new Set([cy,Y,...T.filter(t=>t.cp!=null).map(t=>isoY(t.cp))])].sort();
+  return sec("Longest turnaround",`<div class="filters"><label class="f">Year<select data-k="lwY">${selOpts(yrs,Y)}</select></label><label class="f">Week<select data-k="lwW">${Array.from({length:NW},(_,k)=>`<option value="${k+1}"${k+1===W?" selected":""}>${esc(lab(k+1))}</option>`).join("")}</select></label><span class="muted small">Weeks start every Monday and are numbered the standard (ISO) way.</span></div>`+card
+   +table(["Week","Dates","Rank","Task","Tasks completed","Total turnaround (h:mm)","Average turnaround (h:mm)",""],rows,{left:[0,1,3,7],maxh:480,empty:"No weeks to show."})
+   +`<div class="panel"><h3>Longest turnaround per week of ${Y} (hours, top task of each week)</h3>${barChart(bars,{vl:"Total turnaround (hours)",fmt:v=>Math.round(v*10)/10,label:"Task with the longest total turnaround in each week of "+Y+", in hours",color:"#6250D6",maxLabels:13})}</div>`,
+   "Each task type is counted as a whole, across all stakeholders: its turnaround times are added together for the week. Meetings are not counted. Not affected by the Received dates filter")}
+function insWait(inc){
+  const rows=[...groupBy(inc.filter(t=>t.task&&!t.brk&&!/meeting/i.test(t.task)),t=>t.task)].map(([k,a])=>{const w=a.filter(t=>t.wait!=null).map(t=>t.wait),tv=a.filter(t=>t.cp!=null&&t.turn!=null).map(t=>t.turn);if(!w.length||!tv.length)return null;const aw=avg(w),at=avg(tv),wm=aw*480;return{k,n:tv.length,aw,at,sh:wm/(wm+at)}}).filter(Boolean).sort((x,y)=>y.sh-x.sh);
+  return sec("Waiting versus working",table(["Task","Completed","Avg wait before start (working days)","Avg time from start to finish (h:mm)","Share of time spent waiting","Reading"],rows.map(r=>[esc(r.k),r.n,r.aw.toFixed(1),hm(r.at),Math.round(r.sh*100)+"%",r.sh>=.6?chip("Mostly waiting","warn"):r.sh<=.25?chip("Mostly working","ok"):chip("Mixed","snz")]),{left:[0,5],maxh:420,sort:"ww",empty:"Complete some tasks to see waiting against working."}),"Meetings are not counted. Waiting counts a working day as 8 hours. Mostly waiting means the fix is allocation or priorities, not speed")}
+function insOver(inc){
+  const c=inc.filter(t=>t.task&&!t.brk&&!/meeting/i.test(t.task)&&t.cp!=null&&t.turn!=null&&t.target>0),o=c.filter(t=>t.turn>1.5*t.target).sort((x,y)=>y.turn/y.target-x.turn/x.target);
+  const top=(f)=>[...groupBy(o,f)].map(([k,g])=>[k,g.length]).sort((x,y)=>y[1]-x[1]).slice(0,3).map(([k,n])=>esc(k||"(none)")+" ("+n+")").join(", ");
+  const rows=o.slice(0,15).map(t=>[esc(t.task),esc(t.stakeholder||"-"),esc(t.info||""),fd(t.cp),hm(t.turn),hm(t.target),Math.round(100*t.turn/t.target)+"%"]);
+  return sec("Over-target tasks",`<div class="panel how"><p><b>${o.length}</b> of <b>${c.length}</b> completed tasks with a target took more than 150% of it${o.length?`.</p><p>Most often over: <b>${top(t=>t.task)}</b>. Stakeholders most often involved: <b>${top(t=>t.stakeholder)}</b>.`:"."}</p></div>`+table(["Task","Stakeholder","Info","Completed","Turnaround (h:mm)","Target (h:mm)","% of target"],rows,{left:[0,1,2],wrap:[2],sort:"ot",empty:"No tasks went over 150% of target in this period."}),"Meetings are not counted. The 15 furthest over target. Repeated stakeholders or wording often point to a process cause")}
+function insStake(inc){
+  const done=inc.filter(t=>t.task&&!t.brk&&t.cp!=null&&t.turn!=null),oa=avg(done.map(t=>t.turn));
+  const rows=[...groupBy(inc.filter(t=>t.task&&!t.brk),t=>t.stakeholder||"(none)")].map(([k,a])=>{const c=a.filter(t=>t.cp!=null&&t.turn!=null),tv=c.map(t=>t.turn),ov=c.filter(t=>t.vs==="Over").length,wi=c.filter(t=>t.vs==="Within").length,w=a.filter(t=>t.wait!=null).map(t=>t.wait);return{k,n:a.length,c:c.length,av:avg(tv),or:ov+wi?ov/(ov+wi):null,w:avg(w)}}).sort((x,y)=>y.n-x.n||String(x.k).localeCompare(String(y.k)));
+  return sec("Stakeholders",table(["Stakeholder","Tasks","Completed","Avg turnaround (h:mm)","% over target","Avg wait before start (working days)","Reading"],rows.map(r=>[esc(r.k),r.n,r.c,hm(r.av),r.or==null?"-":Math.round(r.or*100)+"%",r.w==null?"-":r.w.toFixed(1),r.c>=3&&oa&&r.av>1.25*oa?chip("Slower than average","warn"):""]),{left:[0,6],maxh:460,sort:"sk",empty:"No stakeholders yet."}),"Slower than average means at least 3 completed tasks and an average turnaround more than 25% above everyone's average")}
+function insWow(){
+  const w0=TODAY-dow(TODAY),tw=T.filter(t=>piOk(t)&&inRange(t.cp,w0,w0+6)),pv=T.filter(t=>piOk(t)&&inRange(t.cp,w0-28,w0-1));
+  const pg=groupBy(pv,t=>t.task),rows=[...groupBy(tw,t=>t.task)].map(([k,a])=>{const b=pg.get(k)||[],x=avg(a.map(t=>t.turn)),y=b.length?avg(b.map(t=>t.turn)):null;return{k,a:a.length,x,b:b.length,y,ch:y?x/y-1:null}}).sort((p,q)=>(q.ch??-9)-(p.ch??-9));
+  return sec("Week on week",table(["Task","Done this week","This week avg (h:mm)","Done in previous 4 weeks","Previous 4 weeks avg (h:mm)","Change","Reading"],rows.map(r=>[esc(r.k),r.a,hm(r.x),r.b,hm(r.y),r.ch==null?"-":(r.ch>0?"+":"")+Math.round(r.ch*100)+"%",r.ch==null?chip("New this week","snz"):r.ch>=.25?chip("Slower","warn"):r.ch<=-.25?chip("Faster","ok"):""]),{left:[0,6],sort:"wo",empty:"Nothing completed yet this week, apart from Meetings."}),"this week against the 4 weeks before it, Meetings not counted. Not affected by the Received dates filter")}
+function insLoad(){
+  const w0=TODAY-dow(TODAY),ws=[];for(let i=11;i>=0;i--){const a=w0-7*i,e=a+6,cm=T.filter(t=>piOk(t)&&inRange(t.cp,a,e));ws.push({a,e,rc:T.filter(t=>!t.brk&&t.rec!=null&&inRange(t.rec,a,e)).length,cm:cm.length,op:T.filter(t=>!t.brk&&t.rec!=null&&t.rec<=e&&(t.cp==null||t.cp>e)).length,av:avgTurn(cm)})}
+  const lab=x=>({l:piD(x.a).replace(/ [A-Za-z]+$/,""),full:"Week of "+piD(x.a)});
+  const withD=ws.filter(x=>x.av!=null),md=median(withD.map(x=>x.op));let say="Not enough weeks of data yet to compare busy and quiet weeks.";
+  if(withD.length>=4){const hi=withD.filter(x=>x.op>=md),lo=withD.filter(x=>x.op<md);if(hi.length&&lo.length)say=`In busier weeks (${md} or more tasks open at week end) average turnaround was <b>${(avg(hi.map(x=>x.av))/60).toFixed(1)} h</b>, against <b>${(avg(lo.map(x=>x.av))/60).toFixed(1)} h</b> in lighter weeks.`}
+  return sec("Workload and turnaround",`<div class="panel how"><p>${say}</p></div><div class="grid g2"><div class="panel"><h3>Tasks open at week end</h3>${barChart(ws.map(x=>({...lab(x),v:x.op,tip:tipRow("Received",x.rc)+tipRow("Completed",x.cm)})),{vl:"Open tasks",fmt:v=>Math.round(v),label:"Tasks open at the end of each of the last 12 weeks",color:"#2F7D6D"})}</div><div class="panel"><h3>Average turnaround (hours)</h3>${barChart(ws.map(x=>({...lab(x),v:x.av==null?null:x.av/60,tip:tipRow("Completed",x.cm)})),{vl:"Avg turnaround (hours)",fmt:v=>Math.round(v*10)/10,label:"Average turnaround for each of the last 12 weeks in hours",color:"#6250D6"})}</div></div>`,"the last 12 weeks, Meetings not counted in turnaround. Not affected by the Received dates filter")}
+function insTarget(inc){
+  const rows=[...groupBy(inc.filter(t=>t.task&&!t.brk&&!/meeting/i.test(t.task)&&t.cp!=null&&t.turn!=null&&t.target>0),t=>t.task)].map(([k,a])=>{if(a.length<3)return null;const tg=a[0].target,md=median(a.map(t=>t.turn));return{k,n:a.length,tg,md,r:md/tg}}).filter(Boolean).sort((x,y)=>Math.max(y.r,1/(y.r||.01))-Math.max(x.r,1/(x.r||.01)));
+  return sec("Targets to review",table(["Task","Completed","Target (h:mm)","Typical time (median, h:mm)","Typical vs target","Reading"],rows.map(r=>[esc(r.k),r.n,hm(r.tg),hm(r.md),Math.round(r.r*100)+"%",r.r<.5?chip("Target may be too generous","snz"):r.r>1.5?chip("Usually over: raise the target or fix the process","warn"):chip("Looks about right","ok")]),{left:[0,5],sort:"tg",empty:"Needs at least 3 completed tasks of the same type with a target."}),"Meetings are not counted. At least 3 completed tasks per type. Far under target suggests the target can come down; far over suggests it is too tight or the process is slow")}
+function pgInsights(){return setNav(pgInsights0(),"pi")}
+function pgInsights0(){
   const f=dn(UI.piFrom),to=dn(UI.piTo),inc=T.filter(t=>t.rec!=null?inRange(t.rec,f,to):(f==null&&to==null));
   const bands=[["Before 9:00",0,540],["9:00 - 12:00",540,720],["12:00 - 15:00",720,900],["15:00 - 18:00",900,1080],["After 18:00",1080,1441]];
   const grid=bands.map(([l,lo,hi])=>[l,...DAYS.map((_,d)=>inc.filter(t=>t.st!=null&&t.sm!=null&&dow(t.st)===d&&t.sm>=lo&&t.sm<hi).length)]);
   const mx=Math.max(1,...grid.flatMap(r=>r.slice(1)));
   const hrow=r=>`<tr><td>${r[0]}</td>${r.slice(1).map(v=>`<td style="background:color-mix(in srgb,var(--accent) ${Math.round(70*v/mx)}%,transparent)">${v}</td>`).join("")}</tr>`;
   const rc=DAYS.map((_,d)=>inc.filter(t=>t.rec!=null&&dow(t.rec)===d).length),st=DAYS.map((_,d)=>sum(grid,r=>r[d+1]));
-  const heat=`<div class="tw"><table class="heat"><thead><tr><th>Start time</th>${DAYS.map(d=>`<th class="n" style="text-align:center">${d}</th>`).join("")}</tr></thead><tbody>${grid.map(hrow).join("")}<tr class="tot"><td>Started (total)</td>${st.map(v=>`<td>${v}</td>`).join("")}</tr><tr class="tot"><td>Received (by day)</td>${rc.map(v=>`<td>${v}</td>`).join("")}</tr></tbody></table></div>`;
+  const heat=`<div class="tw"><table class="heat" data-sort="heat"><thead><tr><th data-c="0" tabindex="0" role="button" title="Click to sort">Start time</th>${DAYS.map((d,k)=>`<th class="n" data-c="${k+1}" tabindex="0" role="button" title="Click to sort" style="text-align:center">${d}</th>`).join("")}</tr></thead><tbody>${grid.map(hrow).join("")}<tr class="tot"><td>Started (total)</td>${st.map(v=>`<td>${v}</td>`).join("")}</tr><tr class="tot"><td>Received (by day)</td>${rc.map(v=>`<td>${v}</td>`).join("")}</tr></tbody></table></div>`;
   const done=inc.filter(t=>t.cp!=null),totTime=sum(done,t=>t.turn||0);
   let rows=[...groupBy(inc,t=>t.task)].map(([k,a])=>{const c=a.filter(t=>t.cp!=null),tv=c.filter(t=>t.turn!=null).map(t=>t.turn),li=a[0].target,ov=c.filter(t=>t.vs==="Over").length,wi=c.filter(t=>t.vs==="Within").length,ot=c.filter(t=>t.ontime),w=a.filter(t=>t.wait!=null).map(t=>t.wait);
     return{k,n:c.length,tot:sum(tv),avg:avg(tv),med:median(tv),min:tv.length?Math.min(...tv):null,max:tv.length?Math.max(...tv):null,target:li,ov,wi,ot:ot.length?ot.filter(t=>t.ontime==="Yes").length/ot.length:null,wait:avg(w)}}).filter(r=>r.n>0).sort((a,b)=>b.tot-a.tot);
@@ -1393,9 +1512,10 @@ function pgInsights(){
   const Y=Number(UI.trendYear),tt=UI.trendTask,mon=MON.map((_,m)=>{const a=T.filter(t=>t.cp!=null&&t.turn!=null&&inRange(t.cp,monthStart(Y,m),monthEnd(Y,m))&&(tt==="All"||t.task===tt));return{a:avgTurn(a),n:a.length,t:a}});
   const yrs=[...new Set([new Date().getFullYear(),...T.filter(t=>t.cp!=null).map(t=>dd(t.cp).getUTCFullYear())])].sort();
   return head("Process Insights","Where does the time go? Tasks received within the dates below (leave blank for every task).")
-  +`<div class="filters"><label class="f">Received from<input type="date" data-k="piFrom" value="${esc(UI.piFrom)}"></label><label class="f">Received to<input type="date" data-k="piTo" value="${esc(UI.piTo)}"></label><span class="muted small">Blank = no limit</span></div>`
+  +insWeek()+`<div class="filters" style="margin-top:26px"><label class="f">Received from<input type="date" data-k="piFrom" value="${esc(UI.piFrom)}"></label><label class="f">Received to<input type="date" data-k="piTo" value="${esc(UI.piTo)}"></label><span class="muted small">Blank = no limit</span></div>`
   +sec("Busiest days and start times",heat,"start times use the Start Date and Start Time; the bottom row counts by Received Date")
-  +sec("Time by task type (biggest time sink first)",table(["Task","Completed","Total time (h:mm)","% of all time","Cumulative %","Average (h:mm)","Median (h:mm)","Fastest (h:mm)","Slowest (h:mm)","Target (h:mm)","Average vs target","% of tasks over target","On-time %","Avg wait before start (working days)"],trows,{left:[0],maxh:620,empty:"Complete some tasks to fill this table."}),"Average vs target above 100% means slower than the target set on Lists. Median is the typical time. Cumulative % shows how few task types make up most of the time.")
+  +sec("Time by task type (biggest time sink first)",table(["Task","Completed","Total time (h:mm)","% of all time","Cumulative %","Average (h:mm)","Median (h:mm)","Fastest (h:mm)","Slowest (h:mm)","Target (h:mm)","Average vs target","% of tasks over target","On-time %","Avg wait before start (working days)"],trows,{left:[0],maxh:620,sort:"ts",empty:"Complete some tasks to fill this table."}),"Average vs target above 100% means slower than the target set on Lists. Median is the typical time. Cumulative % shows how few task types make up most of the time.")
+  +insWait(inc)+insOver(inc)+insStake(inc)+insWow()+insLoad()+insTarget(inc)
   +sec("Trend by month",`<div class="filters"><label class="f">Task${bindSel("trendTask",["All",...taskNames()])}</label><label class="f">Year<select data-k="trendYear">${selOpts(yrs,Y)}</select></label></div>
    <div class="grid g2"><div class="panel"><h3>Average turnaround (hours)</h3>${barChart(mon.map((m,i)=>({l:MON[i],full:MONL[i]+" "+Y,v:m.a==null?null:m.a/60,tip:m.n?tipRow("Tasks completed",m.n)+tipRow("Longest task",hm(Math.max(...m.t.filter(t=>t.turn!=null).map(t=>t.turn))))+tipTop(m.t,t=>t.stakeholder,"Stakeholders",4):""})),{vl:"Avg turnaround (hours)",fmt:v=>Math.round(v*10)/10,label:"Average turnaround by month in hours",color:"#6250D6"})}</div><div class="panel"><h3>Tasks completed</h3>${barChart(mon.map((m,i)=>({l:MON[i],full:MONL[i]+" "+Y,v:m.n,tip:m.n?tipRow("Average turnaround",hm(m.a))+tipTop(m.t,t=>t.task,"Task types",5):""})),{vl:"Tasks completed",label:"Tasks completed by month",color:"#1BAF7A"})}</div></div>`);
 }
@@ -1445,7 +1565,7 @@ function pgHelp(){
   +`<div class="how"><h2>The daily routine</h2><ol><li><b>Start a task.</b> On My Day or Task Log, type the task and who asked, then press <b>Start now</b>. LAWG stamps today's date and the current time as the start.</li><li><b>Finish it.</b> When you are done, press <b>Done</b> on the row. The completed date and time are stamped, and turnaround is worked out for you.</li><li><b>Log work you cannot start yet.</b> Use <b>Log a task</b> to enter it with a due date. It stays Open until you start and finish it.</li><li><b>Check the Dashboard</b> each morning for what is due today and what needs a follow-up.</li></ol>
   <h2>What fills itself in</h2><ul><li><b>Status</b>: Completed, Overdue (past due), Due Today, or Open.</li><li><b>Final priority</b>: High when you mark it High, or when it is due within the number of days set on Lists.</li><li><b>Turnaround</b>: completed minus start. <b>Days open</b>, <b>Wait (days)</b> (days from received to today, or to completion once done; red above 7 while open), <b>Target</b> and <b>vs Target</b>, <b>On time?</b>, and the <b>Suggested due date</b>.</li><li><b>Data check</b> flags entries that look incomplete or inconsistent. Tick “Needs fixing” on the Task Log to see them.</li></ul>
   <h2>The pages</h2><ul><li><b>Dashboard</b>: create a log, then see today's date, time and weather, your Crumbs, and the tasks that are open, due today and on snooze.</li><li><b>Crumbs</b>: leave yourself a trace with a reminder time. Due Crumbs show on the Dashboard.</li><li><b>My Day</b>: what was finished today and yesterday, by stakeholder, and 30-day charts.</li><li><b>Task Log</b>: every entry, with search and filters. Export to CSV from here.</li><li><b>Summary</b>: overall figures, this month, pie charts, and tables sorted largest first.</li><li><b>Period Summary</b>: month by month, a week view, and a month breakdown with pies.</li><li><b>Process Insights</b>: where the time goes, busiest days, and monthly trends.</li><li><b>Performance Review</b>: results compared with each task's target time.</li><li><b>Pivot View</b>: filter and group the log any way you like.</li><li><b>Lists</b>: tasks (with their expected time of completion), stakeholders and settings.</li></ul>
-  <h2>Reminders and snoozing</h2><ul><li>Press <b>Remind</b> on any open task, or set “Remind me on” in the task form. A task with a future reminder shows as <b>Not completed - snoozed</b> and leaves the Open tasks list. You can filter on it in the Task Log and Pivot View.</li><li>When the reminder date arrives (or is within the number of days you choose on Settings), the task goes back to <b>Not completed</b> and appears under <b>Under reminder</b> on the Dashboard.</li><li><b>Snooze</b> pushes it out by your interval (7 days unless you change it on Settings). <b>Tomorrow</b> pushes it out one day. <b>Clear</b> removes the reminder. Marking a task Done clears it too.</li></ul><h2>Accounts and the administrator</h2><ul><li>Everyone signs in with their own email and PIN. On <b>Settings</b> they register a username, which labels their entries.</li><li>Each person has their own log. Members see and edit only their own entries and reports.</li><li>The <b>administrator</b> (the owner) can rename anyone's username on Settings, and also gets <b>Team Overview</b>, a “Viewing” switch to see everyone or one person (read-only), and the only right to change the Lists.</li><li>The administrator sets each person's role on Settings: <b>Editing</b> or <b>Viewing</b>. Viewing people can see their reports but not create or change entries.</li><li>To add people, ask them to choose <b>Create an account</b> on the sign-in page. Their request appears under <b>Registration requests</b> on Settings, and they get in once you approve it.</li></ul><h2>Tips</h2><ul><li>Set a target time for each task on Lists. Without targets, the Performance Review has nothing to compare against.</li><li>Everything is saved to a shared store, so anyone with edit access sees the same log.</li><li>Times are in hours and minutes (h:mm). A turnaround of 1:30 is one and a half hours.</li><li>Tasks are counted by their Completed Date in the daily and performance views, and by Received Date when looking at what came in.</li></ul>
+  <h2>Reminders and snoozing</h2><ul><li>Press <b>Remind</b> on any open task, or set “Remind me on” in the task form. A task with a future reminder shows as <b>Not completed - snoozed</b> and leaves the Open tasks list. You can filter on it in the Task Log and Pivot View.</li><li>When the reminder date arrives (or is within the number of days you choose on Settings), the task goes back to <b>Not completed</b> and appears under <b>Under reminder</b> on the Dashboard.</li><li><b>Snooze</b> pushes it out by your interval (7 days unless you change it on Settings). <b>Tomorrow</b> pushes it out one day. <b>Clear</b> removes the reminder. Marking a task Done clears it too.</li></ul><h2>Accounts and the administrator</h2><ul><li>Everyone signs in with their own username and PIN. The first time, they choose a PIN of their own. On <b>Settings</b> they register the name that labels their entries. You are signed out automatically after 60 minutes without activity.</li><li>Each person has their own log. Members see and edit only their own entries and reports.</li><li>The <b>administrator</b> (the owner) can rename anyone's username on Settings, and also gets <b>Team Overview</b>, a “Viewing” switch to see everyone or one person (read-only), and the only right to change the Lists.</li><li>The administrator sets each person's role on Settings: <b>Editing</b>, <b>Viewing</b> or <b>Viewing (Secondary)</b>. Viewing people can see Team capacity but not create or change entries. Viewing (Secondary) people can also open the Dashboard, Reports and Team Overview and pick whose data to look at. New people start as Viewing.</li><li>To add people, the administrator creates their account in Supabase and gives them a username and a first PIN. The account appears under <b>Registration requests</b> on Settings, and they get in once you approve it. Anyone who forgets their PIN asks the administrator for a new one.</li></ul><h2>Tips</h2><ul><li>Set a target time for each task on Lists. Without targets, the Performance Review has nothing to compare against.</li><li>Everything is saved to a shared store, so anyone with edit access sees the same log.</li><li>Times are in hours and minutes (h:mm). A turnaround of 1:30 is one and a half hours.</li><li>Tasks are counted by their Completed Date in the daily and performance views, and by Received Date when looking at what came in.</li></ul>
   <h2>Starting a new year</h2><ol><li>On Task Log, press <b>Export CSV</b> and keep the file as your archive.</li><li>Delete the old rows, or leave them: the Period Summary has a year selector, so history stays available.</li></ol></div>`;
 }
 
@@ -1697,9 +1817,9 @@ function capScene(k){
 }
 
 function pgCapacity(){
-  const eds=Object.entries(CAPS).filter(([u,c])=>c&&c.role!=="viewer").sort((x,y)=>String(x[1].name||"").localeCompare(String(y[1].name||"")));
+  const eds=Object.entries(CAPS).filter(([u,c])=>c&&!/^viewer/.test(c.role||"")).sort((x,y)=>String(x[1].name||"").localeCompare(String(y[1].name||"")));
   if(!eds.length)return head("Team capacity","How much room each editing user has for new tasks.")+`<div class="tw"><div class="empty">${lawgy("sleep",84)}No editing users to show yet.</div></div>`;
-  const ALLV=ME.admin&&eds.length>0,isAll=ALLV&&UI.capUid==="__all";
+  const ALLV=eds.length>0,isAll=ALLV&&UI.capUid==="__all";
   const sel=isAll?eds[0][0]:eds.find(([u])=>u===UI.capUid)?UI.capUid:eds[0][0],c=CAPS[sel],nm=c.name||"Editing user",open=+c.open||0,snz=+c.snoozed||0;
   const picker=`<div class="scope"><label class="f" style="flex-direction:row;align-items:center;gap:8px;color:inherit">Editing user<select data-capuser aria-label="Editing user">${ALLV?`<option value="__all"${isAll?" selected":""}>All users</option>`:""}${eds.map(([u,x])=>`<option value="${esc(u)}"${!isAll&&u===sel?" selected":""}>${esc(x.name||"Editing user")}</option>`).join("")}</select></label></div>`;
   if(isAll){const tot=eds.reduce((a,[u,x])=>a+(+x.open||0),0);
@@ -1760,7 +1880,7 @@ async function setRate(k,val){
   if(LOCAL){DATA.lists.rates=rates;localSave();render();toast("Saved");return}
   try{await STORE.doc("users/"+ME.uid).set({...(PROFILE||{}),rates});toast("Saved")}catch(e){toast(e.code==="invalid_argument"?noAccess:"Could not save: "+(e.code||e.message))}
 }
-const rateSettings=()=>ME.role==="viewer"&&!ME.admin?"":(R=>{const f=(k,l)=>{const m=k!=="nsc"&&k!=="ntax";return`<label class="f">${l}<input type="number" min="0" step="0.01" data-step="1"${m?" data-money":""} data-set="rate-${k}" value="${m?mv(R[k]):R[k]}"></label>`};
+const rateSettings=()=>isVw()&&!ME.admin?"":(R=>{const f=(k,l)=>{const m=k!=="nsc"&&k!=="ntax";return`<label class="f">${l}<input type="number" min="0" step="0.01" data-step="1"${m?" data-money":""} data-set="rate-${k}" value="${m?mv(R[k]):R[k]}"></label>`};
   return sec("Delphi and PMS calculators",`<div class="panel" style="max-width:640px">
   <h3 class="rsh">Service charge and tax</h3><div class="rsg">${f("nsc","Service charge (%)")}${f("ntax","Tax (%)")}</div>
   <p class="muted small" style="margin:10px 0 18px">The Room Rate (nett) cards take the rate, add the service charge, then add the tax on that result: rate × ${+(1+R.nsc/100).toFixed(4)} × ${+(1+R.ntax/100).toFixed(4)}, which is a divisor of ${rcDiv(R)}. These are your own settings.</p>
@@ -1771,7 +1891,7 @@ const rateSettings=()=>ME.role==="viewer"&&!ME.admin?"":(R=>{const f=(k,l)=>{con
   <h3 class="rsh">Internal breakfast cost</h3><div class="rsg">${f("int","Internal breakfast cost ($)")}${f("jint","Internal breakfast cost, second inclusive card ($)")}</div>
   <p class="muted small" style="margin:10px 0 0">Deducted for every occupant. The first value is used by the exclusive (++) card and the first inclusive (nett) card, the second by the "Inclusive Room Rate (nett)" card with the lower internal breakfast cost.</p>
   <button type="button" class="sm ghost" data-ratereset style="margin-top:14px">Reset to defaults</button></div>`)})(RATES());
-const remSettings=()=>ME.role==="viewer"&&!ME.admin?"":sec("Reminders",`<div class="panel" style="max-width:560px"><label class="f">Reminder and snooze interval (days)<input type="number" min="1" max="365" data-set="snooze" value="${SNOOZE()}" style="width:110px"></label><label class="f" style="margin-top:14px">Bring a snoozed task back to “Not completed” when its reminder is within (days)<input type="number" min="0" max="365" data-set="reappear" value="${REAPPEAR()}" style="width:110px"></label><p class="muted small" style="margin:10px 0 0">A task you snooze or remind shows as “Not completed - snoozed” until its reminder date is this many days away or closer, then it returns to Not completed and appears under Under reminder on the Dashboard. Use 0 to bring it back on the reminder date itself. The default interval is 7 days. These are your own settings.</p></div>`);
+const remSettings=()=>isVw()&&!ME.admin?"":sec("Reminders",`<div class="panel" style="max-width:560px"><label class="f">Reminder and snooze interval (days)<input type="number" min="1" max="365" data-set="snooze" value="${SNOOZE()}" style="width:110px"></label><label class="f" style="margin-top:14px">Bring a snoozed task back to “Not completed” when its reminder is within (days)<input type="number" min="0" max="365" data-set="reappear" value="${REAPPEAR()}" style="width:110px"></label><p class="muted small" style="margin:10px 0 0">A task you snooze or remind shows as “Not completed - snoozed” until its reminder date is this many days away or closer, then it returns to Not completed and appears under Under reminder on the Dashboard. Use 0 to bring it back on the reminder date itself. The default interval is 7 days. These are your own settings.</p></div>`);
 /* themed number-field arrows: the arrows are drawn by CSS, so clicks are handled here */
 (()=>{const zone=(e,t)=>{const r=t.getBoundingClientRect();return e.clientX>=r.right-26&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom};
   const isNum=t=>t instanceof HTMLInputElement&&t.type==="number"&&!t.disabled&&!t.readOnly&&!CSS.supports("-moz-appearance","none");
@@ -1823,11 +1943,11 @@ function rcCard(k,label,m){const inc=m!=="ex";
     <div id="${k}Out" aria-live="polite">${rcOut(S,m)}</div>
     <p class="muted small" style="margin:0">${note} Change them in <a href="#settings">Settings</a>.</p></form></section>`}
 function pgPms(){
-  return head("PMS calculator")
-  +rcCmpBar()+rcCard("rp","Room rate","pms")+rcCard("rq","Room Rate (nett) with 2BB","nett")+rcCard("rr","Room Rate (nett) with 1BB","nett1")}
+  return`<div class="rcpg">`+head("PMS calculator")+rcCmpBar()
+  +rcCard("rp","Room rate","pms")+rcCard("rq","Room Rate (nett) with 2BB","nett")+rcCard("rr","Room Rate (nett) with 1BB","nett1")+`</div>`}
 function pgRates(){
-  return head("Delphi calculator")
-  +rcCmpBar()+rcCard("rc","Exclusive Room Rate (++)","ex")+rcCard("rn","Inclusive Room Rate (nett)","i1")+rcCard("ro",`Inclusive Room Rate (nett) <em class="rcem">- ${rcMoney0(RATES().jint)} Internal breakfast cost</em>`,"i2")}
+  return`<div class="rcpg">`+head("Delphi calculator")+rcCmpBar()
+  +rcCard("rc","Exclusive Room Rate (++)","ex")+rcCard("rn","Inclusive Room Rate (nett)","i1")+rcCard("ro",`Inclusive Room Rate (nett) <em class="rcem">- ${rcMoney0(RATES().jint)} Internal breakfast cost</em>`,"i2")+`</div>`}
 document.addEventListener("input",e=>{const m=/^(rc|rn|ro|rp|rq|rr)Rate$/.exec(e.target.id||"");if(m){(UI[m[1]]=UI[m[1]]||{}).rate=e.target.value;dlSave()}});
 document.addEventListener("submit",e=>{const m=/^(rc|rn|ro|rp|rq|rr)Form$/.exec(e.target.id||"");if(!m)return;e.preventDefault();const k=m[1],S=UI[k]=UI[k]||{};S.rate=document.getElementById(k+"Rate").value;const n=Number(S.rate);
   if(S.rate===""||!isFinite(n)||n<0){S.res=0;S.err=S.rate===""?"Enter a room rate first.":"Enter a room rate of 0 or more."}else{S.err="";S.res=Math.round(n*100)/100}
@@ -1999,34 +2119,35 @@ function pgDateCalc(){
   document.addEventListener("input",e=>{if(inF(e)){sync();qMark()}});document.addEventListener("change",e=>{if(inF(e))sync()});
   document.addEventListener("submit",e=>{const id=e.target.id;if(id!=="dcForm"&&id!=="ddForm")return;e.preventDefault();sync();
     if(id==="dcForm"){UI.dc.res=dcRun(UI.dc);g("dcOut").innerHTML=dcOut(UI.dc.res)}else{UI.dd.res=ddRun(UI.dd);g("ddOut").innerHTML=ddOut(UI.dd.res)}})})();
-function pgSettings(){
+function pgSettings(){return setNav(pgSettings0())}
+function pgSettings0(){
   let h=head("Settings","Your LAWG profile and sign-in.");
   if(LOCAL)return h+`<div class="panel how" style="max-width:640px"><p>You are not signed in, so LAWG is keeping this log in your browser only. Open the page while signed in to Claude to register a username and share the log with a team.</p></div>`+themeSettings()+dashSettings()+twSettings()+remSettings()+rateSettings();
   const nm=PROFILE?.username||"";
-  const roleChip=ME.admin?`<span class="chip ok">Administrator</span>`:ME.role==='viewer'?`<span class="chip snz">Viewing</span>`:ME.role==='admin'?`<span class="chip warn">Administrator (waiting for Editor access)</span>`:`<span class="chip Open">Editing</span>`;
+  const roleChip=ME.admin?`<span class="chip ok">Administrator</span>`:ME.role==='viewer'?`<span class="chip snz">Viewing</span>`:ME.role==='viewer2'?`<span class="chip snz">Viewing (Secondary)</span>`:ME.role==='admin'?`<span class="chip warn">Administrator (waiting for Editor access)</span>`:`<span class="chip Open">Editing</span>`;
   if(!PROFILE?.username){
     h+=`<section class="sec"><div class="panel" style="max-width:560px;display:flex;flex-direction:column;gap:12px"><div class="row" style="justify-content:space-between"><h2>Create your profile</h2>${lawgy("happy",64)}</div>
     <p class="muted" style="margin:0">${ME.admin?"You are the administrator of this LAWG. ":""}Choose the username that will appear in the admin overview.</p>
-    <label class="f">Username<input id="regName" maxlength="30" autocomplete="off" placeholder="For example: Thomas"></label><p class="small" id="regHint" style="margin:0;color:var(--bad)"></p>
+    <label class="f">Username<input id="regName" maxlength="30" autocomplete="off" placeholder="For example: Thomas" value="${esc(window.__lawgName||"")}"></label><p class="small" id="regHint" style="margin:0;color:var(--bad)"></p>
     <div><button class="pri" data-act="register">Register</button></div></div></section>`;
   }else{
     const mine=(LOGS[ME.uid]||[]).length;
     h+=`<section class="sec"><div class="panel" style="max-width:560px;display:flex;flex-direction:column;gap:12px"><div class="row"><h2>Your profile</h2>${roleChip}</div>
     <label class="f">Username<input id="regName" maxlength="30" autocomplete="off" value="${esc(nm)}"></label><p class="small" id="regHint" style="margin:0;color:var(--bad)"></p>
     <div class="row"><button class="pri" data-act="register">Save username</button><span class="muted small">${mine} entries in your log</span></div>
-    <p class="muted small" style="margin:0">Signed in with your email and PIN.</p></div></section>`;
+    <p class="muted small" style="margin:0">Signed in with your username and PIN. Change your PIN under Account and backup below.</p></div></section>`;
   }
   h+=themeSettings()+dashSettings()+twSettings()+remSettings()+rateSettings();
-  h+=sec("Account and backup",`<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button data-act="bkexp">Export backup</button><button data-act="bkimp">Import backup</button>${ME.admin?`<button data-act="bkall">Export all team data</button>`:""}<button class="ghost" data-act="signout">Sign out</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>`,"a backup file holds your entries, lists and settings; importing adds to what is already here. Export all team data (owner only) also saves every person's entries, profile, role, capacity and feedback");
+  h+=sec("Account and backup",`<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button data-act="bkexp">Export backup</button><button data-act="bkimp">Import backup</button>${ME.admin?`<button data-act="bkall">Export all team data</button>`:""}<button data-act="pinchg">Change PIN</button><button class="ghost" data-act="signout">Sign out</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>`,"a backup file holds your entries, lists and settings; importing adds to what is already here. Export all team data (owner only) also saves every person's entries, profile, role, capacity and feedback");
   if(ME.admin){
     const ids=[...new Set([...Object.keys(USERS),...Object.keys(LOGS)])].filter(u=>USERS[u]||(LOGS[u]||[]).length);
-    const roleSel=u=>(u===ME.uid&&ME.owner)?`<span class="tag">Administrator (owner)</span>`:`<select data-role data-u="${esc(u)}" aria-label="Role for ${esc(uname(u))}">${[["","Not set (default)"],["editor","Editing"],["viewer","Viewing"]].map(([v,l])=>`<option value="${v}"${(ROLES[u]?.role||"")===v?" selected":""}>${l}</option>`).join("")}</select>`;
+    const roleSel=u=>(u===ME.uid&&ME.owner)?`<span class="tag">Administrator (owner)</span>`:`<select data-role data-u="${esc(u)}" aria-label="Role for ${esc(uname(u))}">${[["","Not set ("+ROLELAB[defRole(u)]+")"],["editor","Editing"],["viewer","Viewing"],["viewer2","Viewing (Secondary)"]].map(([v,l])=>`<option value="${v}"${(ROLES[u]?.role||"")===v?" selected":""}>${l}</option>`).join("")}</select>`;
     const rows=ids.map(u=>[esc(uname(u))+(u===ME.uid?` <span class="tag">(you)</span>`:"")+(isTest(u)?` <span class="chip warn">test</span>`:""),USERS[u]?fd(dn((USERS[u].joined||"").slice(0,10))):"Not registered",roleSel(u),(LOGS[u]||[]).length,
       `<span style="display:flex;gap:4px"><button class="sm" data-act="viewuser" data-u="${esc(u)}">View log</button><button class="sm" data-act="rename" data-u="${esc(u)}">Rename</button>${u===ME.uid?"":`<button class="sm ghost danger" data-act="udel" data-u="${esc(u)}">Remove</button>`}</span>`]);
     h+=memSec();
     h+=sec("People",`<div class="panel how" style="max-width:none"><p><b>To add someone:</b> they open this site and choose <b>Create an account</b>. Their request appears under <b>Registration requests</b> above, and they can use LAWG once you approve it. After they register a username, their entries show up in Team Overview. People with view-only access can read but not log.</p></div>`
       +table(["Username","Joined","Role","Entries",""],rows,{left:[0,2],empty:"Nobody has registered yet."}),"change a role and it applies the next time that person opens the page")
-    h+=sec("What each role allows",`<div class="panel how" style="max-width:none"><ul><li><b>Administrator</b>: that is you, the owner. Team Overview, everyone's data, renaming people, setting roles, approving sign-ups and editing the Lists.</li><li><b>Editing</b>: create, change and delete their own entries and see their own reports. This is the default for approved people.</li><li><b>Viewing</b>: see their own reports but not create or change entries.</li></ul></div>`);
+    h+=sec("What each role allows",`<div class="panel how" style="max-width:none"><ul><li><b>Administrator</b>: that is you, the owner. Team Overview, everyone's data, renaming people, setting roles, approving sign-ups and editing the Lists.</li><li><b>Editing</b>: create, change and delete their own entries and see their own reports. People who joined before 16 Dec 2026 and have no role set count as Editing.</li><li><b>Viewing</b>: sees Team capacity (one person or All users) but cannot create or change entries. New people start as Viewing until you change their role.</li><li><b>Viewing (Secondary)</b>: the same rights as Viewing, plus the Dashboard, the Reports and Team Overview, where they can pick whose data to look at (read-only).</li></ul></div>`);
     if(LEGACY.length)h+=sec("Earlier shared log",`<div class="panel" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span><b>${LEGACY.length} entries</b> were logged before accounts existed. Move them into your own log so they count as yours.</span><button class="pri" data-act="migrate">Move into my log</button></div>`)
   }
   return h;
@@ -2192,7 +2313,7 @@ function pgTwine(){const D=twGet();
   return head("Twine","Tie tasks into a string. Finish one and LAWG offers to add the next.")
    +sec("Your Twines",`<div class="panel" style="max-width:860px"><label class="crchk" style="margin-bottom:12px"><input type="checkbox" data-twon${D.on?" checked":""}> Ask me about the next task when I finish one in a Twine</label>${rows}<div class="row" style="margin-top:6px"><button class="pri" data-tw="settings">Edit Twines in Settings</button></div></div>`)
    +sec("How it works",`<div class="panel how" style="max-width:860px"><p>Mark a task done and, if it is a step in one of your Twines, a box asks whether to add the next step to your Task Log. The new task keeps the same stakeholder and additional info. Choose <b>Add task</b> and the Edit task form opens with the next task chosen and the stakeholder and additional info filled in from the finished one. Check it, then press Save task. Steps are matched by task name, so use the same names as your task list.</p></div>`)}
-const twSettings=()=>ME.role==="viewer"&&!ME.admin?"":(!LOCAL&&!PROFILE?.username)?"":(()=>{const D=twGet(),d=UI.tw||(UI.tw=D.chains.map(c=>({id:c.id,steps:c.steps.slice()})));
+const twSettings=()=>isVw()&&!ME.admin?"":(!LOCAL&&!PROFILE?.username)?"":(()=>{const D=twGet(),d=UI.tw||(UI.tw=D.chains.map(c=>({id:c.id,steps:c.steps.slice()})));
   const names=[...new Set((DATA.lists.tasks||[]).map(x=>String(x.n||"").trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));if(!names.length)names.push(...taskNames());
   const tx=UI.twTxt||(UI.twTxt=new Set());
   const stepEl=(i,j,x)=>`<input data-twi data-c="${i}" data-s="${j}" value="${esc(x)}" placeholder="Type or pick a task" autocomplete="off" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-label="Twine ${i+1}, step ${j+1}">`;
@@ -2383,16 +2504,100 @@ document.addEventListener("click",async e=>{
     else{b.dataset.sure=1;b.textContent="Click again to clear";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Clear all done"}},3000)}}
 });
 setInterval(()=>{if(READY&&(CUR==="crumbs"||CUR==="dashboard")&&!$("#ovl")&&!$("#crpop")&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||""))render()},60000);
-const PAGES={twine:pgTwine,crumbs:pgCrumbs,feedback:()=>pgFeedback(),capacity:pgCapacity,dashboard:pgDashboard,team:pgTeam,settings:pgSettings,daily:pgDaily,log:pgLog,summary:pgSummary,period:pgPeriod,insights:pgInsights,performance:pgPerformance,pivot:pgPivot,lists:pgLists,help:pgHelp,datecalc:pgDateCalc,rates:pgRates,pms:pgPms,proposal:pgProposal};
+/* ---- Settings: top bar to jump between sections ---- */
+const SETSHORT={"Your profile":"Profile","Create your profile":"Profile","Dashboard clock and weather":"Dashboard","Delphi and PMS calculators":"Calculators","Account and backup":"Backup","Registration requests":"Sign-ups","What each role allows":"Roles","Earlier shared log":"Earlier log","Longest turnaround":"Longest turnaround","Busiest days and start times":"Busy times","Time by task type (biggest time sink first)":"Time by task","Waiting versus working":"Wait vs work","Over-target tasks":"Over target","Stakeholders":"Stakeholders","Week on week":"Week on week","Workload and turnaround":"Workload","Targets to review":"Targets","Trend by month":"Monthly trend"};
+let SNON="";addEventListener("hashchange",()=>{SNON=""});
+const NAVP=["settings","insights"];
+function setNav(h,pre){
+  pre=pre||"set";const items=[];let i=0;
+  h=h.replace(/<section class="sec"( id="[^"]*")?>([\s\S]*?)<h2>([\s\S]*?)<\/h2>/g,(m,id,mid,t)=>{const k=id?id.slice(5,-1):pre+"-"+(i++),tt=t.replace(/<[^>]*>/g,"").trim();items.push([k,tt]);return`<section class="sec" id="${k}">${mid}<h2>${t}</h2>`});
+  if(items.length<3)return h;
+  const nav=`<nav class="setnav" aria-label="Page sections">${items.map(([k,t],n)=>`<button type="button" data-sn="${k}" class="${(SNON&&items.some(x=>x[0]===SNON)?k===SNON:!n)?"on":""}">${esc(SETSHORT[t]||t)}</button>`).join("")}</nav>`;
+  return h.replace('<section class="sec"',nav+'<section class="sec"')+'<div class="setpad" aria-hidden="true"></div>'}
+const TT=document.createElement("button");TT.id="toTop";TT.type="button";TT.className="totop";TT.hidden=true;TT.setAttribute("aria-label","Back to top");TT.innerHTML="&uarr; Back to top";document.body.appendChild(TT);
+const updTop=()=>{TT.hidden=!(NAVP.includes(CUR)&&window.scrollY>400)};
+TT.addEventListener("click",()=>{SNTOK++;window.scrollTo({top:0,behavior:document.documentElement.hasAttribute("data-rm")?"auto":"smooth"})});addEventListener("hashchange",updTop);
+let SNLOCK=0,SNTOK=0;const snGo=(el,tries)=>{const nb=document.querySelector(".setnav"),off=(nb?nb.getBoundingClientRect().height:0)+10,y=Math.max(0,Math.round(el.getBoundingClientRect().top+window.scrollY-off));return y};
+const snHandle=e=>{if(e.type==="mousedown"&&e.button!==0)return;if(e.type==="click"&&e.detail!==0)return;const b=e.target.closest&&e.target.closest("[data-sn]");if(!b)return;const el=document.getElementById(b.dataset.sn);if(!el)return;const instant=document.documentElement.hasAttribute("data-rm");SNLOCK=Date.now()+1600;SNON=b.dataset.sn;$$(".setnav [data-sn]").forEach(x=>x.classList.toggle("on",x===b));const tok=++SNTOK;const go=()=>{if(tok!==SNTOK)return;const t=document.getElementById(b.dataset.sn);if(t){const y=snGo(t);if(Math.abs(y-window.scrollY)>2)window.scrollTo({top:y,behavior:"auto"})}};go();[60,250,700,1400].forEach(ms=>setTimeout(go,ms))};
+["wheel","touchmove","keydown"].forEach(n=>addEventListener(n,()=>{SNTOK++},{passive:true}));document.addEventListener("mousedown",snHandle);document.addEventListener("click",snHandle);
+addEventListener("scroll",()=>{updTop();if(!NAVP.includes(CUR)||Date.now()<SNLOCK)return;const bs=$$(".setnav [data-sn]");if(!bs.length)return;let cur=bs[0].dataset.sn;$$(".sec[id]").forEach(x=>{if(x.getBoundingClientRect().top<=100)cur=x.id});if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=bs[bs.length-1].dataset.sn;SNON=cur;bs.forEach(x=>x.classList.toggle("on",x.dataset.sn===cur))},{passive:true});
+/* ---- sortable tables (Process Insights) ---- */
+const PSORT={};
+function psVal(t){t=(t||"").replace(/\s+/g," ").trim();if(!t||t==="-"||t==="–")return{k:"x"};let m;
+  if(/^\d+:\d{2}$/.test(t)){const[a,b]=t.split(":");return{k:"n",v:+a*60+ +b}}
+  if(/^\d{1,2} [A-Za-z]{3} \d{4}$/.test(t)){const d=Date.parse(t+" UTC");if(!isNaN(d))return{k:"n",v:d}}
+  if(/^[−-]?\$?[\d,]*\.?\d+%?$/.test(t))return{k:"n",v:parseFloat(t.replace(/[$,%]/g,"").replace("−","-"))};
+  return{k:"s",v:t.toLowerCase()}}
+function psApply(tb){const id=tb.dataset.sort,st=PSORT[id],body=tb.tBodies[0];if(!body)return;
+  if(!tb.__orig){tb.__orig=[...body.rows]}
+  const rows=tb.__orig.filter(r=>tb.contains(r)||true),slots=[],mv=[];rows.forEach((r,i)=>{if(!r.classList.contains("tot")){slots.push(i);mv.push(r)}});
+  let out=mv;
+  if(st){const c=st.c,vals=new Map(mv.map(r=>[r,psVal(r.cells[c]?r.cells[c].textContent:"")])),isS=[...vals.values()].some(x=>x.k==="s");
+    out=[...mv].sort((a,b)=>{const x=vals.get(a),y=vals.get(b);if(x.k==="x"&&y.k==="x")return 0;if(x.k==="x")return 1;if(y.k==="x")return -1;let r=isS?String(x.v).localeCompare(String(y.v),undefined,{numeric:true}):(x.v-y.v);return r*st.d})}
+  const all=[...rows];slots.forEach((si,k)=>{all[si]=out[k]});all.forEach(r=>body.appendChild(r));
+  tb.querySelectorAll("th[data-c]").forEach(h=>{const on=st&&+h.dataset.c===st.c;h.setAttribute("aria-sort",on?(st.d>0?"ascending":"descending"):"none")})}
+function psAll(){$$("table[data-sort]").forEach(tb=>{if(!tb.__done){tb.__done=1;psApply(tb)}})}
+const psObs=new MutationObserver(()=>{psObs.disconnect();try{psAll()}finally{psObs.observe(document.getElementById("page"),{childList:true,subtree:true})}});
+psObs.observe(document.getElementById("page"),{childList:true,subtree:true});
+function psClick(e){const h=e.target.closest&&e.target.closest("table[data-sort] th[data-c]");if(!h)return;if(e.type==="keydown"&&e.key!=="Enter"&&e.key!==" ")return;e.preventDefault();
+  const tb=h.closest("table"),id=tb.dataset.sort,c=+h.dataset.c,cur=PSORT[id];
+  if(!cur||cur.c!==c)PSORT[id]={c,d:1};else if(cur.d===1)PSORT[id]={c,d:-1};else delete PSORT[id];
+  psApply(tb)}
+document.addEventListener("click",psClick);document.addEventListener("keydown",psClick);
+/* ---- Change Log ---- */
+const CLTAG={new:["New","ok"],imp:["Improved","Open"],fix:["Fixed","warn"],chg:["Changed","snz"]};
+const CHANGELOG=[
+{d:"2026-12-16",b:"Builds 164 to 185",items:[
+["new","New role, Viewing (Secondary): the same rights as Viewing, plus the Dashboard and the Reports, with a picker to look at everyone or one person (read-only)."],
+["chg","Everyone, including Viewing users, can now choose All users in Team capacity."],
+["chg","New people now start as Viewing. People who joined before 16 Dec 2026 stay Editing unless the administrator changes them."],
+["new","Settings: a Back to top button appears once you scroll down."],
+["fix","Settings top bar: every button now jumps straight to its section, even while the page is refreshing, and the highlighted button matches where you are."],
+["new","Process Insights: Longest turnaround (Meetings excluded). Pick a Week N (weeks start every Monday) to see its top 3 task types by total turnaround and how many tasks were completed. A table and chart go through every week of the year."],
+["new","Process Insights: new sections Waiting versus working, Over-target tasks, Stakeholders, Week on week, Workload and turnaround, and Targets to review."],
+["new","Process Insights: click any column heading in the tables to sort (click again to reverse, a third time to go back). The Longest turnaround table also shows average turnaround."],
+["new","Process Insights has the same top bar and Back to top button as Settings."],
+["imp","PMS and Delphi calculators: the Compact view option now sits just under the title and the gaps between the cards are tighter."],
+["new","Viewing (Secondary) can now open Team Overview as well (read-only)."],
+["new","Administrator preview: pick a Viewing (Secondary) person in the Viewing box to see exactly the screen they get. Choose Exit preview to return."],
+["new","Change Log page under Setup (this page)."],
+["new","Settings top bar: jump straight to any section. It stays at the top as you scroll."],
+["imp","Twine steps in Settings use a type-and-suggest box: you type, matching tasks are suggested, and nothing is picked until you choose it."],
+["fix","Dashboard Day, Time and Weather no longer overlap when you zoom in. They shrink or stack to fit."],
+["new","Footer under the build number: © 2026 Shafiq, All rights reserved."],
+["fix","Crumbs time list was see-through. It is now solid, and times are 24-hour."],
+["imp","Crumbs time field works like Edit Task: type 1430, or pick from the Hr and Min columns, with a clock icon."],
+["fix","Crumbs date field is wide enough to show the full date."],
+["chg","Team capacity: the administrator can choose All users to see every editing person on one page."],
+["chg","Removed the notes under the PMS, Delphi and Date calculator titles."]]},
+{d:"2026-12-15",b:"Builds 154 to 163",items:[
+["new","Crumbs page under Daily: leave reminders for yourself with a date, a time, a Related to link and an optional pin. Each has Done, +1 day, Edit and Delete. Edit opens a pop-up with Ringo chewing a cookie."],
+["new","Dashboard Crumbs card: stacked rows for Crumbs due within the number of days you choose in Settings, plus any pinned ones."],
+["new","Dashboard header with today's day and date, a live clock with seconds, and the weather for your chosen place (default Orchard, Singapore). Ringo's headwear changes with the weather."],
+["new","Settings: Dashboard clock and weather (12 or 24-hour, °C or °F, seconds, Crumbs window, weather location)."],
+["chg","Dashboard cards are Open tasks, Due today, and one merged On reminder and snooze card. The Log a task button matches the one on Task Log."],
+["new","Ringo's speech bubble picks lines from your day (overdue, due today, reminders, Crumbs, progress, weather, Friday and end-of-day nudges). It changes every 30 seconds or when you click him, with a different pose for each line."],
+["new","Twine, under a new Features group: link tasks into a string such as Delphi Booking, Group Pricing Evaluation, Proposal. Finishing a step offers the next one in the task form with the stakeholder and info filled in. Edit your Twines in Settings."]]},
+{t:"Earlier updates",b:"Builds 77 to 153 (summary)",items:[
+["new","GM&E calculator with room rows, copy buttons, a ++ or Nett toggle, percentage cards (accumulative and non-accumulative), room nights, and Amount Paid and Due."],
+["new","PMS, Delphi and Date calculators. Service charge, tax, charges and breakfast cost are set in Settings."],
+["new","Task Log: Open tasks card, plus Duplicate and Delete (with a confirmation) in Edit task."],
+["imp","Dollar amounts show two decimals. Settings sections were reordered and renamed, and sidebar icons were refreshed."]]}
+];
+function pgChangeLog(){
+  return head("Change Log","What changed in each update, newest first. The build number matches the one at the bottom of the sidebar.")+CHANGELOG.map(e=>sec(esc(e.t||fd(dn(e.d))),`<div class="panel" style="max-width:860px"><ul class="cll">${e.items.map(([k,x])=>`<li><span class="chip ${CLTAG[k][1]}">${CLTAG[k][0]}</span><span>${esc(x)}</span></li>`).join("")}</ul></div>`,esc(e.b))).join("")}
+const PAGES={changelog:pgChangeLog,twine:pgTwine,crumbs:pgCrumbs,feedback:()=>pgFeedback(),capacity:pgCapacity,dashboard:pgDashboard,team:pgTeam,settings:pgSettings,daily:pgDaily,log:pgLog,summary:pgSummary,period:pgPeriod,insights:pgInsights,performance:pgPerformance,pivot:pgPivot,lists:pgLists,help:pgHelp,datecalc:pgDateCalc,rates:pgRates,pms:pgPms,proposal:pgProposal};
 let CUR="dashboard";
 const isView=()=>READY&&!LOCAL&&ME.role==="viewer"&&!ME.admin;
-const isPrev=()=>READY&&!LOCAL&&ME.admin&&!UI.prevOff&&SCOPE!=="me"&&SCOPE!=="all"&&ROLES[SCOPE]?.role==="viewer";
+const isPrev=()=>READY&&!LOCAL&&ME.admin&&!UI.prevOff&&SCOPE!=="me"&&SCOPE!=="all"&&effRole(SCOPE)==="viewer";
+const isPV2=()=>READY&&!LOCAL&&ME.admin&&!!UI.pv2;
+const isV2=()=>READY&&!LOCAL&&((ME.role==="viewer2"&&!ME.admin)||isPV2());
 const TEAMOK=()=>ME.admin||ME.role!=="viewer";
-function pageKey(){let p=CUR;if(p==="lists"&&!ME.admin&&!LOCAL)p="dashboard";if(READY&&!LOCAL&&!ME.admin&&!PROFILE?.username)p="settings";if(p==="team"&&!TEAMOK())p="dashboard";if(isPrev())p="capacity";else if(isView())p=!PROFILE?.username||p==="settings"?"settings":"capacity";else if(p==="capacity"&&!TEAMOK())p="dashboard";if((CUR==="datecalc"||CUR==="rates"||CUR==="pms"||CUR==="proposal")&&!(READY&&!LOCAL&&!ME.admin&&!PROFILE?.username))p=CUR;return p}
+function pageKey(){let p=CUR;if(p==="lists"&&!ME.admin&&!LOCAL)p="dashboard";if(READY&&!LOCAL&&!ME.admin&&!PROFILE?.username)p="settings";if(p==="team"&&!TEAMOK())p="dashboard";if(isPrev())p="capacity";else if(isView())p=!PROFILE?.username||p==="settings"?"settings":"capacity";else if(p==="capacity"&&!TEAMOK())p="dashboard";if(isV2()&&!["capacity","team","dashboard","summary","period","insights","performance","pivot","settings","help","changelog","datecalc","rates","pms","proposal"].includes(p))p="dashboard";if((CUR==="datecalc"||CUR==="rates"||CUR==="pms"||CUR==="proposal")&&!(READY&&!LOCAL&&!ME.admin&&!PROFILE?.username))p=CUR;return p}
 function scopeBar(p){
-  if(!ME.admin||LOCAL||(p==="capacity"&&!isPrev())||!["capacity","dashboard","daily","log","summary","period","insights","performance","pivot"].includes(p))return"";
-  const opts=[["me","My log"],["all","Everyone (all users)"],...Object.keys(USERS).filter(u=>u!==ME.uid).map(u=>[u,uname(u)])];
-  return`<div class="scope"><label class="f" style="flex-direction:row;align-items:center;gap:8px;color:inherit">Viewing<select data-scope>${opts.map(([v,l])=>`<option value="${esc(v)}"${v===SCOPE?" selected":""}>${esc(l)}</option>`).join("")}</select></label>${Object.keys(USERS).some(isTest)?`<label class="f" style="flex-direction:row;align-items:center;gap:6px;color:inherit"><input type="checkbox" data-k="incTest"${UI.incTest?" checked":""} style="min-height:0"> Include test accounts</label>`:""}${isPrev()?`<b>Previewing the viewer screen for ${esc(uname(SCOPE))}. Pick “My log” to return to the full menu.</b>${isTest(SCOPE)?`<button class="sm" data-act="prevoff">Edit their task log</button>`:""}`:EDU()?`<b>Editing ${esc(uname(EDU()))}'s task log as administrator (test account).</b>`:SCOPE!=="me"?`<b>Read-only view of ${SCOPE==="all"?"all users":esc(uname(SCOPE))}. Switch back to “My log” to add or edit entries.</b>`:""}</div>`}
+  const V2=isV2();if(!(ME.admin||V2)||LOCAL||(p==="capacity"&&!isPrev())||!["capacity","dashboard","daily","log","summary","period","insights","performance","pivot"].includes(p))return"";
+  const opts=V2?[...(ME.admin?[["me","Exit preview"]]:[]),["all","Everyone (all users)"],...Object.keys(USERS).filter(u=>u!==ME.uid&&!isTest(u)&&!/^viewer/.test(effRole(u))).map(u=>[u,uname(u)])]:[["me","My log"],["all","Everyone (all users)"],...Object.keys(USERS).filter(u=>u!==ME.uid).map(u=>[u,uname(u)])];
+  return`<div class="scope"><label class="f" style="flex-direction:row;align-items:center;gap:8px;color:inherit">Viewing<select data-scope>${opts.map(([v,l])=>`<option value="${esc(v)}"${v===SCOPE?" selected":""}>${esc(l)}</option>`).join("")}</select></label>${ME.admin&&Object.keys(USERS).some(isTest)?`<label class="f" style="flex-direction:row;align-items:center;gap:6px;color:inherit"><input type="checkbox" data-k="incTest"${UI.incTest?" checked":""} style="min-height:0"> Include test accounts</label>`:""}${isPV2()?`<b>Previewing the Viewing (Secondary) screen for ${esc(uname(UI.pv2))}. Pick “Exit preview” to return to your full menu.</b>`:isPrev()?`<b>Previewing the viewer screen for ${esc(uname(SCOPE))}. Pick “My log” to return to the full menu.</b>${isTest(SCOPE)?`<button class="sm" data-act="prevoff">Edit their task log</button>`:""}`:EDU()?`<b>Editing ${esc(uname(EDU()))}'s task log as administrator (test account).</b>`:SCOPE!=="me"?`<b>Read-only view of ${SCOPE==="all"?"all users":esc(uname(SCOPE))}.${V2?"":" Switch back to “My log” to add or edit entries."}</b>`:""}</div>`}
 function render(){
   recompute();const p=pageKey();
   const ae=document.activeElement,keep=ae&&ae.id&&$("#page").contains(ae)?{id:ae.id,s:ae.selectionStart,e:ae.selectionEnd}:null;
@@ -2400,8 +2605,8 @@ function render(){
   {const H=(window.pendBanner?window.pendBanner():"")+(LOCAL?`<div class="banner">Not signed in to the shared store, so changes are kept in this browser only.</div>`:"")+(READY&&!LOCAL&&ME.role==="admin"&&!ME.admin?`<div class="banner">Your role is Administrator, but the owner also needs to share this page with you as an Editor before you can see everyone's data.</div>`:"")+(READY?scopeBar(p)+PAGES[p]():`<div class="empty">${lawgy("think",84)}Loading your log…</div>`);if(p!=="capacity"||H!==window.__lastCapH){$("#page").innerHTML=H;window.__lastCapH=p==="capacity"?H:null}}
   $$(".navg a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===p?"page":"false"));
   if(!$("#brandMark").firstChild)$("#brandMark").innerHTML=lawgy("face",38);
-  {const V=isView()||isPrev();{const ns=$("#navViewSet");if(ns)ns.hidden=!isView()}$$(".navg").forEach(g=>{g.hidden=g.id==="navTools"||g.id==="navOut"?false:g.id==="navView"?!V:V||(g.id==="navAdmin"&&!(!LOCAL&&TEAMOK()))})}
-  {const nl=$("#navLists");if(nl)nl.hidden=!(ME.admin||LOCAL);const nf=$("#navFb");if(nf){nf.hidden=LOCAL||!(ME.admin||ME.role!=="viewer");const n=ME.admin?fbOpenCount():0,lb=nf.querySelector(".lb"),t="Feedback"+(n?" ("+n+")":"");if(lb)lb.textContent=t;else nf.textContent=t;nf.title=t}}
+  {const V=isView()||isPrev();{const ns=$("#navViewSet");if(ns)ns.hidden=!isView()}$$(".navg").forEach(g=>{g.hidden=g.id==="navTools"||g.id==="navOut"?false:g.id==="navView"?!V:V||(g.id==="navAdmin"&&!(!LOCAL&&TEAMOK()))||(g.id==="navFeat"&&isV2())});["daily","log","crumbs"].forEach(k=>{const a=$('.navg a[data-p="'+k+'"]');if(a)a.hidden=isV2()})}
+  {const nl=$("#navLists");if(nl)nl.hidden=!(ME.admin||LOCAL);const nf=$("#navFb");if(nf){nf.hidden=LOCAL||!(ME.admin||!isVw());const n=ME.admin?fbOpenCount():0,lb=nf.querySelector(".lb"),t="Feedback"+(n?" ("+n+")":"");if(lb)lb.textContent=t;else nf.textContent=t;nf.title=t}}
   {const rc=T.filter(t=>t.cp==null&&(t.remDue||t.du===TODAY)).length,a=$('a[data-p="dashboard"]');if(a){const lb=a.querySelector(".lb"),t="Dashboard"+(rc?" ("+rc+")":"");if(lb)lb.textContent=t;else a.textContent=t;a.title=t;a.dataset.badge=rc?"1":""}}
   {const n=crList().filter(crDue).length,a=$('a[data-p="crumbs"]');if(a){const lb=a.querySelector(".lb"),t="Crumbs"+(n?" ("+n+")":"");if(lb)lb.textContent=t;a.title=t}}
   if(p==="dashboard"&&READY)wxLoad();
@@ -2423,9 +2628,9 @@ function memSec(){
   const M=(window.__lawgMem&&window.__lawgMem.rows)||[];
   const stl={pending:'<span class="chip warn">Waiting</span>',approved:'<span class="chip ok">Approved</span>',rejected:'<span class="chip snz">No access</span>'};
   const btn=(u,s,l,c)=>`<button class="sm ${c||""}" data-act="memset" data-u="${esc(u)}" data-s="${s}">${l}</button>`;
-  const r=M.filter(m=>m.uid!==ME.uid).sort((a,b)=>(a.status==="pending"?0:1)-(b.status==="pending"?0:1)||String(b.created_at).localeCompare(String(a.created_at))).map(m=>[esc(m.email||"(no email)"),esc(USERS[m.uid]?.username||"-"),m.created_at?fd(dn(String(m.created_at).slice(0,10))):"-",stl[m.status]||esc(m.status),
+  const r=M.filter(m=>m.uid!==ME.uid).sort((a,b)=>(a.status==="pending"?0:1)-(b.status==="pending"?0:1)||String(b.created_at).localeCompare(String(a.created_at))).map(m=>[esc(window.__lawgUname?window.__lawgUname(m.email):(m.email||"(no email)")),esc(USERS[m.uid]?.username||"-"),m.created_at?fd(dn(String(m.created_at).slice(0,10))):"-",stl[m.status]||esc(m.status),
     m.status==="pending"?`<span style="display:flex;gap:4px">${btn(m.uid,"approved","Approve","pri")}${btn(m.uid,"rejected","Reject","ghost danger")}</span>`:m.status==="approved"?btn(m.uid,"rejected","Remove access","ghost danger"):btn(m.uid,"approved","Approve")]);
-  return sec("Registration requests",`<div class="panel how" style="max-width:none"><p>People create their own account on the sign-in page. They cannot see anything until you approve them here.</p></div>`+table(["Email","Name","Requested","Status",""],r,{left:[0,1],empty:"Nobody has asked for an account yet."}),"approving gives them their own private log; you can remove access at any time");
+  return sec("Registration requests",`<div class="panel how" style="max-width:none"><p>You create each person's account in Supabase (Authentication, Users, Add user). It appears here as <b>Waiting</b>, and they can sign in once you approve them. They use their username and the first PIN you gave them, then choose their own PIN.</p></div>`+table(["Username","Name","Added","Status",""],r,{left:[0,1],empty:"No accounts have been added yet."}),"approving gives them their own private log; you can remove access at any time");
 }
 async function bkImp(file){
   let b;try{b=JSON.parse(await file.text())}catch(e){toast("That file is not a LAWG backup");return}
@@ -2604,17 +2809,18 @@ async function syncStd(){
 const CAPLAST={};const capSig=v=>[v.name,v.role,v.open,v.snoozed,v.due,v.over,v.high,v.ongN,ongSig(v.ong),v.asof].join("|");
 async function syncCap(){
   if(LOCAL||!STORE||!ME.uid||CAPBUSY)return;
-  const mk=u=>{const role=u===ME.uid?(ME.owner?"admin":ME.role):(ROLES[u]?.role||"editor");if(role==="viewer"||!LOGS[u])return null;
+  const mk=u=>{const role=u===ME.uid?(ME.owner?"admin":ME.role):effRole(u);if(/^viewer/.test(role)||!LOGS[u])return null;
     const LUsers=u=>LOGS[u].map(enrich);const a=LOGS[u].map(enrich).filter(t=>t.task&&!t.brk&&t.cp==null);const name=(u===ME.uid?PROFILE?.username:USERS[u]?.username)||"";if(!name)return null;
     return{name,role,open:a.filter(t=>!t.snoozed).length,snoozed:a.filter(t=>t.snoozed).length,...capCounts(a),ong:capOng(LUsers(u)).list,ongN:capOng(LUsers(u)).n,asof:dstr(TODAY)}};
   const ids=ME.admin?[...new Set([ME.uid,...Object.keys(USERS)])]:[ME.uid],todo=[];
   ids.forEach(u=>{const v=mk(u),c=CAPS[u];if(v&&CAPLAST[u]!==capSig(v)&&(!c||c.name!==v.name||c.role!==v.role||c.open!==v.open||c.snoozed!==v.snoozed||c.due!==v.due||c.over!==v.over||c.high!==v.high||c.ongN!==v.ongN||ongSig(c.ong)!==ongSig(v.ong)||c.asof!==v.asof))todo.push([u,v]);
-    if(!v&&ME.admin&&c&&((u===ME.uid?ME.role:ROLES[u]?.role)==="viewer"))todo.push([u,{...c,role:"viewer"}])});
+    if(!v&&ME.admin&&c&&/^viewer/.test(u===ME.uid?ME.role:effRole(u)))todo.push([u,{...c,role:"viewer"}])});
   if(!todo.length)return;CAPBUSY=true;
   try{for(const [u,v] of todo){await STORE.doc("capacity/"+u).set({...v,updated:new Date().toISOString()});CAPLAST[u]=capSig(v)}}catch(e){}
   CAPBUSY=false}
 function rebuild(){
   if(LOCAL)return;
+  if(isV2()&&!ME.admin&&SCOPE==="me")SCOPE="all";
   let arr;
   if(SCOPE==="me")arr=(LOGS[ME.uid]||[]).map(t=>({...t,_u:ME.uid}));
   else if(SCOPE==="all")arr=Object.entries(LOGS).filter(([u])=>UI.incTest||!isTest(u)).flatMap(([u,a])=>a.map(t=>({...t,_u:u})));
@@ -2629,7 +2835,7 @@ document.addEventListener("click",async e=>{try{await onClick(e)}catch(err){show
 async function onClick(e){
   const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset.act,id=b.dataset.id;
   if(a==="new")openForm();else if(a==="edit")openForm(id);else if(a==="close")closeForm();else if(a==="askdel"){const ex=DATA.tasks.find(t=>t.id===$("#tform")?.dataset.id);if(ex&&!$("#ovc")){$("#layer").insertAdjacentHTML("beforeend",`<div class="ov" id="ovc" style="z-index:60;align-items:center"><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="ovct" style="width:min(400px,100%);margin-top:0"><h2 id="ovct" style="margin-top:0">Delete this task?</h2><p style="margin:0 0 6px"><b>${esc(ex.task||"")}</b>${ex.info?" · "+esc(ex.info):""}</p><p class="muted" style="margin:0 0 16px">This can\u2019t be undone.</p><div class="row" style="justify-content:flex-end"><button type="button" data-act="candel" id="ovcCancel">Cancel</button><button type="button" class="pri" data-act="okdel" style="background:var(--bad);border-color:var(--bad)">Delete</button></div></div></div>`);$("#ovcCancel").focus()}}else if(a==="candel"){$("#ovc")?.remove()}else if(a==="okdel"){const id=$("#tform")?.dataset.id;$("#ovc")?.remove();if(id){delTask(id);closeForm();toast("Task deleted")}}else if(a==="dup"){const g=i=>($("#"+i)?.value||"").trim();openForm(null,{task:g("f-task"),info:g("f-info"),stakeholder:g("f-stake"),priority:g("f-prio"),due:g("f-due"),remind:g("f-rmd"),remarks:g("f-rem"),received:dstr(TODAY)})}
-  else if(a==="quick")quick();else if(a==="start")stamp(id,"start");else if(a==="done")stamp(id,"done");else if(a==="csv")csv();else if(a==="signout"){e.preventDefault();window.__lawgOut()}else if(a==="bkimp")$("#bkFile").click();else if(a==="memset"){b.disabled=true;try{await window.__lawgMem.set(b.dataset.u,b.dataset.s);toast(b.dataset.s==="approved"?"Approved":b.dataset.s==="rejected"?"Access removed":"Updated")}catch(err){toast("Could not update: "+(err.message||err.code))}render()}else if(a==="tlgo"){const d=+b.dataset.d;UI.tlDate=d===0?"":dstr((dn(UI.tlDate)??TODAY)+d);render()}else if(a==="bkall")bkAll();else if(a==="bdsort"){const id=b.dataset.id,k=b.dataset.c,c=UI[id+"S"]||{k:"total",d:-1};UI[id+"S"]=c.k!==k?{k,d:k==="k"?1:-1}:{k,d:-c.d};render()}else if(a==="fbsend")fbSend();else if(a==="fbdone")fbSet(b.dataset.u,b.dataset.i,"done");else if(a==="fbopen")fbSet(b.dataset.u,b.dataset.i,"open");else if(a==="fbdel"){if(b.dataset.sure){fbSet(b.dataset.u,b.dataset.i,"del")}else{b.dataset.sure=1;b.textContent="Delete?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},3000)}}else if(a==="bkexp")bkExp();
+  else if(a==="quick")quick();else if(a==="start")stamp(id,"start");else if(a==="done")stamp(id,"done");else if(a==="csv")csv();else if(a==="signout"){e.preventDefault();window.__lawgOut()}else if(a==="bkimp")$("#bkFile").click();else if(a==="pinchg")window.__lawgPin();else if(a==="memset"){b.disabled=true;try{await window.__lawgMem.set(b.dataset.u,b.dataset.s);toast(b.dataset.s==="approved"?"Approved":b.dataset.s==="rejected"?"Access removed":"Updated")}catch(err){toast("Could not update: "+(err.message||err.code))}render()}else if(a==="tlgo"){const d=+b.dataset.d;UI.tlDate=d===0?"":dstr((dn(UI.tlDate)??TODAY)+d);render()}else if(a==="bkall")bkAll();else if(a==="bdsort"){const id=b.dataset.id,k=b.dataset.c,c=UI[id+"S"]||{k:"total",d:-1};UI[id+"S"]=c.k!==k?{k,d:k==="k"?1:-1}:{k,d:-c.d};render()}else if(a==="fbsend")fbSend();else if(a==="fbdone")fbSet(b.dataset.u,b.dataset.i,"done");else if(a==="fbopen")fbSet(b.dataset.u,b.dataset.i,"open");else if(a==="fbdel"){if(b.dataset.sure){fbSet(b.dataset.u,b.dataset.i,"del")}else{b.dataset.sure=1;b.textContent="Delete?";setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="Delete"}},3000)}}else if(a==="bkexp")bkExp();
   else if(a==="del"){if(b.dataset.sure){delTask(id)}else{b.dataset.sure=1;b.textContent="Delete?";b.classList.remove("ghost");setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent="×";b.classList.add("ghost")}},3000)}}
   else if(a==="clr"){const k=b.dataset.t;["#f-"+k,"#f-"+k+"m"].forEach(q=>{const el=$(q);if(el)el.value=""});$("#f-"+k).focus()}
   else if(a==="now"){const k=b.dataset.t;$("#f-"+k).value=dstr(TODAY);$("#f-"+k+"m").value=nowHM()}
@@ -2680,7 +2886,7 @@ document.addEventListener("change",e=>{
     if(t.checked&&i<0)cur.push(t.value);else if(!t.checked&&i>=0)cur.splice(i,1);
     UI[k]=cur.length===o.length?[]:cur.length?cur:[MSNONE];render();return}
   if(t.dataset?.capuser!==undefined){UI.capUid=t.value;render();return}
-  if(t.dataset?.scope!==undefined){SCOPE=t.value;UI.prevOff=false;rebuild();render();return}
+  if(t.dataset?.scope!==undefined){if(isV2()){if(isPV2()&&t.value==="me"){UI.pv2=false;location.hash="#dashboard"}SCOPE=t.value;rebuild();render();return}UI.prevOff=false;UI.pv2=false;SCOPE=t.value;if(ME.admin&&SCOPE!=="me"&&SCOPE!=="all"&&effRole(SCOPE)==="viewer2"){UI.pv2=SCOPE;SCOPE="all";location.hash="#dashboard"}rebuild();render();return}
   if(t.dataset?.set&&t.dataset.set.startsWith("rate-")){setRate(t.dataset.set.slice(5),t.value);return}
   if(t.dataset?.set==="snooze"){setSnooze(t.value);return}
   if(t.dataset?.set==="reappear"){setReappear(t.value);return}
@@ -2825,6 +3031,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
    insights:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
    performance:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
    twine:'<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+   changelog:'<path d="M12 8v4l3 2"/><path d="M3.05 11a9 9 0 1 1 .5 4"/><path d="M3 4v7h7"/>',
    pivot:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',
    crumbs:'<path d="M20.6 12.6A8.6 8.6 0 1 1 11.4 3.4a3.4 3.4 0 0 0 4 4a3 3 0 0 0 5.2 5.2z"/><path d="M8.5 9.5h.01M12.5 13.5h.01M8 14.5h.01M15.5 16h.01"/>',
    proposal:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
@@ -2861,7 +3068,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   ME={uid,admin:false,role:owner?"admin":(pAdmin?"admin":"editor"),owner,pAdmin};STORE=db;
   const got={e:false,l:false,p:false,r:false},timer=setTimeout(()=>{if(!(got.e&&got.l&&got.p&&got.r))syncState(false,"Still connecting…")},10000);
   let roleDoc=null,adminSetup=false;
-  const label=()=>"Signed in · "+(PROFILE?.username||"not registered")+(ME.admin?" · admin":ME.role==="viewer"?" · viewing":"");
+  const label=()=>"Signed in · "+(PROFILE?.username||"not registered")+(ME.admin?" · admin":isVw()?" · viewing":"");
   const busy=()=>{const a=document.activeElement;return!!a&&(a.tagName==="SELECT"||a.tagName==="INPUT"||a.tagName==="TEXTAREA")&&!!a.closest("#main,main,.main,#page")};
   const paint=()=>{if(busy()){PEND=true;return}PEND=false;render()};
   let PDOWN=false;addEventListener("pointerdown",()=>{PDOWN=true},true);["pointerup","pointercancel"].forEach(n=>addEventListener(n,()=>setTimeout(()=>{PDOWN=false},80),true));
@@ -2876,11 +3083,11 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     if(ME.admin)db.collection("tasks").limit(1000).onSnapshot(s=>{LEGACY=s.docs.map(d=>({id:d.id,...d.data()}));ready()},()=>{});
     if(ME.admin)db.collection("feedback").onSnapshot(s=>{s.docs.forEach(d=>{FB[d.id]=d.data()});ready()},()=>{});
   };
-  const applyRole=()=>{const r=roleDoc?.role;ME.role=owner?"admin":(["admin","editor","viewer"].includes(r)?r:(pAdmin?"admin":"editor"));ME.admin=pAdmin&&ME.role==="admin";if((ME.admin||ME.role==="editor")&&!adminSetup){adminSetup=true;setupAdmin()}};
+  const applyRole=()=>{const r=roleDoc?.role;ME.role=owner?"admin":(["admin","editor","viewer","viewer2"].includes(r)?r:(pAdmin?"admin":defRole(uid)));ME.admin=pAdmin&&ME.role==="admin";if((ME.admin||ME.role==="editor"||ME.role==="viewer2")&&!adminSetup){adminSetup=true;setupAdmin()}};
   applyRole();
   db.doc("feedback/"+uid).onSnapshot(s=>{FB[uid]=s.exists?s.data():null;ready()},()=>{});
   db.doc("roles/"+uid).onSnapshot(s=>{roleDoc=s.exists?s.data():null;applyRole();got.r=true;ready()},fail("r"));
-  db.doc("users/"+uid).onSnapshot(s=>{PROFILE=s.exists?s.data():null;if(okOrd(PROFILE?.cols2)){COLORD=PROFILE.cols2;try{localStorage.setItem("lawg-cols2",JSON.stringify(COLORD))}catch(e){}}if(okW(PROFILE?.colw)&&!document.body.classList.contains("colresizing")){COLW={...PROFILE.colw};try{localStorage.setItem("lawg-colw",JSON.stringify(COLW))}catch(e){}}if(PROFILE?.theme){THEME={...THEME_DEF,...PROFILE.theme};applyTheme();try{localStorage.setItem("lawg-theme",JSON.stringify(THEME))}catch(e){}}got.p=true;ready()},fail("p"));
+  db.doc("users/"+uid).onSnapshot(s=>{PROFILE=s.exists?s.data():null;applyRole();if(okOrd(PROFILE?.cols2)){COLORD=PROFILE.cols2;try{localStorage.setItem("lawg-cols2",JSON.stringify(COLORD))}catch(e){}}if(okW(PROFILE?.colw)&&!document.body.classList.contains("colresizing")){COLW={...PROFILE.colw};try{localStorage.setItem("lawg-colw",JSON.stringify(COLW))}catch(e){}}if(PROFILE?.theme){THEME={...THEME_DEF,...PROFILE.theme};applyTheme();try{localStorage.setItem("lawg-theme",JSON.stringify(THEME))}catch(e){}}got.p=true;ready()},fail("p"));
   db.doc("config/lists").onSnapshot(s=>{if(s.exists){const d=s.data();DATA.lists={tasks:(d.tasks||[]).map(x=>({...x})),stakeholders:[...(d.stakeholders||[])],autoHigh:d.autoHigh??1}}got.l=true;ready()},fail("l"));
   db.doc("config/standards").onSnapshot(s=>{STDDOC=s.exists?(s.data().byTask||{}):null;ready()},()=>{});
   db.collection("capacity").onSnapshot(s=>{CAPS={};s.docs.forEach(d=>{CAPS[d.id]=d.data()});ready()},()=>{});
