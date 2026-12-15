@@ -676,7 +676,7 @@ html:not([data-rm]) .panel,html:not([data-rm]) .kpi{transition:border-color .15s
     <div class="navg" id="navFeat"><small>Features</small><a href="#twine" data-p="twine">Twine</a></div>
     <div class="navg"><small>Setup</small><a href="#settings" data-p="settings">Settings</a><a href="#lists" data-p="lists" id="navLists">Lists</a><a href="#feedback" data-p="feedback" id="navFb">Feedback</a><a href="#changelog" data-p="changelog">Change Log</a><a href="#help" data-p="help">How to Use</a></div>
     <div class="navg" id="navOut"><a href="#" data-p="signout" data-act="signout">Sign out</a></div>
-    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 188 · &copy; 2026 Shafiq<br>All rights reserved</div>
+    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 188b · &copy; 2026 Shafiq<br>All rights reserved</div>
   </nav>
   <main id="page" aria-live="polite"></main>
 </div>
@@ -757,6 +757,10 @@ async function putPin(pin){
   let j=null;try{j=await r.json()}catch(e){}
   if(!r.ok){const c=j&&(j.error_code||"");throw Object.assign(new Error(c==="same_password"?"Choose a password that is different from the old one.":c==="weak_password"?"Supabase says that password is too weak. Try a longer one.":(j&&(j.msg||j.message))||("HTTP "+r.status)),{code:c})}
 }
+async function pwLocked(){
+  try{const r=await(await api("lawg_pw_locked?select=uid&uid=eq."+S.uid)).json();return Array.isArray(r)&&r.length>0}
+  catch(e){return false}   /* table not created yet: nobody is locked */
+}
 async function pinIsSet(){
   try{const r=await(await api("lawg_pin_set?select=uid&uid=eq."+S.uid)).json();return r.length>0}
   catch(e){return true}   /* table not created yet: do not block anyone */
@@ -782,7 +786,7 @@ function pinScreen(forced){
         done()}catch(err){fail(err.message||"Could not change the password.")}
     })});
 }
-window.__lawgPin=()=>pinScreen(false);
+window.__lawgPin=()=>{if(window.__lawgNoPw)return;return pinScreen(false)};
 /* ---- automatic sign-out after 60 minutes without activity ---- */
 function idleStart(){
   const WARN=Math.min(60000,IDLE/3);let lastT=0,bar=null;
@@ -871,7 +875,7 @@ function setupDb(){
       }
       if(!(m.owner||m.status==="approved")){m=await waitScreen(m.status);if(!m)continue}
       OWNER=m.owner;
-      if(!OWNER&&!(await pinIsSet()))await pinScreen(true);
+      window.__lawgNoPw=false;if(!OWNER){window.__lawgNoPw=await pwLocked();if(!window.__lawgNoPw&&!(await pinIsSet()))await pinScreen(true)}
       try{await pull();break}
       catch(e){
         if(e.code==="signed_out"||e.status===401){S=null;saveS();continue}
@@ -2162,7 +2166,7 @@ function pgSettings0(){
     <p class="muted small" style="margin:0">Signed in with your username and password. Change your password under Account and backup below.</p></div></section>`;
   }
   h+=themeSettings()+dashSettings()+twSettings()+remSettings()+rateSettings();
-  h+=sec("Account and backup",`<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button data-act="bkexp">Export backup</button><button data-act="bkimp">Import backup</button>${ME.admin?`<button data-act="bkall">Export all team data</button>`:""}<button data-act="pinchg">Change password</button><button class="ghost" data-act="signout">Sign out</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>`,"a backup file holds your entries, lists and settings; importing adds to what is already here. Export all team data (owner only) also saves every person's entries, profile, role, capacity and feedback");
+  h+=sec("Account and backup",`<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button data-act="bkexp">Export backup</button><button data-act="bkimp">Import backup</button>${ME.admin?`<button data-act="bkall">Export all team data</button>`:""}${window.__lawgNoPw?"":`<button data-act="pinchg">Change password</button>`}<button class="ghost" data-act="signout">Sign out</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>`,"a backup file holds your entries, lists and settings; importing adds to what is already here. Export all team data (owner only) also saves every person's entries, profile, role, capacity and feedback");
   if(ME.admin){
     const ids=[...new Set([...Object.keys(USERS),...Object.keys(LOGS)])].filter(u=>USERS[u]||(LOGS[u]||[]).length);
     const roleSel=u=>(u===ME.uid&&ME.owner)?`<span class="tag">Administrator (owner)</span>`:`<select data-role data-u="${esc(u)}" aria-label="Role for ${esc(uname(u))}">${[["","Not set ("+ROLELAB[defRole(u)]+")"],["editor","Editing"],["viewer","Viewing"],["viewer2","Viewing (Secondary)"]].map(([v,l])=>`<option value="${v}"${(ROLES[u]?.role||"")===v?" selected":""}>${l}</option>`).join("")}</select>`;
