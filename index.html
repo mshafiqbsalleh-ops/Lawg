@@ -408,6 +408,7 @@ input[data-cb]{background-image:linear-gradient(45deg,transparent 50%,var(--ink2
 .thr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 14px}
 input[type=color][data-thc]{width:42px;height:32px;min-height:32px;padding:2px;border-radius:8px}
 .navg[hidden]{display:none!important}
+.crdo{font-size:12px;color:var(--ink2);margin-top:2px}.dow{color:var(--accent)}
 .caprows{display:flex;flex-direction:column;gap:8px}.caprow{display:grid;grid-template-columns:minmax(150px,1.1fr) 64px repeat(3,76px) minmax(180px,2.2fr) auto;gap:12px;align-items:center;border:1.5px solid var(--line,#d8e0dc);border-left:6px solid var(--t,#4CBF6B);border-radius:12px;padding:8px 14px;background:var(--surface)}.caprow.good{--t:#4CBF6B}.caprow.warn{--t:#F2B84B}.caprow.bad{--t:#E5524A}.crn{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.crn b{font-size:16px}.crv{text-align:center;line-height:1.1}.crv b{display:block;font-size:20px;font-weight:800}.crv span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}.caprow .crv[style*="--t"] b{color:var(--ink)}.crw{min-width:0;line-height:1.35;overflow-wrap:anywhere}@media(max-width:900px){.caprow{grid-template-columns:1fr repeat(4,auto);row-gap:6px}.caprow .crw{grid-column:1/-1}.caprow>button{grid-column:1/-1;justify-self:start}}
 .capall{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;align-items:start}.capall .capc{min-height:0;justify-content:flex-start;gap:10px}.capall .gg{max-width:250px}.capht{display:flex;justify-content:space-between;align-items:center;gap:8px}.capht h3{margin:0;font-size:18px}
 .cap{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;container-type:inline-size}
@@ -666,15 +667,16 @@ html:not([data-rm]) .panel,html:not([data-rm]) .kpi{transition:border-color .15s
 <div class="app">
   <nav class="rail" aria-label="Pages">
     <div class="brand"><span class="brandmark" id="brandMark"></span><div class="bt"><b>LAWG</b><span>Log as we go</span></div></div>
-    <div class="navg" id="navView" hidden><small>Overview</small><a href="#capacity" data-p="capacity">Team capacity</a><a href="#settings" data-p="settings" id="navViewSet">Settings</a></div>
+    <div class="navg" id="navView" hidden><small>Overview</small><a href="#capacity" data-p="capacity">Team capacity</a></div>
     <div class="navg"><small>Daily</small><a href="#dashboard" data-p="dashboard">Dashboard</a><a href="#daily" data-p="daily">My Day</a><a href="#log" data-p="log">Task Log</a><a href="#crumbs" data-p="crumbs">Crumbs</a></div>
     <div class="navg" id="navTools"><small>Tools</small><a href="#datecalc" data-p="datecalc">Date calculator</a><a href="#rates" data-p="rates">Delphi calculator</a><a href="#pms" data-p="pms">PMS calculator</a><a href="#proposal" data-p="proposal">GM&amp;E calculator</a></div>
+    <div class="navg" id="navVSet" hidden><small>Setup</small><a href="#settings" data-p="settings">Settings</a></div>
     <div class="navg"><small>Reports</small><a href="#summary" data-p="summary">Summary</a><a href="#period" data-p="period">Period Summary</a><a href="#insights" data-p="insights">Process Insights</a><a href="#performance" data-p="performance">Performance Review</a><a href="#pivot" data-p="pivot">Pivot View</a></div>
     <div class="navg" id="navAdmin" hidden><small>My Team</small><a href="#capacity" data-p="capacity">Team capacity</a><a href="#team" data-p="team">Team Overview</a></div>
     <div class="navg" id="navFeat"><small>Features</small><a href="#twine" data-p="twine">Twine</a></div>
     <div class="navg"><small>Setup</small><a href="#settings" data-p="settings">Settings</a><a href="#lists" data-p="lists" id="navLists">Lists</a><a href="#feedback" data-p="feedback" id="navFb">Feedback</a><a href="#changelog" data-p="changelog">Change Log</a><a href="#help" data-p="help">How to Use</a></div>
     <div class="navg" id="navOut"><a href="#" data-p="signout" data-act="signout">Sign out</a></div>
-    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 187 · &copy; 2026 Shafiq<br>All rights reserved</div>
+    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 188 · &copy; 2026 Shafiq<br>All rights reserved</div>
   </nav>
   <main id="page" aria-live="polite"></main>
 </div>
@@ -1856,14 +1858,14 @@ function pgCapacity(){
 }
 function dItem(t,cls,meta,acts,st){
   const edit=RO()?"":` data-act="edit" data-id="${t.id}" title="Open to edit"`;
-  return`<div class="dit ${cls||""}"${edit}><div class="dn">${st?schip(t)+" ":""}${esc(t.task)}</div>${t.info?`<div class="di">${esc(t.info)}</div>`:""}<div class="ds">${esc(t.stakeholder||"No stakeholder")}${meta?" · "+meta:""}</div></div>`}
+  return`<div class="dit ${cls||""}"${edit}><div class="dn">${st?schip(t)+" ":""}${esc(t.task)}</div>${t.info?`<div class="di">${esc(t.info)}</div>`:""}<div class="ds">${SCOPE==="all"&&t._u?`<b class="dow">${esc(uname(t._u))}</b> · `:""}${esc(t.stakeholder||"No stakeholder")}${meta?" · "+meta:""}</div></div>`}
 function dCol(label,n,tone,items,emptyMsg){
   return`<div class="dcol">${kpi(label,n,tone)}<div class="dlist">${items.length?items.join(""):`<div class="dempty">${emptyMsg}</div>`}</div></div>`}
 const dashTitle=()=>{if(SCOPE==="all")return"Everyone&rsquo;s Dashboard";const u=SCOPE==="me"?ME.uid:SCOPE,n=((u===ME.uid?PROFILE?.username:USERS[u]?.username)||"").trim();return n?esc(n)+"&rsquo;s Dashboard":"Dashboard"};
 function pgDashboard(){
   const n=SNOOZE(),notDone=T.filter(t=>t.cp==null),dueT=notDone.filter(t=>t.du===TODAY),under=notDone.filter(t=>t.remDue).sort((a,b)=>a.rem-b.rem),snz=notDone.filter(t=>t.snoozed).sort((a,b)=>a.rem-b.rem);
   const rank={"Overdue":0,"Due Today":1,"Open":2},open=notDone.filter(t=>!t.snoozed).sort((a,b)=>(rank[a.status]-rank[b.status])||((a.du??1e9)-(b.du??1e9))||((a.rec||0)-(b.rec||0)));
-  const crs=crSplit();
+  const crs=crSplit(crDashSrc());
   const rg=ringoNow(),cur=rg.lines[RG.i%rg.lines.length];
   const cDue=dueT.map(t=>dItem(t,"dd",`${t.days} day${t.days===1?"":"s"} open`,(t.st==null?rbtn("start",t.id,"Start"):"")+rbtn("done",t.id,"Done","pri")));
   const cRem=under.map(t=>dItem(t,"",`due ${fds(t.du)||"-"} · ${rel(t.rem)}`,rbtn("snooze",t.id,"Snooze "+n+"d","pri")+rbtn("tomorrow",t.id,"Tomorrow")+rbtn("done",t.id,"Done")+rbtn("clearrem",t.id,"Clear","ghost")));
@@ -2370,8 +2372,13 @@ const crBlank=()=>({id:"",text:"",rd:"",rt:"",re:"",rk:"",pin:false});
 const crKey=c=>c.rd?c.rd+" "+(c.rt||"00:00"):"";
 const crNowKey=()=>{const n=new Date();return n.getFullYear()+"-"+pad(n.getMonth()+1)+"-"+pad(n.getDate())+" "+pad(n.getHours())+":"+pad(n.getMinutes())};
 const crDue=c=>!c.done&&!!c.rd&&crKey(c)<=crNowKey();
-const crSplit=()=>{
-  const all=crList(),open=all.filter(c=>!c.done);
+const crDashSrc=()=>{
+  if(LOCAL||SCOPE==="me")return crList();
+  const tag=(u,a)=>(Array.isArray(a)?a:[]).map(c=>({...c,_o:uname(u),_f:true}));
+  if(SCOPE==="all"){const out=[...tag(ME.uid,PROFILE?.crumbs)];Object.keys(USERS).filter(u=>u!==ME.uid&&(UI.incTest||!isTest(u))).forEach(u=>out.push(...tag(u,USERS[u]?.crumbs)));return out}
+  return tag(SCOPE,SCOPE===ME.uid?PROFILE?.crumbs:USERS[SCOPE]?.crumbs)};
+const crSplit=(src)=>{
+  const all=src||crList(),open=all.filter(c=>!c.done);
   const srt=(a,b)=>(b.pin?1:0)-(a.pin?1:0)||crKey(a).localeCompare(crKey(b))||String(b.made||"").localeCompare(String(a.made||""));
   return{due:open.filter(crDue).sort(srt),up:open.filter(c=>c.rd&&!crDue(c)).sort(srt),notes:open.filter(c=>!c.rd).sort(srt),
     done:all.filter(c=>c.done).sort((a,b)=>String(b.done).localeCompare(String(a.done)))}};
@@ -2463,7 +2470,7 @@ function crRow(c){
   return`<div class="cri${due?" due":""}${c.done?" done":""}"><div class="crt">${esc(c.text)}</div><div class="crm">${c.pin&&!c.done?`<span class="chip">Pinned</span>`:""}${c.rd?`<span class="w${due?" due":""}">${esc(crWhen(c))}</span>`:`<span>No reminder</span>`}${c.re?`<span>· ${esc(c.re)}</span>`:""}</div><div class="cra">${btns}</div></div>`}
 function crDash(S){
   const D=dashGet(),lim=TODAY+D.crdays,dated=[...S.due,...S.up],inWin=c=>{const n=dn(c.rd);return n!=null&&n<=lim},vis=[...dated.filter(c=>c.pin||inWin(c)),...S.notes.filter(c=>c.pin)],later=dated.filter(c=>!c.pin&&!inWin(c)).length;
-  const row=c=>{const due=crDue(c),id=esc(c.id);return`<div class="crdr${due?" due":""}" data-cr="edit" data-id="${id}" title="Open to edit"><div class="crdm"><div class="crdt">${c.pin?"★ ":""}${esc(c.text)}</div><div class="crdw${due?" due":""}">${c.rd?esc(crWhen(c)):"Pinned · No reminder"}${c.re?" · "+esc(c.re):""}</div></div><div class="crda"><button class="sm pri" data-cr="done" data-id="${id}">Done</button><button class="sm" data-cr="d1" data-id="${id}">+1 day</button></div></div>`};
+  const row=c=>{const due=crDue(c),id=esc(c.id),own=c._o!==undefined,fr=!!c._f;return`<div class="crdr${due?" due":""}"${fr?"":` data-cr="edit" data-id="${id}" title="Open to edit"`}><div class="crdm"><div class="crdt">${c.pin?"★ ":""}${esc(c.text)}</div><div class="crdw${due?" due":""}">${c.rd?esc(crWhen(c)):"Pinned · No reminder"}${c.re?" · "+esc(c.re):""}</div>${own?`<div class="crdo">Owner: <b>${esc(c._o)}</b></div>`:""}</div>${fr?"":`<div class="crda"><button class="sm pri" data-cr="done" data-id="${id}">Done</button><button class="sm" data-cr="d1" data-id="${id}">+1 day</button></div>`}</div>`};
   const nDue=vis.filter(crDue).length;
   return`<section class="panel crdash" aria-label="Crumbs"><div class="crrh"><div><b>Crumbs</b>${nDue?`<span class="chip warn">${nDue} due</span>`:`<span class="chip">${vis.length}</span>`}</div><button class="sm" data-cr="go">Open Crumbs</button></div><div class="crdl">${vis.length?vis.map(row).join(""):`<div class="crdempty">Nothing due in the next ${D.crdays} day${D.crdays===1?"":"s"}.</div>`}</div>${later>0?`<div class="crdfoot">${later} more later. See them on the Crumbs page.</div>`:""}</section>`}
 function pgCrumbs(){
@@ -2569,7 +2576,9 @@ document.addEventListener("click",psClick);document.addEventListener("keydown",p
 /* ---- Change Log ---- */
 const CLTAG={new:["New","ok"],imp:["Improved","Open"],fix:["Fixed","warn"],chg:["Changed","snz"]};
 const CHANGELOG=[
-{d:"2026-12-16",b:"Builds 164 to 187",items:[
+{d:"2026-12-16",b:"Builds 164 to 188",items:[
+["fix","Viewing users: Settings now sits under a Setup heading below Tools, like everyone else."],
+["chg","Everyone's Dashboard: each task and Crumb shows its owner. Crumbs on the Dashboard now come from the person you are looking at (everyone, or the one you picked), not always your own."],
 ["chg","Team capacity: Viewing users can no longer choose All users (Viewing (Secondary) and the administrator still can)."],
 ["new","Team capacity, All users: a compact view with one row per person (status, open, due today, overdue, priority and what they are working on), no gauge. Tick Show gauges for the old cards."],
 ["new","Sign-in and Change password screens (logaswego.com): a Show/Hide button on each password box."],
@@ -2631,7 +2640,7 @@ function render(){
   {const H=(window.pendBanner?window.pendBanner():"")+(LOCAL?`<div class="banner">Not signed in to the shared store, so changes are kept in this browser only.</div>`:"")+(READY&&!LOCAL&&ME.role==="admin"&&!ME.admin?`<div class="banner">Your role is Administrator, but the owner also needs to share this page with you as an Editor before you can see everyone's data.</div>`:"")+(READY?scopeBar(p)+PAGES[p]():`<div class="empty">${lawgy("think",84)}Loading your log…</div>`);if(p!=="capacity"||H!==window.__lastCapH){$("#page").innerHTML=H;window.__lastCapH=p==="capacity"?H:null}}
   $$(".navg a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===p?"page":"false"));
   if(!$("#brandMark").firstChild)$("#brandMark").innerHTML=lawgy("face",38);
-  {const V=isView()||isPrev();{const ns=$("#navViewSet");if(ns)ns.hidden=!isView()}$$(".navg").forEach(g=>{g.hidden=g.id==="navTools"||g.id==="navOut"?false:g.id==="navView"?!V:V||(g.id==="navAdmin"&&!(!LOCAL&&TEAMOK()))||(g.id==="navFeat"&&isV2())});["daily","log","crumbs"].forEach(k=>{const a=$('.navg a[data-p="'+k+'"]');if(a)a.hidden=isV2()})}
+  {const V=isView()||isPrev();$$(".navg").forEach(g=>{g.hidden=g.id==="navTools"||g.id==="navOut"?false:g.id==="navView"?!V:g.id==="navVSet"?!isView():V||(g.id==="navAdmin"&&!(!LOCAL&&TEAMOK()))||(g.id==="navFeat"&&isV2())});["daily","log","crumbs"].forEach(k=>{const a=$('.navg a[data-p="'+k+'"]');if(a)a.hidden=isV2()})}
   {const nl=$("#navLists");if(nl)nl.hidden=!(ME.admin||LOCAL);const nf=$("#navFb");if(nf){nf.hidden=LOCAL||!(ME.admin||!isVw());const n=ME.admin?fbOpenCount():0,lb=nf.querySelector(".lb"),t="Feedback"+(n?" ("+n+")":"");if(lb)lb.textContent=t;else nf.textContent=t;nf.title=t}}
   {const rc=T.filter(t=>t.cp==null&&(t.remDue||t.du===TODAY)).length,a=$('a[data-p="dashboard"]');if(a){const lb=a.querySelector(".lb"),t="Dashboard"+(rc?" ("+rc+")":"");if(lb)lb.textContent=t;else a.textContent=t;a.title=t;a.dataset.badge=rc?"1":""}}
   {const n=crList().filter(crDue).length,a=$('a[data-p="crumbs"]');if(a){const lb=a.querySelector(".lb"),t="Crumbs"+(n?" ("+n+")":"");if(lb)lb.textContent=t;a.title=t}}
