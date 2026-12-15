@@ -667,16 +667,16 @@ html:not([data-rm]) .panel,html:not([data-rm]) .kpi{transition:border-color .15s
 <div class="app">
   <nav class="rail" aria-label="Pages">
     <div class="brand"><span class="brandmark" id="brandMark"></span><div class="bt"><b>LAWG</b><span>Log as we go</span></div></div>
-    <div class="navg" id="navView" hidden><small>Overview</small><a href="#capacity" data-p="capacity">Team capacity</a></div>
-    <div class="navg"><small>Daily</small><a href="#dashboard" data-p="dashboard">Dashboard</a><a href="#daily" data-p="daily">My Day</a><a href="#log" data-p="log">Task Log</a><a href="#crumbs" data-p="crumbs">Crumbs</a></div>
+    <div class="navg" id="navDaily"><small>Daily</small><a href="#dashboard" data-p="dashboard">Dashboard</a><a href="#daily" data-p="daily">My Day</a><a href="#log" data-p="log">Task Log</a><a href="#crumbs" data-p="crumbs">Crumbs</a></div>
     <div class="navg" id="navTools"><small>Tools</small><a href="#datecalc" data-p="datecalc">Date calculator</a><a href="#rates" data-p="rates">Delphi calculator</a><a href="#pms" data-p="pms">PMS calculator</a><a href="#proposal" data-p="proposal">GM&amp;E calculator</a></div>
+    <div class="navg" id="navView" hidden><small>Overview</small><a href="#capacity" data-p="capacity">Team capacity</a></div>
     <div class="navg" id="navVSet" hidden><small>Setup</small><a href="#settings" data-p="settings">Settings</a></div>
     <div class="navg"><small>Reports</small><a href="#summary" data-p="summary">Summary</a><a href="#period" data-p="period">Period Summary</a><a href="#insights" data-p="insights">Process Insights</a><a href="#performance" data-p="performance">Performance Review</a><a href="#pivot" data-p="pivot">Pivot View</a></div>
     <div class="navg" id="navAdmin" hidden><small>My Team</small><a href="#capacity" data-p="capacity">Team capacity</a><a href="#team" data-p="team">Team Overview</a></div>
     <div class="navg" id="navFeat"><small>Features</small><a href="#twine" data-p="twine">Twine</a></div>
     <div class="navg"><small>Setup</small><a href="#settings" data-p="settings">Settings</a><a href="#lists" data-p="lists" id="navLists">Lists</a><a href="#feedback" data-p="feedback" id="navFb">Feedback</a><a href="#changelog" data-p="changelog">Change Log</a><a href="#help" data-p="help">How to Use</a></div>
     <div class="navg" id="navOut"><a href="#" data-p="signout" data-act="signout">Sign out</a></div>
-    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 188b · &copy; 2026 Shafiq<br>All rights reserved</div>
+    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 189 · &copy; 2026 Shafiq<br>All rights reserved</div>
   </nav>
   <main id="page" aria-live="polite"></main>
 </div>
@@ -1865,8 +1865,10 @@ function dItem(t,cls,meta,acts,st){
   return`<div class="dit ${cls||""}"${edit}><div class="dn">${st?schip(t)+" ":""}${esc(t.task)}</div>${t.info?`<div class="di">${esc(t.info)}</div>`:""}<div class="ds">${SCOPE==="all"&&t._u?`<b class="dow">${esc(uname(t._u))}</b> · `:""}${esc(t.stakeholder||"No stakeholder")}${meta?" · "+meta:""}</div></div>`}
 function dCol(label,n,tone,items,emptyMsg){
   return`<div class="dcol">${kpi(label,n,tone)}<div class="dlist">${items.length?items.join(""):`<div class="dempty">${emptyMsg}</div>`}</div></div>`}
+const dHero=()=>{const dnm=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][dow(TODAY)],dd0=dd(TODAY);return`<div class="dherow"><div class="dhero"><div class="dcell"><div class="deye">Today</div><h1 class="dp">${dnm}</h1><div class="ds2">${dd0.getUTCDate()} ${MONL[dd0.getUTCMonth()]} ${dd0.getUTCFullYear()}</div></div><div class="dcell"><div class="deye">Time</div><div class="dp" id="dClock">${fmtClock(new Date())}</div><div class="ds2">${esc(tzLabel())}</div></div><div class="dcell"><div class="deye">Weather</div><div class="dwx" id="dWx">${wxHtml()}</div></div></div></div>`};
 const dashTitle=()=>{if(SCOPE==="all")return"Everyone&rsquo;s Dashboard";const u=SCOPE==="me"?ME.uid:SCOPE,n=((u===ME.uid?PROFILE?.username:USERS[u]?.username)||"").trim();return n?esc(n)+"&rsquo;s Dashboard":"Dashboard"};
 function pgDashboard(){
+  if(isView())return`<h1 class="dtitle">${dashTitle()}</h1>`+dHero();
   const n=SNOOZE(),notDone=T.filter(t=>t.cp==null),dueT=notDone.filter(t=>t.du===TODAY),under=notDone.filter(t=>t.remDue).sort((a,b)=>a.rem-b.rem),snz=notDone.filter(t=>t.snoozed).sort((a,b)=>a.rem-b.rem);
   const rank={"Overdue":0,"Due Today":1,"Open":2},open=notDone.filter(t=>!t.snoozed).sort((a,b)=>(rank[a.status]-rank[b.status])||((a.du??1e9)-(b.du??1e9))||((a.rec||0)-(b.rec||0)));
   const crs=crSplit(crDashSrc());
@@ -1876,7 +1878,7 @@ function pgDashboard(){
   const cSnz=snz.map(t=>dItem(t,"",`due ${fds(t.du)||"-"} · back ${fds(t.rem)} (${rel(t.rem)})`,rbtn("remnow",t.id,"Remind now")+rbtn("clearrem",t.id,"Clear","ghost")));
   const cOpen=open.map(t=>dItem(t,t.status==="Overdue"?"od":t.status==="Due Today"?"dd":"",`${fds(t.rec)||"-"}${t.du!=null?" → due "+fds(t.du):""} · ${t.days}d`,(t.st==null?rbtn("start",t.id,"Start"):"")+rbtn("done",t.id,"Done","pri")+(t.rem==null?rbtn("remind",t.id,"Remind"):""),t.status==="Overdue"||t.status==="Due Today"));
   const dnm=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][dow(TODAY)],dd0=dd(TODAY);
-  return`<h1 class="dtitle">${dashTitle()}</h1><div class="dherow"><div class="dhero"><div class="dcell"><div class="deye">Today</div><h1 class="dp">${dnm}</h1><div class="ds2">${dd0.getUTCDate()} ${MONL[dd0.getUTCMonth()]} ${dd0.getUTCFullYear()}</div></div><div class="dcell"><div class="deye">Time</div><div class="dp" id="dClock">${fmtClock(new Date())}</div><div class="ds2">${esc(tzLabel())}</div></div><div class="dcell"><div class="deye">Weather</div><div class="dwx" id="dWx">${wxHtml()}</div></div></div></div>`
+  return`<h1 class="dtitle">${dashTitle()}</h1>`+dHero()
   +`<div class="logrow">${RO()?"<span></span>":`<div class="logcta"><button class="pri big" data-act="new"><span>+ Log a task</span>${lawgy("write",52)}</button></div>`}<div class="hello"><div class="bubble" id="dBub">${esc(cur.t)}</div><button type="button" class="rgb" id="dRg" data-rg="next" data-pose="${cur.p}" aria-label="Show another line from Ringo" title="Click Ringo for another line">${rgArt(cur.p)}</button></div></div>`
   +crDash(crs)
   +`<div class="dcols">`
@@ -2175,7 +2177,7 @@ function pgSettings0(){
     h+=memSec();
     h+=sec("People",`<div class="panel how" style="max-width:none"><p><b>To add someone:</b> they open this site and choose <b>Create an account</b>. Their request appears under <b>Registration requests</b> above, and they can use LAWG once you approve it. After they register a username, their entries show up in Team Overview. People with view-only access can read but not log.</p></div>`
       +table(["Username","Joined","Role","Entries",""],rows,{left:[0,2],empty:"Nobody has registered yet."}),"change a role and it applies the next time that person opens the page")
-    h+=sec("What each role allows",`<div class="panel how" style="max-width:none"><ul><li><b>Administrator</b>: that is you, the owner. Team Overview, everyone's data, renaming people, setting roles, approving sign-ups and editing the Lists.</li><li><b>Editing</b>: create, change and delete their own entries and see their own reports. People who joined before 16 Dec 2026 and have no role set count as Editing.</li><li><b>Viewing</b>: sees Team capacity for one person at a time (not All users) but cannot create or change entries. New people start as Viewing until you change their role.</li><li><b>Viewing (Secondary)</b>: the same rights as Viewing, plus All users in Team capacity, the Dashboard, the Reports and Team Overview, where they can pick whose data to look at (read-only).</li></ul></div>`);
+    h+=sec("What each role allows",`<div class="panel how" style="max-width:none"><ul><li><b>Administrator</b>: that is you, the owner. Team Overview, everyone's data, renaming people, setting roles, approving sign-ups and editing the Lists.</li><li><b>Editing</b>: create, change and delete their own entries and see their own reports. People who joined before 16 Dec 2026 and have no role set count as Editing.</li><li><b>Viewing</b>: sees a simple Dashboard (date, time and weather), the calculators and Team capacity for one person at a time (not All users), but cannot create or change entries. New people start as Viewing until you change their role.</li><li><b>Viewing (Secondary)</b>: the same rights as Viewing, plus All users in Team capacity, the Dashboard, the Reports and Team Overview, where they can pick whose data to look at (read-only).</li></ul></div>`);
     if(LEGACY.length)h+=sec("Earlier shared log",`<div class="panel" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span><b>${LEGACY.length} entries</b> were logged before accounts existed. Move them into your own log so they count as yours.</span><button class="pri" data-act="migrate">Move into my log</button></div>`)
   }
   return h;
@@ -2580,7 +2582,8 @@ document.addEventListener("click",psClick);document.addEventListener("keydown",p
 /* ---- Change Log ---- */
 const CLTAG={new:["New","ok"],imp:["Improved","Open"],fix:["Fixed","warn"],chg:["Changed","snz"]};
 const CHANGELOG=[
-{d:"2026-12-16",b:"Builds 164 to 188",items:[
+{d:"2026-12-16",b:"Builds 164 to 189",items:[
+["chg","Viewing users: the sidebar is now Daily (Dashboard), Tools, Overview (Team capacity) and Setup (Settings). Their Dashboard shows only the heading, day, date, time and weather."],
 ["fix","Viewing users: Settings now sits under a Setup heading below Tools, like everyone else."],
 ["chg","Everyone's Dashboard: each task and Crumb shows its owner. Crumbs on the Dashboard now come from the person you are looking at (everyone, or the one you picked), not always your own."],
 ["chg","Team capacity: Viewing users can no longer choose All users (Viewing (Secondary) and the administrator still can)."],
@@ -2632,7 +2635,7 @@ const isPrev=()=>READY&&!LOCAL&&ME.admin&&!UI.prevOff&&SCOPE!=="me"&&SCOPE!=="al
 const isPV2=()=>READY&&!LOCAL&&ME.admin&&!!UI.pv2;
 const isV2=()=>READY&&!LOCAL&&((ME.role==="viewer2"&&!ME.admin)||isPV2());
 const TEAMOK=()=>ME.admin||ME.role!=="viewer";
-function pageKey(){let p=CUR;if(p==="lists"&&!ME.admin&&!LOCAL)p="dashboard";if(READY&&!LOCAL&&!ME.admin&&!PROFILE?.username)p="settings";if(p==="team"&&!TEAMOK())p="dashboard";if(isPrev())p="capacity";else if(isView())p=!PROFILE?.username||p==="settings"?"settings":"capacity";else if(p==="capacity"&&!TEAMOK())p="dashboard";if(isV2()&&!["capacity","team","dashboard","summary","period","insights","performance","pivot","settings","help","changelog","datecalc","rates","pms","proposal"].includes(p))p="dashboard";if((CUR==="datecalc"||CUR==="rates"||CUR==="pms"||CUR==="proposal")&&!(READY&&!LOCAL&&!ME.admin&&!PROFILE?.username))p=CUR;return p}
+function pageKey(){let p=CUR;if(p==="lists"&&!ME.admin&&!LOCAL)p="dashboard";if(READY&&!LOCAL&&!ME.admin&&!PROFILE?.username)p="settings";if(p==="team"&&!TEAMOK())p="dashboard";if(isPrev())p="capacity";else if(isView())p=!PROFILE?.username||p==="settings"?"settings":p==="dashboard"?"dashboard":"capacity";else if(p==="capacity"&&!TEAMOK())p="dashboard";if(isV2()&&!["capacity","team","dashboard","summary","period","insights","performance","pivot","settings","help","changelog","datecalc","rates","pms","proposal"].includes(p))p="dashboard";if((CUR==="datecalc"||CUR==="rates"||CUR==="pms"||CUR==="proposal")&&!(READY&&!LOCAL&&!ME.admin&&!PROFILE?.username))p=CUR;return p}
 function scopeBar(p){
   const V2=isV2();if(!(ME.admin||V2)||LOCAL||(p==="capacity"&&!isPrev())||!["capacity","dashboard","daily","log","summary","period","insights","performance","pivot"].includes(p))return"";
   const opts=V2?[...(ME.admin?[["me","Exit preview"]]:[]),["all","Everyone (all users)"],...Object.keys(USERS).filter(u=>u!==ME.uid&&!isTest(u)&&!/^viewer/.test(effRole(u))).map(u=>[u,uname(u)])]:[["me","My log"],["all","Everyone (all users)"],...Object.keys(USERS).filter(u=>u!==ME.uid).map(u=>[u,uname(u)])];
@@ -2644,7 +2647,7 @@ function render(){
   {const H=(window.pendBanner?window.pendBanner():"")+(LOCAL?`<div class="banner">Not signed in to the shared store, so changes are kept in this browser only.</div>`:"")+(READY&&!LOCAL&&ME.role==="admin"&&!ME.admin?`<div class="banner">Your role is Administrator, but the owner also needs to share this page with you as an Editor before you can see everyone's data.</div>`:"")+(READY?scopeBar(p)+PAGES[p]():`<div class="empty">${lawgy("think",84)}Loading your log…</div>`);if(p!=="capacity"||H!==window.__lastCapH){$("#page").innerHTML=H;window.__lastCapH=p==="capacity"?H:null}}
   $$(".navg a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===p?"page":"false"));
   if(!$("#brandMark").firstChild)$("#brandMark").innerHTML=lawgy("face",38);
-  {const V=isView()||isPrev();$$(".navg").forEach(g=>{g.hidden=g.id==="navTools"||g.id==="navOut"?false:g.id==="navView"?!V:g.id==="navVSet"?!isView():V||(g.id==="navAdmin"&&!(!LOCAL&&TEAMOK()))||(g.id==="navFeat"&&isV2())});["daily","log","crumbs"].forEach(k=>{const a=$('.navg a[data-p="'+k+'"]');if(a)a.hidden=isV2()})}
+  {const V=isView()||isPrev();$$(".navg").forEach(g=>{g.hidden=g.id==="navTools"||g.id==="navOut"?false:g.id==="navView"?!V:g.id==="navVSet"?!isView():g.id==="navDaily"?isPrev():V||(g.id==="navAdmin"&&!(!LOCAL&&TEAMOK()))||(g.id==="navFeat"&&isV2())});["daily","log","crumbs"].forEach(k=>{const a=$('.navg a[data-p="'+k+'"]');if(a)a.hidden=isV2()||isView()})}
   {const nl=$("#navLists");if(nl)nl.hidden=!(ME.admin||LOCAL);const nf=$("#navFb");if(nf){nf.hidden=LOCAL||!(ME.admin||!isVw());const n=ME.admin?fbOpenCount():0,lb=nf.querySelector(".lb"),t="Feedback"+(n?" ("+n+")":"");if(lb)lb.textContent=t;else nf.textContent=t;nf.title=t}}
   {const rc=T.filter(t=>t.cp==null&&(t.remDue||t.du===TODAY)).length,a=$('a[data-p="dashboard"]');if(a){const lb=a.querySelector(".lb"),t="Dashboard"+(rc?" ("+rc+")":"");if(lb)lb.textContent=t;else a.textContent=t;a.title=t;a.dataset.badge=rc?"1":""}}
   {const n=crList().filter(crDue).length,a=$('a[data-p="crumbs"]');if(a){const lb=a.querySelector(".lb"),t="Crumbs"+(n?" ("+n+")":"");if(lb)lb.textContent=t;a.title=t}}
