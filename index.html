@@ -412,6 +412,7 @@ input[type=color][data-thc]{width:42px;height:32px;min-height:32px;padding:2px;b
 .splitb{display:inline-flex;vertical-align:middle}.splitb>button:first-child{border-top-right-radius:0;border-bottom-right-radius:0}.splitb>.splitc{border-top-left-radius:0;border-bottom-left-radius:0;border-left:1px solid rgba(255,255,255,.35);padding-left:8px;padding-right:8px;min-width:0}
 #qmenu{position:fixed;z-index:95;background:var(--surface);border:1px solid var(--accent-line,#cfd8d4);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);padding:4px;min-width:210px}#qmenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:7px;font:inherit;cursor:pointer;color:var(--ink)}#qmenu button:hover,#qmenu button:focus-visible{background:var(--accent-soft)}
 .qpanel{border:1.5px solid var(--accent-line);background:var(--accent-soft);border-radius:12px;padding:10px 14px;margin:0 0 14px}.qh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}.ql{list-style:none;margin:0;padding:0}.qi{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--accent-line)}.qi:first-child{border-top:0}.qn{font-weight:800;color:var(--accent);min-width:18px}.qt{flex:1;min-width:0;overflow-wrap:anywhere}.qa{display:flex;gap:6px;flex-wrap:wrap}.qchip{background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-line)}
+.capq{margin-top:2px;padding-top:8px;border-top:1px dashed var(--line);text-align:left;width:100%}.capqt{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-bottom:4px}.capq ol{margin:0;padding-left:18px;text-align:left;display:flex;flex-direction:column;gap:3px}.capq li{overflow-wrap:anywhere}.capq li b,.capq li span{display:inline!important}
 .caprows{display:flex;flex-direction:column;gap:8px}.caprow{display:grid;grid-template-columns:minmax(150px,1.1fr) 64px repeat(3,76px) minmax(180px,2.2fr) auto;gap:12px;align-items:center;border:1.5px solid var(--line,#d8e0dc);border-left:6px solid var(--t,#4CBF6B);border-radius:12px;padding:8px 14px;background:var(--surface)}.caprow.good{--t:#4CBF6B}.caprow.warn{--t:#F2B84B}.caprow.bad{--t:#E5524A}.crn{display:flex;flex-direction:column;gap:3px;align-items:flex-start}.crn b{font-size:16px}.crv{text-align:center;line-height:1.1}.crv b{display:block;font-size:20px;font-weight:800}.crv span{display:block;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink2)}.caprow .crv[style*="--t"] b{color:var(--ink)}.crw{min-width:0;line-height:1.35;overflow-wrap:anywhere}@media(max-width:900px){.caprow{grid-template-columns:1fr repeat(4,auto);row-gap:6px}.caprow .crw{grid-column:1/-1}.caprow>button{grid-column:1/-1;justify-self:start}}
 .capall{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px;align-items:start}.capall .capc{min-height:0;justify-content:flex-start;gap:10px}.capall .gg{max-width:250px}.capht{display:flex;justify-content:space-between;align-items:center;gap:8px}.capht h3{margin:0;font-size:18px}
 .cap{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:stretch;container-type:inline-size}
@@ -710,7 +711,7 @@ html:not([data-rm]) .panel,html:not([data-rm]) .kpi{transition:border-color .15s
     <div class="navg" id="navFeat"><small>Features</small><a href="#twine" data-p="twine">Twine</a></div>
     <div class="navg"><small>Setup</small><a href="#settings" data-p="settings">Settings</a><a href="#lists" data-p="lists" id="navLists">Lists</a><a href="#feedback" data-p="feedback" id="navFb">Feedback</a><a href="#changelog" data-p="changelog">Change Log</a><a href="#help" data-p="help">How to Use</a></div>
     <div class="navg" id="navOut"><a href="#" data-p="signout" data-act="signout">Sign out</a></div>
-    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 192 · &copy; 2026 Shafiq<br>All rights reserved</div>
+    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 195 · &copy; 2026 Shafiq<br>All rights reserved</div>
   </nav>
   <main id="page" aria-live="polite"></main>
 </div>
@@ -1700,14 +1701,22 @@ const ongSig=a=>(Array.isArray(a)?a:[]).map(t=>[t.n,t.i||"",t.s||"",t.d,t.m].joi
 const startMs=(d,m)=>{const x=dd(d);return new Date(x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate(),0,m).getTime()};
 const fmtEl=ms=>{let s=Math.floor((Date.now()-ms)/1000);if(s<0)s=0;const dy=Math.floor(s/86400);s%=86400;const p=n=>String(n).padStart(2,"0");return(dy?dy+"d ":"")+p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60)};
 if(!window.__capEl)window.__capEl=setInterval(()=>{if(document.hidden)return;document.querySelectorAll(".cel[data-s]").forEach(e=>{e.textContent="Elapsed "+fmtEl(+e.dataset.s)})},1000);
+const quSig=a=>(Array.isArray(a)?a:[]).map(t=>[t.n,t.s||"",t.du==null?"":t.du].join("\u0001")).join("\u0002");
+const queOf=u=>{const arr=u===ME.uid?qGet():(Array.isArray(USERS[u]&&USERS[u].queue)?USERS[u].queue.filter(x=>typeof x==="string"):[]);if(!LOGS[u]||!arr.length)return{n:0,list:[]};
+  const map=new Map(LOGS[u].map(enrich).map(t=>[t.id,t])),o=arr.map(id=>map.get(id)).filter(t=>t&&t.task&&!t.brk&&t.cp==null&&t.st==null);
+  return{n:o.length,list:o.slice(0,5).map(t=>({n:t.task.slice(0,80),s:(t.stakeholder||"").slice(0,60),du:t.du==null?null:t.du}))}};
+const capQue=(u,c)=>LOGS[u]?queOf(u):(c&&Array.isArray(c.que)?{list:c.que,n:+c.queN||c.que.length}:{list:[],n:0});
+const capQueBlock=(u,c)=>{const q=capQue(u,c);if(!q.list.length)return"";
+  return`<div class="capq"><div class="capqt">Up next (${q.n})</div><ol>${q.list.map(t=>`<li><b>${esc(t.n)}</b>${t.s?` <span class="muted">· ${esc(t.s)}</span>`:""}${t.du!=null?` <span class="muted">· due ${esc(fds(t.du))}</span>`:""}</li>`).join("")}</ol>${q.n>q.list.length?`<div class="capasof">+${q.n-q.list.length} more queued</div>`:""}</div>`};
+const capQueLine=(u,c)=>{const q=capQue(u,c);if(!q.list.length)return"";const names=q.list.slice(0,2).map(t=>esc(t.n)+(t.s?" ("+esc(t.s)+")":"")).join(" · "),more=Math.max(0,q.n-2);return`<span class="small"><b>Up next:</b> ${names}${more?` +${more} more`:""}</span>`};
 function capOngoing(u,c){
   let list=null,n=0;
   if(LOGS[u]){const o=capOng(LOGS[u].map(enrich));list=o.list;n=o.n}
   else if(c&&Array.isArray(c.ong)){list=c.ong;n=+c.ongN||list.length}
-  if(!list)return"";
+  if(!list){const qb=capQueBlock(u,c);return qb?`<div class="capon">${qb}</div>`:""}
   const pad2=x=>String(x).padStart(2,"0");
-  const row=t=>`<div class="capoi"><b>${esc(t.n)}</b>${t.i?`<div class="ci">${esc(t.i)}</div>`:""}<div class="cm"><span class="cs">${esc(t.s||"No stakeholder")}</span><span class="ct">Started ${pad2(Math.floor(t.m/60))}:${pad2(t.m%60)}${t.d!==TODAY?" · "+esc(fd(t.d)):""}</span><span class="cel" data-s="${startMs(t.d,t.m)}">Elapsed ${fmtEl(startMs(t.d,t.m))}</span></div></div>`;
-  return`<div class="capon"><div class="capont"><i class="live"></i>${list.length?"Working on now":"Nothing in progress right now"}</div>${list.map(row).join("")}${n>list.length?`<div class="capasof">+${n-list.length} more in progress</div>`:""}</div>`}
+  const qb0=capQueBlock(u,c);const row=(t,ix)=>`<div class="capoi"><b>${esc(t.n)}</b>${t.i?`<div class="ci">${esc(t.i)}</div>`:""}<div class="cm"><span class="cs">${esc(t.s||"No stakeholder")}</span><span class="ct">Started ${pad2(Math.floor(t.m/60))}:${pad2(t.m%60)}${t.d!==TODAY?" · "+esc(fd(t.d)):""}</span><span class="cel" data-s="${startMs(t.d,t.m)}">Elapsed ${fmtEl(startMs(t.d,t.m))}</span></div>${ix===0?qb0:""}</div>`;
+  return`<div class="capon"><div class="capont"><i class="live"></i>${list.length?"Working on now":"Nothing in progress right now"}</div>${list.map(row).join("")}${n>list.length?`<div class="capasof">+${n-list.length} more in progress</div>`:""}${list.length?"":qb0}</div>`}
 function capStats(u,c){
   let v=null,asof=null;
   if(LOGS[u])v=capCounts(LOGS[u].map(enrich).filter(t=>t.task&&!t.brk&&t.cp==null));
@@ -1728,9 +1737,10 @@ function capRowOng(u,c){
   else if(c&&Array.isArray(c.ong)){list=c.ong;n=+c.ongN||list.length}
   const{v,asof}=capRowVals(u,c);
   const note=!v?"Figures appear once they next open LAWG.":asof?"Figures from "+fd(dn(asof))+".":"";
-  if(!list||!list.length)return`<span class="muted small">${n?esc(n+" in progress"):"Nothing in progress"}${note?" · "+esc(note):""}</span>`;
+  const ql=capQueLine(u,c);
+  if(!list||!list.length)return`<span class="muted small">${n?esc(n+" in progress"):"Nothing in progress"}${note?" · "+esc(note):""}</span>`+(ql?" "+ql:"");
   const names=list.slice(0,2).map(t=>esc(t.n)+(t.s?" ("+esc(t.s)+")":"")).join(" · "),more=Math.max(0,(n||list.length)-2);
-  return`<span class="small"><b>In progress:</b> ${names}${more?` +${more} more`:""}</span>${note?`<span class="muted small"> · ${esc(note)}</span>`:""}`}
+  return`<span class="small"><b>In progress:</b> ${names}${more?` +${more} more`:""}</span>${ql?" "+ql:""}${note?`<span class="muted small"> · ${esc(note)}</span>`:""}`}
 function capScene(k){
   const O="#2A1E2E",A=(s,n)=>s.map(n),f1=n=>(+n).toFixed(1);
   const svg=(inner,defs)=>`<svg class="scn ${k}" viewBox="-200 0 800 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs>${defs||""}</defs>${inner}</svg>`;
@@ -2670,7 +2680,10 @@ document.addEventListener("click",psClick);document.addEventListener("keydown",p
 /* ---- Change Log ---- */
 const CLTAG={new:["New","ok"],imp:["Improved","Open"],fix:["Fixed","warn"],chg:["Changed","snz"]};
 const CHANGELOG=[
-{d:"2026-12-16",b:"Builds 164 to 192",items:[
+{d:"2026-12-16",b:"Builds 164 to 195",items:[
+["fix","Team capacity: Up next now sits inside the green In progress task card."],
+["fix","Team capacity: the gauge no longer restarts its animation every time someone else saves something, and Up next now sits inside the In progress card."],
+["new","Team capacity now shows each person's queued tasks as \"Up next\" under their In progress card (and as a line in the compact All users view)."],
 ["new","Phone layout: on a phone there is now a bottom tab bar (Dashboard, My Day, Task Log, Capacity and Menu), the Task Log shows as cards instead of a wide table, buttons and fields are bigger, and the page no longer scrolls sideways."],
 ["new","Task queue: press the arrow beside Start (or Save task) and choose Add to queue. When you press Done on your current task, the first queued task starts by itself. Up next shows on the Task Log and Dashboard, where you can reorder or remove tasks."],
 ["chg","Crumbs are now private. They are kept in their own record that only you and the administrator can read, and existing Crumbs are moved there automatically. Other people no longer see them, and Viewing (Secondary) users no longer see Crumbs on Everyone's Dashboard."],
@@ -2743,7 +2756,7 @@ function render(){
   recompute();const p=pageKey();
   const ae=document.activeElement,keep=ae&&ae.id&&$("#page").contains(ae)?{id:ae.id,s:ae.selectionStart,e:ae.selectionEnd}:null;
   const sc=window.scrollY;
-  {const H=(window.pendBanner?window.pendBanner():"")+(LOCAL?`<div class="banner">Not signed in to the shared store, so changes are kept in this browser only.</div>`:"")+(READY&&!LOCAL&&ME.role==="admin"&&!ME.admin?`<div class="banner">Your role is Administrator, but the owner also needs to share this page with you as an Editor before you can see everyone's data.</div>`:"")+(READY?scopeBar(p)+PAGES[p]():`<div class="empty">${lawgy("think",84)}Loading your log…</div>`);if(p!=="capacity"||H!==window.__lastCapH){$("#page").innerHTML=H;window.__lastCapH=p==="capacity"?H:null}}
+  {const H=(window.pendBanner?window.pendBanner():"")+(LOCAL?`<div class="banner">Not signed in to the shared store, so changes are kept in this browser only.</div>`:"")+(READY&&!LOCAL&&ME.role==="admin"&&!ME.admin?`<div class="banner">Your role is Administrator, but the owner also needs to share this page with you as an Editor before you can see everyone's data.</div>`:"")+(READY?scopeBar(p)+PAGES[p]():`<div class="empty">${lawgy("think",84)}Loading your log…</div>`);{const HN=p==="capacity"?H.replace(/Elapsed [0-9d: ]+/g,"Elapsed"):null;if(p!=="capacity"||HN!==window.__lastCapH){$("#page").innerHTML=H;window.__lastCapH=HN}}}
   $$(".navg a").forEach(a=>a.setAttribute("aria-current",a.dataset.p===p?"page":"false"));
   if(!$("#brandMark").firstChild)$("#brandMark").innerHTML=lawgy("face",38);
   {const V=isView()||isPrev();$$(".navg").forEach(g=>{g.hidden=g.id==="navTools"||g.id==="navOut"?false:g.id==="navView"?!V:g.id==="navVSet"?!isView():g.id==="navDaily"?isPrev():V||(g.id==="navAdmin"&&!(!LOCAL&&TEAMOK()))||(g.id==="navFeat"&&isV2())});["daily","log","crumbs"].forEach(k=>{const a=$('.navg a[data-p="'+k+'"]');if(a)a.hidden=isV2()||isView()})}
@@ -2997,14 +3010,14 @@ async function syncStd(){
   const cur=calcStd(Object.values(LOGS).flat()),sig=o=>JSON.stringify(Object.keys(o||{}).sort().map(k=>[k,o[k].avg,o[k].n]));
   if(sig(cur)===sig(STDDOC)||sig(cur)===STDLAST)return;STDLAST=sig(cur);
   STDBUSY=true;try{await STORE.doc("config/standards").set({byTask:cur,updated:new Date().toISOString()})}catch(e){}STDBUSY=false}
-const CAPLAST={};const capSig=v=>[v.name,v.role,v.open,v.snoozed,v.due,v.over,v.high,v.ongN,ongSig(v.ong),v.asof].join("|");
+const CAPLAST={};const capSig=v=>[v.name,v.role,v.open,v.snoozed,v.due,v.over,v.high,v.ongN,ongSig(v.ong),v.queN,quSig(v.que),v.asof].join("|");
 async function syncCap(){
   if(LOCAL||!STORE||!ME.uid||CAPBUSY)return;
   const mk=u=>{const role=u===ME.uid?(ME.owner?"admin":ME.role):effRole(u);if(/^viewer/.test(role)||!LOGS[u])return null;
     const LUsers=u=>LOGS[u].map(enrich);const a=LOGS[u].map(enrich).filter(t=>t.task&&!t.brk&&t.cp==null);const name=(u===ME.uid?PROFILE?.username:USERS[u]?.username)||"";if(!name)return null;
-    return{name,role,open:a.filter(t=>!t.snoozed).length,snoozed:a.filter(t=>t.snoozed).length,...capCounts(a),ong:capOng(LUsers(u)).list,ongN:capOng(LUsers(u)).n,asof:dstr(TODAY)}};
+    return{name,role,open:a.filter(t=>!t.snoozed).length,snoozed:a.filter(t=>t.snoozed).length,...capCounts(a),ong:capOng(LUsers(u)).list,ongN:capOng(LUsers(u)).n,que:queOf(u).list,queN:queOf(u).n,asof:dstr(TODAY)}};
   const ids=ME.admin?[...new Set([ME.uid,...Object.keys(USERS)])]:[ME.uid],todo=[];
-  ids.forEach(u=>{const v=mk(u),c=CAPS[u];if(v&&CAPLAST[u]!==capSig(v)&&(!c||c.name!==v.name||c.role!==v.role||c.open!==v.open||c.snoozed!==v.snoozed||c.due!==v.due||c.over!==v.over||c.high!==v.high||c.ongN!==v.ongN||ongSig(c.ong)!==ongSig(v.ong)||c.asof!==v.asof))todo.push([u,v]);
+  ids.forEach(u=>{const v=mk(u),c=CAPS[u];if(v&&CAPLAST[u]!==capSig(v)&&(!c||c.name!==v.name||c.role!==v.role||c.open!==v.open||c.snoozed!==v.snoozed||c.due!==v.due||c.over!==v.over||c.high!==v.high||c.ongN!==v.ongN||ongSig(c.ong)!==ongSig(v.ong)||(c.queN||0)!==v.queN||quSig(c.que)!==quSig(v.que)||c.asof!==v.asof))todo.push([u,v]);
     if(!v&&ME.admin&&c&&/^viewer/.test(u===ME.uid?ME.role:effRole(u)))todo.push([u,{...c,role:"viewer"}])});
   if(!todo.length)return;CAPBUSY=true;
   try{for(const [u,v] of todo){await STORE.doc("capacity/"+u).set({...v,updated:new Date().toISOString()});CAPLAST[u]=capSig(v)}}catch(e){}
