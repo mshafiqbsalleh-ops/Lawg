@@ -682,9 +682,12 @@ body.colresizing,body.colresizing *{cursor:col-resize!important;user-select:none
   .logrow{flex-direction:column;align-items:stretch;gap:12px}.logrow .logcta .big{width:100%;justify-content:space-between}.opencard{justify-content:center}
   .filters{padding:10px}.filters .f{flex:1 1 140px}.filters .f input,.filters .f select{width:100%}
   .zwrap{display:none}
+  .filters .f input[type=checkbox]{width:auto;min-height:0;transform:scale(1.3);margin-right:4px}.filters .zm{display:none}
   .mlog{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-  .mc{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}.mc.wip{border-left-color:var(--accent)}
-  .mct{display:flex;gap:6px;flex-wrap:wrap}.mcn .tl{font-size:16px;font-weight:600;text-align:left;white-space:normal;padding:0;min-height:0}.mcm{overflow-wrap:anywhere}
+  .mc{background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.mc.wip{border-left-color:var(--accent)}.mc.over{border-left-color:var(--bad)}.mc.today{border-left-color:var(--warn)}.mc.done{border-left-color:var(--good);background:var(--surface)}
+  .mct{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.mdue{margin-left:auto;font-size:13px;font-weight:600;color:var(--ink2)}.mdue.bad{color:var(--bad)}
+  .mcn{margin:0;font-size:17px;line-height:1.25;font-weight:700}.mcn .tl{font:inherit;text-align:left;white-space:normal;padding:0;min-height:0;background:none;border:0;color:var(--ink);cursor:pointer}
+  .mcs{font-weight:600;color:var(--ink2)}.mci{color:var(--ink2);font-size:14px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mcf{display:flex;gap:8px;flex-wrap:wrap}.mfix{color:var(--warn);font-weight:600}
   .mca{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}.mca button,.qa button,.qpanel button{min-height:40px;padding:6px 14px}
   .qi{flex-wrap:wrap}.qt{flex-basis:calc(100% - 30px)}
   .splitb .sm{min-height:40px}
@@ -711,7 +714,7 @@ html:not([data-rm]) .panel,html:not([data-rm]) .kpi{transition:border-color .15s
     <div class="navg" id="navFeat"><small>Features</small><a href="#twine" data-p="twine">Twine</a></div>
     <div class="navg"><small>Setup</small><a href="#settings" data-p="settings">Settings</a><a href="#lists" data-p="lists" id="navLists">Lists</a><a href="#feedback" data-p="feedback" id="navFb">Feedback</a><a href="#changelog" data-p="changelog">Change Log</a><a href="#help" data-p="help">How to Use</a></div>
     <div class="navg" id="navOut"><a href="#" data-p="signout" data-act="signout">Sign out</a></div>
-    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 195 · &copy; 2026 Shafiq<br>All rights reserved</div>
+    <div class="sync" id="sync"><i></i><span>Connecting…</span></div><div class="ver" style="padding:0 8px;line-height:1.35;font-size:10px;color:var(--ink3);opacity:.55;letter-spacing:.02em">Build 197 · &copy; 2026 Shafiq<br>All rights reserved</div>
   </nav>
   <main id="page" aria-live="polite"></main>
 </div>
@@ -1442,8 +1445,16 @@ function sortedLog(rows){const k=UI.logSort?.k;const c=LOGCOLS.find(x=>x[0]===k)
   return[...rows].sort((a,b)=>{const x=v(a),y=v(b);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return(x<y?-1:x>y?1:0)*d})}
 const sortHead=()=>LOGCOLS.map(([n])=>{const on=UI.logSort?.k===n;return`<button class="sh" data-sort="${esc(n)}" aria-label="Sort by ${esc(n)}">${n}<span class="ar${on?" on":""}">${on?(UI.logSort.d>0?"▲":"▼"):"↕"}</span></button>`}).concat([""]);
 const mlog=rows=>{if(!rows.length)return`<div class="mlog"><div class="empty">${ALL.length?"No entries match these filters.":"No entries yet. Tap + Log a task above."}</div></div>`;
-  const R=rows.slice(0,150);
-  return`<div class="mlog" aria-label="Tasks">${R.map(t=>`<div class="mc${WIP().has(t)?" wip":""}"><div class="mct">${schip(t)}${t.prio==="High"?chip("High"):""}${t.ontime?chip(t.ontime,t.ontime==="No"?"bad":"ok"):""}</div><div class="mcn">${RO()?`<b>${esc(t.task)}</b>`:`<button class="tl" data-act="edit" data-id="${t.id}">${esc(t.task)}</button>`}${SCOPE==="all"?` <span class="tag">· ${esc(uname(t._u))}</span>`:""}</div><div class="mcm muted small">${[t.stakeholder,t.du!=null?"due "+fds(t.du):"",t.info].filter(Boolean).map(esc).join(" · ")}</div>${RO()?"":`<div class="mca">${t.cp==null&&t.st==null?startBtns(t):t.cp==null&&t.st!=null?`<button class="sm pri" data-act="done" data-id="${t.id}">Done</button>`:""}</div>`}</div>`).join("")}${rows.length>R.length?`<div class="muted small">Showing the first ${R.length} of ${rows.length}. Use the filters to narrow down.</div>`:""}</div>`};
+  const R=rows.slice(0,150),wip=WIP();
+  const card=t=>{const done=t.cp!=null,run=!done&&t.st!=null,cls=done?"done":t.dstatus==="Overdue"?"over":t.dstatus==="Due Today"?"today":run&&wip.has(t)?"wip":"";
+    const foot=done?[`Done ${fds(t.cp)}`,t.turn!=null?hm(t.turn)+" h:mm":""].filter(Boolean).join(" · "):[t.rec!=null?`Received ${fds(t.rec)}`:"",run?`Started ${fds(t.st)}${t.sm!=null?" "+pad(Math.floor(t.sm/60))+":"+pad(t.sm%60):""}`:""].filter(Boolean).join(" · ");
+    return`<article class="mc ${cls}"><div class="mct">${schip(t)}${t.prio==="High"&&!done?chip("High priority","High"):""}${done&&t.ontime?chip(t.ontime==="Yes"?"On time":"Late",t.ontime==="Yes"?"ok":"bad"):""}${t.du!=null?`<span class="mdue${t.dstatus==="Overdue"?" bad":""}">Due ${esc(fds(t.du))}</span>`:""}</div>
+      <h3 class="mcn">${RO()?esc(t.task):`<button class="tl" data-act="edit" data-id="${t.id}">${esc(t.task)}</button>`}</h3>
+      ${t.stakeholder?`<div class="mcs">${esc(t.stakeholder)}${SCOPE==="all"?` <span class="muted">· ${esc(uname(t._u))}</span>`:""}</div>`:SCOPE==="all"?`<div class="mcs muted">${esc(uname(t._u))}</div>`:""}
+      ${t.info?`<div class="mci">${esc(t.info)}</div>`:""}
+      <div class="mcf muted small">${esc(foot)}${t.check&&t.check!=="OK"?`<span class="mfix">Needs a fix: ${esc(t.check)}</span>`:""}</div>
+      ${RO()?"":`<div class="mca">${!done&&!run?startBtns(t):run?`<button class="sm pri" data-act="done" data-id="${t.id}">Done</button>`:""}<button class="sm" data-act="edit" data-id="${t.id}">${done?"View / edit":"Edit"}</button></div>`}</article>`};
+  return`<div class="mlog" aria-label="Tasks">${R.map(card).join("")}${rows.length>R.length?`<div class="muted small">Showing the first ${R.length} of ${rows.length}. Use the filters to narrow down.</div>`:""}</div>`};
 function pgLog(){
   const rows=sortedLog(logFiltered());
   const bad=T.filter(t=>t.check&&t.check!=="OK").length;
@@ -2680,7 +2691,9 @@ document.addEventListener("click",psClick);document.addEventListener("keydown",p
 /* ---- Change Log ---- */
 const CLTAG={new:["New","ok"],imp:["Improved","Open"],fix:["Fixed","warn"],chg:["Changed","snz"]};
 const CHANGELOG=[
-{d:"2026-12-16",b:"Builds 164 to 195",items:[
+{d:"2026-12-16",b:"Builds 164 to 197",items:[
+["new","Phone: the Back button now closes the edit task page instead of leaving LAWG, and Task Log cards were tidied: status, priority, due date, task, stakeholder, additional info, dates and a clear Edit button."],
+["fix","Twine: the next-step offer still appears when you finish a task, even if a queued task starts by itself."],
 ["fix","Team capacity: Up next now sits inside the green In progress task card."],
 ["fix","Team capacity: the gauge no longer restarts its animation every time someone else saves something, and Up next now sits inside the In progress card."],
 ["new","Team capacity now shows each person's queued tasks as \"Up next\" under their In progress card (and as a line in the compact All users view)."],
@@ -2853,7 +2866,7 @@ async function saveTask(id,obj){
   const body=clean(obj),was=!!(DATA.tasks.find(t=>t.id===id)||{}).completed;
   if(STORE){try{await myCol().doc(id).set(body)}catch(e){toast(e.code==="invalid_argument"?noAccess:"Could not save: "+(e.code||e.message));return false}}
   else{const i=DATA.tasks.findIndex(t=>t.id===id);const rec={id,...body};if(i<0)DATA.tasks.push(rec);else DATA.tasks[i]=rec;localSave();render()}
-  if(body.completed&&!was&&body.task){const nx=await qNext(id,body);if(!nx)setTimeout(()=>twOffer(body),200)}
+  if(body.completed&&!was&&body.task){await qNext(id,body);setTimeout(()=>twOffer(body),200)}
   return true;
 }
 async function delTask(id){
@@ -2896,6 +2909,13 @@ function openForm(id,tmpl){
   const form=$("#tform");form.dataset.id=id||"";if(tmpl&&!tmpl._tw)$("#f-hint").textContent="This is a copy. Change what you need, then press Save task to add it.";else if(tmpl&&tmpl._tw===1)$("#f-hint").textContent="Check the details, then press Save task to add the next step.";$("#f-task").focus();
 }
 const closeForm=()=>{$("#layer").innerHTML=""};
+/* phone Back button closes the open page-over (edit task, pop-ups) instead of leaving LAWG */
+(()=>{let pushed=false,quiet=false;const L=document.getElementById("layer");if(!L||!window.MutationObserver)return;
+  new MutationObserver(()=>{const open=!!document.getElementById("ovl");
+    if(open&&!pushed){pushed=true;try{history.pushState({lawgOvl:1},"")}catch(e){}}
+    else if(!open&&pushed){pushed=false;if(history.state&&history.state.lawgOvl){quiet=true;try{history.back()}catch(e){quiet=false}}}}).observe(L,{childList:true,subtree:true});
+  window.addEventListener("popstate",()=>{if(quiet){quiet=false;return}if(document.getElementById("ovl")){pushed=false;closeForm()}})})();
+
 async function submitForm(e){
   e.preventDefault();const g=i=>$("#"+i).value.trim();
   if(!g("f-task")){$("#f-hint").textContent="Enter a task name.";return}
