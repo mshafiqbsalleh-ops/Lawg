@@ -2394,7 +2394,7 @@ function pgSettings0(){
     <p class="muted small" style="margin:0">Signed in with your username and password. Change your password under Account and backup below.</p></div></section>`;
   }
   h+=themeSettings()+dashSettings()+twSettings()+remSettings()+rateSettings()+(ME.admin?rsMergeSection()+wpSettings():"");
-  h+=sec("Account and backup",`<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button data-act="bkexp">Export backup</button><button data-act="bkimp">Import backup</button>${ME.admin?`<button data-act="bkall">Export all team data</button>`:""}${window.__lawgNoPw?"":`<button data-act="pinchg">Change password</button>`}<button class="ghost" data-act="signout">Sign out</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>`,"a backup file holds your entries, lists and settings; importing adds to what is already here. Export all team data (owner only) also saves every person's entries, profile, role, capacity and feedback");
+  h+=sec("Account and backup",`<div class="panel" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button data-act="bkexp">Export backup</button><button data-act="bkimp">Import backup</button>${ME.admin?`<button data-act="bkall">Export all team data</button>`:""}${window.__lawgNoPw?"":`<button data-act="pinchg">Change password</button>`}<button class="ghost" data-act="signout">Sign out</button><input type="file" id="bkFile" accept=".json,.zip,application/json,application/zip" hidden></div>`,"a backup file holds your entries, lists and settings; importing adds to what is already here. Export all team data (owner only) also saves every person's entries, profile, role, capacity and feedback");
   if(ME.admin){
     const ids=[...new Set([...Object.keys(USERS),...Object.keys(LOGS)])].filter(u=>USERS[u]||(LOGS[u]||[]).length);
     const roleSel=u=>(u===ME.uid&&ME.owner)?`<span class="tag">Administrator (owner)</span>`:`<select data-role data-u="${esc(u)}" aria-label="Role for ${esc(uname(u))}">${[["","Not set ("+ROLELAB[defRole(u)]+")"],["editor","Editing"],["viewer","Viewing"],["viewer2","Viewing (Secondary)"]].map(([v,l])=>`<option value="${v}"${(ROLES[u]?.role||"")===v?" selected":""}>${l}</option>`).join("")}</select>`;
@@ -3588,10 +3588,19 @@ function rosterItems(R){
   items.push({path:"roster/_cfg",data:{...cc,...bc,col:{...rm(bc.col),...(cc.col||{})},ini:{...rm(bc.ini),...(cc.ini||{})},off:{...rm(bc.off),...(cc.off||{})},extra:extras}});
   return{items,days}}
 async function bkImp(file){
-  let b;try{b=JSON.parse(await file.text())}catch(e){toast("That file is not a LAWG backup");return}
+  let b,zipWp=false;
+  if(/\.zip$/i.test(file.name||"")||file.type==="application/zip"){
+    try{const z=await zipRead(await file.arrayBuffer()),nm=Object.keys(z),jn=nm.find(n=>/team_backup.*\.json$/i.test(n))||nm.find(n=>/backup.*\.json$/i.test(n))||nm.find(n=>/\.json$/i.test(n));
+      zipWp=nm.some(n=>/woodpile_.*\.csv$/i.test(n));
+      if(jn)b=JSON.parse(new TextDecoder().decode(z[jn]))}
+    catch(e){toast("Could not read that zip");return}
+    if(!b){toast("That zip has no LAWG backup in it");return}}
+  else{try{b=JSON.parse(await file.text())}catch(e){toast("That file is not a LAWG backup");return}}
+  if(b&&b.scope==="team"&&b.people){const p=b.people[b.by]||Object.values(b.people)[0];
+    if(p)b={...b,entries:p.entries||[],profile:p.profile?{...p.profile,crumbs:p.crumbs||[]}:null}}
   if(!b||b.app!=="LAWG"||!Array.isArray(b.entries)){toast("That file is not a LAWG backup");return}
   const RI=b.roster&&b.roster.docs&&ME.admin?rosterItems(b.roster):null;
-  if(!confirm("Import "+b.entries.length+" entries"+(RI?" and "+RI.days+" roster days":"")+" into this LAWG? Entries with the same id are replaced; nothing else is deleted."))return;
+  if(!confirm("Import "+b.entries.length+" entries"+(RI?" and "+RI.days+" roster days":"")+" into this LAWG"+(zipWp&&ME.admin?", then the Woodpile spreadsheets in the zip":"")+"? Entries with the same id are replaced; nothing else is deleted."))return;
   try{
     const items=b.entries.filter(t=>t&&t.id).map(t=>({path:"logs/"+ME.uid+"/entries/"+t.id,data:clean(t)}));
     if(b.lists&&ME.admin)items.push({path:"config/lists",data:{tasks:(b.lists.tasks||[]).map(x=>clean(x)),stakeholders:(b.lists.stakeholders||[]).map(String),autoHigh:Number(b.lists.autoHigh??1)||0}});
@@ -3599,7 +3608,8 @@ async function bkImp(file){
       if(Array.isArray(ic)&&ic.length){const m=crMerged(ic);if(CRMODE==="profile")pd.crumbs=m;else items.push({path:"crumbs/"+ME.uid,data:{list:m}})}
       items.push({path:"users/"+ME.uid,data:pd})}
     if(RI)items.push(...RI.items);
-    await STORE.bulk(items);toast("Imported "+b.entries.length+" entries"+(RI?" and "+RI.days+" roster days":""))
+    await STORE.bulk(items);toast("Imported "+b.entries.length+" entries"+(RI?" and "+RI.days+" roster days":""));
+    if(zipWp&&ME.admin)await wpImport(file)
   }catch(e){toast("Import failed: "+(e.code||e.message))}
 }
 document.addEventListener("change",e=>{const f=e.target;if(f&&f.id==="bkFile"&&f.files[0]){const x=f.files[0];f.value="";bkImp(x)}});
