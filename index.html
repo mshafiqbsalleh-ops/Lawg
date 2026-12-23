@@ -462,7 +462,7 @@ html:not([data-rm]) html[data-rm] .lgfig.work{animation:none}
 html:not([data-rm]) .lgfig .wr{animation:lgwr 1.4s ease-in-out infinite}
 html:not([data-rm]) .lgfig .ink{animation:lgink 1.4s linear infinite}
 html:not([data-rm]) .lgfig.shake{animation:lgshake .35s linear infinite}
-.capm{position:relative;overflow:hidden;min-height:max(400px,calc((100cqw - 14px)/4));justify-content:space-between}
+.capm{position:relative;overflow:hidden;min-height:max(450px,calc((100cqw - 14px)/4));justify-content:space-between}
 .capm .scn{position:absolute;inset:0;width:100%;height:100%;z-index:0}
 .capm .bubble,.capm .lgfig{position:relative;z-index:1}
 .capm .bubble{background:#FFFBF0;color:#2A1E2E;border:2px solid #2A1E2E;box-shadow:0 3px 10px rgba(0,0,0,.22)}
@@ -2854,6 +2854,7 @@ const CHANGELOG=[
 ["new","Lodge Planner: the Suggested roster now counts days marked away, so nobody is given extra duties just to catch up after time away."],
 ["new","Capacity View: when someone is Available, Ringo now lounges on a sun chair under a parasol on the beach in sunglasses and a sun hat, one knee up and a hand behind his head, sipping a juice through a straw (you can see it flow) instead of cheering with confetti."],
 ["new","In the sidebar, Team Capacity is now called Capacity View, and Woodpile sits right under it."],
+["chg","Capacity View: the Available, Getting Busy and Swamped cards are now the same height on every screen size."],
 ["chg","Lists: the High priority Settings card now sits on the left, under Tasks. The Stakeholders note says they are our internal stakeholders."],
 ["new","Lists: Stakeholders now has the same layout as Tasks. It is a table where you can click a name to rename it, see how many tasks use it, remove it with the x, and add one with + Add a stakeholder."],
 ["new","Twine: you can now name each Twine (Settings, or the Twine page shows the names). Twines can overlap: when you finish a task that sits in more than one Twine, the next-step box lists every path with its Twine name so you can pick either one."],
@@ -3574,19 +3575,29 @@ function memSec(){
 function rosterItems(R){
   const U=USERS||{},byName={};Object.keys(U).forEach(u=>{const n=String((U[u]&&U[u].username)||"").trim().toLowerCase();if(n)byName[n]=u});
   const cur=rsStore(),cc=rsCfg(),extras=[...rsExtra()],bc=(R.docs&&R.docs._cfg)||{},map={},items=[];
+  const findUser=lc=>{if(byName[lc])return byName[lc];if(lc.length>=3){const m=Object.keys(byName).filter(n=>n.length>=3&&(lc.startsWith(n)||n.startsWith(lc)));if(m.length===1)return byName[m[0]]}return""};
   (bc.extra||[]).forEach(e=>{if(e&&e.id&&e.name&&!extras.some(x=>x.id===e.id))extras.push({id:e.id,name:e.name})});
   Object.keys(R.who||{}).forEach(old=>{
     if(String(old).startsWith("x:")){map[old]=old;if(!extras.some(x=>x.id===old))extras.push({id:old,name:String(R.who[old]||old.slice(2))});return}
     const nm=String(R.who[old]||"").trim(),lc=nm.toLowerCase();let t;
-    if(U[old]&&String(U[old].username||"").trim().toLowerCase()===lc)t=old;else if(byName[lc])t=byName[lc];else if(lc.length>=3&&(()=>{const m=Object.keys(byName).filter(n=>n.length>=3&&(lc.startsWith(n)||n.startsWith(lc)));if(m.length===1){t=byName[m[0]];return true}return false})()){}
-    else{const id="x:"+(lc.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"person");t=id;if(!extras.some(x=>x.id===id))extras.push({id,name:nm||id.slice(2)})}
+    if(U[old]&&String(U[old].username||"").trim().toLowerCase()===lc)t=old;else t=findUser(lc);
+    if(!t){const id="x:"+(lc.replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"person");t=id;if(!extras.some(x=>x.id===id))extras.push({id,name:nm||id.slice(2)})}
     map[old]=t});
-  const mp=u=>map[u]||u;let days=0;
-  Object.keys(R.docs||{}).forEach(k=>{if(k==="_cfg"||!/^\d{4}-\d{2}$/.test(k))return;const c={};Object.keys((R.docs[k]&&R.docs[k].c)||{}).forEach(d=>{const a=R.docs[k].c[d];if(Array.isArray(a)){c[d]=a.map(u=>u?mp(u):"");days++}});
-    items.push({path:"roster/"+k,data:{...(cur[k]||{}),c:{...((cur[k]&&cur[k].c)||{}),...c}}})});
-  const rm=o=>{const r={};Object.keys(o||{}).forEach(u=>{r[mp(u)]=o[u]});return r};
-  items.push({path:"roster/_cfg",data:{...cc,...bc,col:{...rm(bc.col),...(cc.col||{})},ini:{...rm(bc.ini),...(cc.ini||{})},off:{...rm(bc.off),...(cc.off||{})},extra:extras}});
-  return{items,days}}
+  /* a person who was added without an account earlier, and now has one, is merged into the real person so nobody is listed twice */
+  const exMap={};extras.forEach(e=>{if(String(e.id).startsWith("x:")){const t=findUser(String(e.name).trim().toLowerCase());if(t)exMap[e.id]=t}});
+  const mp=u=>{const m=map[u]||u;return exMap[m]||m},mu=u=>exMap[u]||u;let days=0;
+  const keys=new Set(Object.keys(R.docs||{}).filter(k=>/^\d{4}-\d{2}$/.test(k)));
+  if(Object.keys(exMap).length)Object.keys(cur).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k))keys.add(k)});
+  keys.forEach(k=>{const c={};Object.keys((R.docs&&R.docs[k]&&R.docs[k].c)||{}).forEach(d=>{const a=R.docs[k].c[d];if(Array.isArray(a)){c[d]=a.map(u=>u?mp(u):"");days++}});
+    const all={...((cur[k]&&cur[k].c)||{}),...c};Object.keys(all).forEach(d=>{if(Array.isArray(all[d]))all[d]=all[d].map(u=>u?mu(u):"")});
+    items.push({path:"roster/"+k,data:{...(cur[k]||{}),c:all}})});
+  const rm=o=>{const r={};Object.keys(o||{}).forEach(u=>{if(!exMap[u])r[mp(u)]=o[u]});return r};
+  const ra=o=>{const r={};Object.keys(o||{}).forEach(d=>{r[d]={};Object.keys(o[d]||{}).forEach(u=>{r[d][mp(u)]=o[d][u]})});return r};
+  const re=o=>{const r={};Object.keys(o||{}).forEach(d=>{r[d]={};Object.keys(o[d]||{}).forEach(k=>{const v=o[d][k];r[d][k]=typeof v==="string"?mp(v):v})});return r};
+  const cfg={...cc,...bc,col:{...rm(bc.col),...rm(cc.col)},ini:{...rm(bc.ini),...rm(cc.ini)},off:{...rm(bc.off),...rm(cc.off)},extra:extras.filter(e=>!exMap[e.id])};
+  const aw=bc.away||cc.away,ed=bc.edits||cc.edits;if(aw)cfg.away=ra(aw);if(ed)cfg.edits=re(ed);
+  items.push({path:"roster/_cfg",data:cfg});
+  return{items,days,merged:Object.keys(exMap).length}}
 async function bkImp(file){
   let b,zipWp=false;
   if(/\.zip$/i.test(file.name||"")||file.type==="application/zip"){
@@ -3608,7 +3619,7 @@ async function bkImp(file){
       if(Array.isArray(ic)&&ic.length){const m=crMerged(ic);if(CRMODE==="profile")pd.crumbs=m;else items.push({path:"crumbs/"+ME.uid,data:{list:m}})}
       items.push({path:"users/"+ME.uid,data:pd})}
     if(RI)items.push(...RI.items);
-    await STORE.bulk(items);toast("Imported "+b.entries.length+" entries"+(RI?" and "+RI.days+" roster days":""));
+    await STORE.bulk(items);toast("Imported "+b.entries.length+" entries"+(RI?" and "+RI.days+" roster days"+(RI.merged?" ("+RI.merged+" name"+(RI.merged===1?"":"s")+" merged into team members)":""):""));
     if(zipWp&&ME.admin)await wpImport(file)
   }catch(e){toast("Import failed: "+(e.code||e.message))}
 }
